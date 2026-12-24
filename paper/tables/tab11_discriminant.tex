@@ -1,0 +1,28 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{LDA} & \multicolumn{2}{c}{QDA} & \multicolumn{2}{c}{最优 Friedman RDA} & \multicolumn{2}{c}{L2 Logistic (平衡)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+判别任务与队列 & $n$ & BalAcc & AUC & BalAcc & AUC & $(\lambda,\gamma)$ / BalAcc & AUC & BalAcc & AUC \\
+\midrule
+\multicolumn{10}{l}{\textit{中美判别（4 队列）}} \\
+\texttt{Core-4} 原始尺度 & $52$ & $64.1$ & $0.727$ & $60.2$ & $0.682$ & $(0.25,0)$ $66.7$ & $0.684$ & $\mathbf{68.4}$ & $\mathbf{0.772}$ \\
+\texttt{Core-4} Logit 尺度 & $52$ & $67.1$ & $0.766$ & $65.8$ & $0.747$ & $(0.75,0)$ $\mathbf{71.4}$ & $\mathbf{0.781}$ & $65.8$ & $0.774$ \\
+\texttt{Internal-6} Logit & $95$ & $66.2$ & $0.727$ & $\mathbf{74.9}$ & $\mathbf{0.819}$ & $(0,0)$ $\mathbf{74.9}$ & $\mathbf{0.819}$ & $67.2$ & $0.746$ \\
+\texttt{Broad-10} Logit & $82$ & $66.9$ & $0.808$ & $71.2$ & $0.805$ & $(0.25,0.05)$ $76.4$ & $\mathbf{0.863}$ & $\mathbf{77.5}$ & $0.821$ \\
+\midrule
+\multicolumn{10}{l}{\textit{生态分层与代际演进}} \\
+\texttt{Internal-6} 三层生态 (3类) & $88$ & $38.2$ & $0.666$ & $49.9$ & $\mathbf{0.692}$ & $(0,0)$ $49.9$ & $\mathbf{0.692}$ & $\mathbf{51.1}$ & $0.682$ \\
+\texttt{Internal-6} 2025 vs 2026 & $97$ & $83.7$ & $0.940$ & $82.4$ & $0.941$ & $(0.5,0)$ $\mathbf{91.2}$ & $\mathbf{0.953}$ & $89.2$ & $0.944$ \\
+\texttt{Broad-10} 2025 vs 2026 & $83$ & $85.2$ & $0.916$ & $72.0$ & $0.832$ & $(0.25,0.05)$ $\mathbf{88.9}$ & $\mathbf{0.939}$ & $88.8$ & $0.926$ \\
+\midrule
+\multicolumn{10}{l}{\textit{无监督聚类效度判别验证}} \\
+\texttt{Internal-6} Ward ($k=2$) & $97$ & $93.9$ & $0.989$ & $91.8$ & $0.958$ & $(0.75,0)$ $93.9$ & $0.990$ & $\mathbf{98.0}$ & $\mathbf{0.999}$ \\
+\texttt{Internal-6} Ward ($k=3$) & $97$ & $91.7$ & $0.991$ & $89.2$ & $0.963$ & $(0.25,0)$ $95.4$ & $0.988$ & $\mathbf{97.1}$ & $\mathbf{0.999}$ \\
+\texttt{Internal-6} GMM ($k=2$) & $97$ & $\mathbf{100.0}$ & $\mathbf{1.000}$ & $95.6$ & $1.000$ & $(0.5,0)$ $\mathbf{100.0}$ & $\mathbf{1.000}$ & $98.4$ & $0.994$ \\
+\texttt{Broad-10} Ward ($k=2$) & $83$ & $94.0$ & $0.970$ & $87.9$ & $0.936$ & $(0.5,0.05)$ $94.0$ & $0.988$ & $\mathbf{96.6}$ & $\mathbf{0.998}$ \\
+\texttt{Broad-10} Ward ($k=3$) & $83$ & $95.8$ & $0.978$ & $71.6$ & $0.884$ & $(1,0.05)$ $\mathbf{96.5}$ & $0.982$ & $\mathbf{96.5}$ & $\mathbf{0.998}$ \\
+\texttt{Broad-10} GMM ($k=2$) & $83$ & $97.1$ & $\mathbf{1.000}$ & $91.2$ & $0.933$ & $(0.5,0.05)$ $\mathbf{100.0}$ & $\mathbf{1.000}$ & $98.5$ & $0.999$ \\
+\midrule
+\multicolumn{10}{p{15.6cm}}{\footnotesize 注：所有指标均为严格按模型组留出（LOMO-CV）且含缺失面板严格在训练折内拟合 EM 填补器的无泄露泛化评估；BalAcc 以百分数（\%）报告，多分类 AUC 为宏平均 OvR ROC-AUC；各行最优 BalAcc 与最优 AUC 加粗。最优 RDA 按 LOMO BalAcc 选取（按 AUC 寻优时 \texttt{Internal-6} 与 \texttt{Broad-10} 中美判别 RDA 的 AUC 进一步达 $0.833$ 与 $0.873$）。} \\
+\bottomrule
+\end{tabular}

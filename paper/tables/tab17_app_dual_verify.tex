@@ -1,0 +1,17 @@
+\begin{tabular}{lrrllrc}
+\toprule
+核对模块 & 核对项 & 通过项 & 主实现路径 & 独立复核路径 & 最大绝对误差 & 结果 \\
+\midrule
+1. 原始归档与多面板构建 & 49 & 49 & \texttt{common\_data.py} 解析构建 & 独立重读原始 ZIP 逐格比对 & $9.80\times 10^{-17}$ & 通过 \\
+2. 标准化与残差 PCA & 78 & 78 & 相关矩阵特征分解 (\texttt{eigh}) & 中心化矩阵直接 SVD (\texttt{scipy.linalg.svd}) & $7.99\times 10^{-15}$ & 通过 \\
+3. KMO / Bartlett / Mardia & 19 & 19 & 逆相关矩阵与协方差阵推导 & 独立偏相关与 Cholesky 马氏距离推导 & $1.14\times 10^{-13}$ & 通过 \\
+4. 留一基准 OLS 与诊断 & 48 & 48 & 手写正规方程与 VIF/BP/Cook & \texttt{statsmodels.OLS} + \texttt{het\_breuschpagan} & $4.14\times 10^{-11}$ & 通过 \\
+5. 多元方差分析 (MANOVA) & 35 & 35 & Hotelling $T^2$ 与手写 Pillai 迹 & \texttt{statsmodels.multivariate.MANOVA} & $1.17\times 10^{-11}$ & 通过 \\
+6. 跨能力域典型相关 (CCA) & 16 & 16 & 广义特征值分解求解 & Bj\"orck--Golub QR+SVD 独立求解 & $4.22\times 10^{-15}$ & 通过 \\
+7. 严审遮蔽分组交叉验证 & 44 & 44 & 折内特征分解与岭求解 & 折内独立 QR/SVD 与 Sigmoid 反变换 & $9.77\times 10^{-15}$ & 通过 \\
+\midrule
+\textbf{合计 / 全局最差} & \textbf{289} & \textbf{289} & Python 3.11.15 + \texttt{sklearn} 1.9.0 & Python 3.13.12 + \texttt{statsmodels} 0.14.6 & $\mathbf{4.14\times 10^{-11}}$ & \textbf{全部通过} \\
+\midrule
+\multicolumn{7}{p{15.6cm}}{\footnotesize 注：独立复核脚本 \texttt{code/04\_dual\_verify.py} 不导入主流程任何分析模块，直接重读原始快照 ZIP（SHA256 前 12 位 \texttt{\SourceShaShort}）并在独立 Python 3.13.12（\texttt{statsmodels} 0.14.6，禁用 \texttt{sklearn}）下完成全部 289 项数值比对；容差标准为数据集单元格 $10^{-12}$、交叉验证单元格 $10^{-11}$、全局统计量 $10^{-10}$。完整明细见随附代码包 \texttt{checks/dual\_verification\_table.csv}。} \\
+\bottomrule
+\end{tabular}

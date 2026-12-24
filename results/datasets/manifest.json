@@ -1,0 +1,118 @@
+{
+  "source_url": "https://epoch.ai/data/benchmark_data.zip",
+  "snapshot_date": "2026-11-14",
+  "sha256": "2c3df4dba84e0259e16dc02d77d66567bcdb606959b5b8faa288c38fa8368bc4",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "numpy": "2.4.6",
+    "pandas": "3.0.4",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0",
+    "matplotlib": "3.11.0",
+    "seaborn": "0.13.2"
+  },
+  "cohorts": {
+    "core4_main": {
+      "n": 54,
+      "p": 4,
+      "n_groups": 52,
+      "n_orgs": 11,
+      "country_counts": {
+        "USA": 29,
+        "China": 23,
+        "Europe": 2
+      },
+      "open_counts": {
+        "Closed": 37,
+        "Open": 14,
+        "Unknown": 3
+      },
+      "eci_matched": 49,
+      "recent_n": 61,
+      "coverage_union": 161,
+      "flagged_n": 7
+    },
+    "internal6": {
+      "n": 97,
+      "n_complete": 57,
+      "p": 6,
+      "missing_rate": 0.1065,
+      "n_orgs": 13,
+      "country_counts": {
+        "USA": 59,
+        "China": 36,
+        "Europe": 2
+      },
+      "open_counts": {
+        "Closed": 69,
+        "Open": 24,
+        "Unknown": 4
+      },
+      "ecosystem_counts": {
+        "US-Closed": 56,
+        "China-Open": 19,
+        "China-Closed": 13,
+        "Other": 6,
+        "US-Open": 3
+      },
+      "year_counts": {
+        "2026.0": 77,
+        "2025.0": 20
+      },
+      "eci_matched": 90,
+      "simpleqa_pre0827_n": 11
+    },
+    "broad10": {
+      "n": 83,
+      "n_complete": 37,
+      "p": 10,
+      "missing_rate": 0.1084,
+      "n_orgs": 12,
+      "country_counts": {
+        "USA": 58,
+        "China": 24,
+        "Europe": 1
+      },
+      "open_counts": {
+        "Closed": 60,
+        "Open": 21,
+        "Unknown": 2
+      },
+      "ecosystem_counts": {
+        "US-Closed": 55,
+        "China-Open": 17,
+        "China-Closed": 5,
+        "US-Open": 3,
+        "Other": 3
+      },
+      "year_counts": {
+        "2026.0": 66,
+        "2025.0": 17
+      },
+      "eci_matched": 83,
+      "simpleqa_pre0827_n": 11
+    },
+    "eci_residuals": {
+      "full_n_obs": 2879,
+      "full_n_models": 256,
+      "full_n_benchmarks": 57,
+      "full_r2": 0.9181,
+      "full_rmse": 0.0817,
+      "resid12_n": 75,
+      "resid12_missing_rate": 0.1256,
+      "resid9_cc_n": 50,
+      "resid9_cc_orgs": {
+        "OpenAI": 17,
+        "Anthropic": 12,
+        "Google DeepMind": 7,
+        "DeepSeek": 4,
+        "Moonshot": 3,
+        "Z.ai (Zhipu AI)": 2,
+        "xAI": 2,
+        "Alibaba": 2,
+        "Mistral AI": 1
+      }
+    }
+  }
+}

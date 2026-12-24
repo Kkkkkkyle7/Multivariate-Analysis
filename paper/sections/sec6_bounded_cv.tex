@@ -1,0 +1,67 @@
+% ===========================================================================
+% 第六节：有界跨基准留出预测与缺失数据重构
+% ===========================================================================
+\section{有界跨基准留出预测与缺失数据重构}\label{sec:bounded_cv}
+
+前文已完成结构识别、聚类分型与组间判别，但多元统计模型的终极试金石在于\textbf{严格防泄漏的样本外预测能力}。在实际榜单维护中，新发布模型往往仅完成了部分基准评测，如何根据已有成绩精准重构其缺失基准得分，同时避免出现大于 $100\%$ 或小于 $0\%$ 的荒谬外推？本节在严格零泄漏的分组交叉验证框架下，系统对比无界线性方法、Laplace-Logit 有界 Sigmoid 变换以及经验贝叶斯正则化主成分（\texttt{missMDA}）~\cite{josse2016missmda}在不同泛化边界下的表现。
+
+\subsection{零泄漏分组留出协议与有界 Sigmoid 反变换}
+
+跨模型交叉验证极易因同一模型家族的不同推理配置（例如同一基础模型的 medium 与 high 档位）或同一实验室的同代衍生模型分处训练集与测试集而造成乐观偏误。本文设计两级递进的严格分组留出协议：
+\begin{enumerate}
+  \item \textbf{按模型组留出（LOMO-CV）：}将同一模型组的所有配置整体划入测试折（\texttt{Core-4} 为 52 折；\texttt{Internal-6} 与 \texttt{Broad-10} 分别为 97 与 83 个独立模型组逐一留出），测试折中逐一遮蔽单个已观测基准单元 $j$，仅用该模型其余已观测基准预测被遮蔽成绩。所有标准化参数、PCA 载荷、EM 协方差与岭回归惩罚系数严格在训练折内重新估计。
+  \item \textbf{按研发机构整组留出（Org-LOO-CV）：}将目标模型所属研发机构的\textbf{全部模型}一并移出训练集（\texttt{Core-4} 11 折、\texttt{Internal-6} 13 折、\texttt{Broad-10} 12 折），严格检验模型面对全新未知实验室时的跨机构迁移能力。
+\end{enumerate}
+
+为从数学上根治线性重构在概率边界 $[0,1]$ 处的越界失真，本文在训练折内于对数几率空间拟合低维 PCA（$k=1,2$）、偏最小二乘（PLS1）、正则化主成分（\texttt{missMDA-RegPCA}）、多元正态条件期望（\texttt{MVN-EM}）与岭回归（\texttt{Logit-Ridge}），输出对数几率预测值 $\hat{y}_{ij}$ 后，统一经由纯逻辑斯蒂 Sigmoid 反变换还原至原始百分制区间评估误差：
+\begin{equation}\label{eq:sigmoid_inv}
+  \hat{p}_{ij} = \sigma(\hat{y}_{ij}) = \frac{1}{1 + \exp(-\hat{y}_{ij})} \in (0, 1), \qquad
+  \text{RMSE}_{\text{pp}} = 100 \sqrt{\frac{1}{|\mathcal{O}|}\sum_{(i,j)\in\mathcal{O}} \big(\hat{p}_{ij} - p_{ij}\big)^2}.
+\end{equation}
+与事后硬截断 $\operatorname{clip}(\hat{p},0,1)$ 不同，式~\eqref{eq:sigmoid_inv} 将非线性压缩自然内嵌于模型几何中，使预测值在数学上\textbf{无条件保证 0 次越界}，且自动遵循得分接近 $0\%$ 或 $100\%$ 时边际变化趋缓的心理测量学规律。全部方法均在统一的原始百分点（pp）尺度上比较 RMSE、MAE、归一化均方误差（NMSE）与越界次数，并在 \texttt{Core-4} 上执行折级配对 Wilcoxon 符号秩检验。
+
+\subsection{\texttt{Core-4} 线性越界困境与有界 Logit 模型的显著胜出}
+
+表~\ref{tab:cv_core4} 与图~\ref{fig:bounded_cv}（A1、A2、B1）展示了 \texttt{Core-4} 全部 216 个目标单元在 12 种方法下的留出评测结果，呈现出极为清晰的对比：
+\begin{itemize}
+  \item \textbf{无界线性方法的双重缺陷：}在原始比例尺度上，即便表现最佳的 \texttt{Linear-OLS} 与 \texttt{Linear-Ridge} 在 LOMO 与 Org-LOO 下依然各产生 \CvCoreLinOlsLomoOut 次越界预测（全部发生在 Mock AIME 顶部，最高冲破 $100\%$ 达 $106.5\%$，图~\ref{fig:bounded_cv}A1）；而 \texttt{Linear-PCA1} 更是出现 \CvCoreLinPcaOneLomoOut/\CvCoreLinPcaOneOrgOut 次越界（上界突破 $100\%$、下界在 Chess 跌至 $-10.7\%$ 负准确率，图~\ref{fig:bounded_cv}A2），导致总体 RMSE 高达 \CvCoreLinPcaOneLomoRMSE/\CvCoreLinPcaOneOrgRMSE pp，大幅落后于线性回归基线（\CvCoreLinOlsLomoRMSE/\CvCoreLinOlsOrgRMSE pp）。
+  \item \textbf{Laplace-Logit Sigmoid 全面实现 0 越界并显著降错：}切入有界对数几率空间后，全部六种方法实现严格 \textbf{0 次越界}，且预测精度全面跃升：\texttt{Logit-PCA1} 的 LOMO/Org-LOO RMSE 由 \CvCoreLinPcaOneLomoRMSE/\CvCoreLinPcaOneOrgRMSE pp 骤降至 \textbf{\CvCoreLogPcaOneLomoRMSE/\CvCoreLogPcaOneOrgRMSE pp}（降幅分别达 $1.39$ 与 $1.63$ pp；折级配对 Wilcoxon 检验 $p=$\,\CvCoreWilcoxPcaOneLomoP 与 \CvCoreWilcoxPcaOneOrgP），其中 Chess 单项误差由 $13.15$ pp 降至 $9.75$ pp；\texttt{Logit-Ridge} 在 LOMO 情景下以 \textbf{\CvCoreLogRidgeLomoRMSE pp} 夺得全场最低误差（显著优于 \texttt{Linear-Ridge}，$p=$\,\CvCoreWilcoxRidgeLomoP）；\texttt{Logit-PLS1} 同样显著超越线性对应方法（LOMO $p=$\,\CvCoreWilcoxPlsOneLomoP，Org-LOO $p=$\,\CvCoreWilcoxPlsOneOrgP）。
+  \item \textbf{单维模型在跨机构留出下反超多参数回归，二维 PCA 过拟合：}值得高度关注的是，一旦从 LOMO 切换至跨未知机构的 Org-LOO，自由度更高的 \texttt{Logit-OLS} 与 \texttt{Logit-Ridge} 误差分别攀升至 \CvCoreLogOlsOrgRMSE 与 \CvCoreLogRidgeOrgRMSE pp（较 LOMO 恶化近 $1.0$ pp），反而被高度简约的一维模型 \textbf{\texttt{Logit-PLS1}（\CvCoreLogPlsOneOrgRMSE pp）与 \texttt{Logit-PCA1}（\CvCoreLogPcaOneOrgRMSE pp）全面反超}。同时，\texttt{Logit-PCA2} 在两种留出下均显著劣于 \texttt{Logit-PCA1}（\CvCoreLogPcaTwoLomoRMSE/\CvCoreLogPcaTwoOrgRMSE pp，配对 Wilcoxon $p=$\,\CvCoreWilcoxPcaOneVsTwoLomoP 与 \CvCoreWilcoxPcaOneVsTwoOrgP），再次印证在 $p=4$ 面板中强行引入第二主成分只会放大样本外方差。
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{\texttt{Core-4}（$n=\CoreFourN, 216$ 单元）严防泄漏分组遮蔽交叉验证：原始线性 vs 有界 Laplace-Logit Sigmoid}
+  \label{tab:cv_core4}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \input{tables/tab12_cv_core4.tex}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig07_bounded_cv_calibration.pdf}
+  \caption{\texttt{Core-4} 上下界越界校准诊断（A1、A2）与 \texttt{Core-4}（B1）、\texttt{Broad-10}（B2）在 LOMO 与 Org-LOO 留出下的误差对比。}
+  \label{fig:bounded_cv}
+\end{figure}
+
+\subsection{多域缺失面板的重构规律与「实验室指纹」闭环}
+
+当基准维度扩展至存在自然缺失的 \texttt{Internal-6}（$520$ 个观测单元）与 \texttt{Broad-10}（$740$ 个观测单元）时，我们采用相同的严格折内拟合协议，系统比较无正则化的普通迭代低秩最小二乘（\texttt{Logit-PCA1/2 LS}）、Josse 与 Husson~\cite{josse2016missmda}提出的经验贝叶斯收缩正则化主成分（\texttt{missMDA-RegPCA1/2}，通过渐近噪声方差 $\hat{\sigma}^2$ 对各主轴奇异值施加最优线性收缩）、无约束 \texttt{MVN-EM} 条件期望以及基于折内 EM 协方差的 \texttt{Logit-Ridge}（表~\ref{tab:cv_multidomain}、图~\ref{fig:bounded_cv}B2）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{\texttt{Internal-6} 与 \texttt{Broad-10} 含缺失多域面板严格分组遮蔽交叉验证（全 0 越界）}
+  \label{tab:cv_multidomain}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \input{tables/tab13_cv_multidomain.tex}
+\end{table}
+
+表~\ref{tab:cv_multidomain} 不仅展示出超过 80\% 的均方误差削减（NMSE 降至 $0.160\text{--}0.204$），更与第~\ref{sec:efa_cca_eci}~节发现的\textbf{实验室认知指纹}构成了严丝合缝的方法学闭环：
+\begin{enumerate}
+  \item \textbf{在同实验室模型可见（LOMO）时，灵活多变量回归/条件期望占优：}当训练折中保留着目标模型的「同门兄弟」（来自同一研发实验室的其他版本）时，无约束 \texttt{MVN-EM} 条件期望与 \texttt{Logit-Ridge} 能够捕捉该实验室特有的跨基准协方差模式，分别在 \texttt{Internal-6}（\CvIntSixEmLomoRMSE pp）与 \texttt{Broad-10}（\CvBroadTenRidgeLomoRMSE pp）上斩获 LOMO 最低误差。
+  \item \textbf{面对全新未知实验室（Org-LOO）时，无约束协方差方法急剧退化，经验贝叶斯正则化双因子 \texttt{missMDA-RegPCA2} 全面胜出：}一旦将整个实验室移出训练折，\texttt{MVN-EM} 条件期望学到的实验室特定相关性不再适用，误差瞬间暴涨超过 $1.0\text{--}1.4$ pp（\texttt{Internal-6} 由 \CvIntSixEmLomoRMSE 飙升至 \CvIntSixEmOrgRMSE pp；\texttt{Broad-10} 由 \CvBroadTenEmLomoRMSE 飙升至 \CvBroadTenEmOrgRMSE pp，成为仅次于均值基线的最差竞争者！）。反观直接对未收缩第二主轴拟合的 \texttt{Logit-PCA2 (LS)}，同样因过拟合次级噪声表现不佳（\texttt{Internal-6} 达 \CvIntSixPcaTwoLomoRMSE/$10.27$ pp，\texttt{Broad-10} 达 $7.85/8.61$ pp）。唯有通过经验贝叶斯奇异值收缩适度保留通用因子 $g$ 与稳健次级维度、同时抑制过拟合方差的 \textbf{\texttt{missMDA-RegPCA2}}，在两个多域面板的跨机构留出（Org-LOO）中均取得全场最优（\texttt{Internal-6}：\textbf{\CvIntSixRegPcaTwoOrgRMSE pp}；\texttt{Broad-10}：\textbf{\CvBroadTenRegPcaTwoOrgRMSE pp}），且在 LOMO 下亦紧随榜首（$7.88$ 与 $7.41$ pp）。
+\end{enumerate}
+
+由此，本文为不同预测场景给出了明确的实用模型选型指南：若预测目标属于已有大量在榜同源版本的实验室内部迭代模型，\texttt{Logit-Ridge} 或 \texttt{MVN-EM} 条件期望精度最高；但若面向新晋厂商或全新架构的跨机构缺失成绩推断，则应首选全 0 越界、抗指纹过拟合的经验贝叶斯低秩正则化模型（低维用 \texttt{Logit-PCA1/PLS1}，多域宽面板用 \texttt{missMDA-RegPCA2}）。

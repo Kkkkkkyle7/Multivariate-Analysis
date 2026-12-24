@@ -1,0 +1,63 @@
+% ===========================================================================
+% 第二节：数据来源、多面板构建与缺失机制审计
+% ===========================================================================
+\section{数据来源、多面板构建与缺失机制审计}\label{sec:data}
+
+\subsection{原始数据快照与协议口径审计}
+
+本研究全部原始数据取自 Epoch AI Capabilities \& Benchmarking Hub 公开发布的基准归档包（\url{https://epoch.ai/data/benchmark_data.zip}），冻结快照日期为 \SnapshotDate（本地只读归档 \path{Epoch_benchmark_data_20261114.zip}，SHA256 校验值前 12 位为 \texttt{\SourceShaShort}）~\cite{epoch2026hub}。所有分析脚本均在启动时自动校验压缩包哈希，不联网抓取动态榜单，也不调用任何模型接口。
+
+多源公开基准合并面临的首要统计风险是\textbf{测量口径漂移}与\textbf{非随机记录混杂}。在逐一核查各基准 CSV 原始字段及 Epoch AI 方法学更新日志后，本文确立三条硬性清洗与准入规则：
+\begin{itemize}
+  \item \textbf{协议变更与版本断裂剔除：}核查发现，Epoch 内部基准 \texttt{SimpleQA Verified}~\cite{haas2025simpleqaverified}（基于 OpenAI 原版 SimpleQA~\cite{wei2024simpleqa}去噪重构的 1{,}000 题事实基准）在 2026-08-27 之后存在日志口径变更标注，早期配置与后期记录的噪声属性不同，因此在严审四基准核心集中剔除 \CoreFourFlaggedN 条日期标记记录作为主样本（$n=\CoreFourN$），同时保留含该 \CoreFourFlaggedN 条记录的对照样本（$n=\CoreFourRecentN$）检验敏感性；\texttt{Chess Puzzles} 采用统一的 v2.0.0 规则版本；前沿数学证明基准 \texttt{ProofBench} 因在 2026-08-14 发生明确的 v1.0 至 v1.1 协议断裂，全流程严格排除不纳入任何面板。
+  \item \textbf{多配置去重与分组边界：}在严审四基准核心集中，以具体的推理预算配置标识 \texttt{Model version} 为分析单元（\CoreFourN 个配置隶属 \CoreFourGroups 个独立模型组与 \CoreFourOrgs 个机构），用于精确复现并深化基线分析；而在跨多域宽面板与 ECI 残差面板中，统一按模型组聚合（对同一基础模型的多个推理配置取最高有效基准版本或官方归并记录），避免同一家族的多个推理档位在组间检验与聚类中造成样本量虚高。
+  \item \textbf{外部元数据对齐：}研发机构、国家/地区归属（美国、中国、欧洲）、开源/闭源属性及模型发布年份（2025 与 2026 年）全部由同一快照内置元数据表确定性映射，不做主观填补；对于少量元数据未标注开源状态的配置，在开源/闭源检验中如实标记为「未知」并剔除，不强制归类。
+\end{itemize}
+
+\subsection{四层嵌套分析面板设计}
+
+单纯依赖四项完整基准虽能最大限度保证协议一致性，但维度受限（$p=4$），无法检验多维能力结构与实验室认知特化；反之，若盲目纳入所有高缺失前沿基准，则会引入严重选择偏差。为此，本文在\textbf{同一冻结快照}内构建了由严到宽、互为参照的四层嵌套分析面板（表~\ref{tab:cohorts}）：
+\begin{enumerate}
+  \item \textbf{\texttt{Core-4} 严审四基准主面板（$n=\CoreFourN, p=\CoreFourP$）：}覆盖 GPQA Diamond（科学推理，198 题）~\cite{rein2024gpqa}、OTIS Mock AIME 2024--2025（竞赛数学，45 题）、SimpleQA Verified（事实问答，1{,}000 题）~\cite{haas2025simpleqaverified} 与 Chess Puzzles（策略棋局，100 题）四项 100\% Epoch 内部统一管线基准。该面板零缺失且每项均附带官方抽样标准误 \texttt{stderr}，用于尺度诊断、排序稳健性与测量误差传播基准检验。
+  \item \textbf{\texttt{Internal-6} 纯内部六基准面板（$n=\InternalSixN, p=\InternalSixP$）：}在 \texttt{Core-4} 基础上引入 Epoch 内部另外两项高区分度前沿基准——FrontierMath Tiers 1--3（前沿数学）与 Mystery Game Puzzles（长程策略推理），纳入 2025--2026 年至少拥有 4 项观测的模型组，总缺失率仅 \InternalSixMissPct\%（其中完全观测 $n_{\text{cc}}=\InternalSixCompleteN$，ECI 匹配 \InternalSixEciMatched 个）。该面板完全杜绝外部评测管线异质性，同时将样本量与维度双双扩容。
+  \item \textbf{\texttt{Broad-10} 跨源五域十基准面板（$n=\BroadTenN, p=\BroadTenP$）：}在 \texttt{Internal-6} 基础上进一步整合四项覆盖率超过 55\% 的高信度外部基准——CritPt（前沿物理）、SciCode（科学编程）、ARC-AGI-2（抽象视觉推理）与 DTBench（决策推理），跨越「科学物理、竞赛/前沿数学、科学编程、抽象与策略推理、事实记忆」五大认知域。总缺失率控制在 \BroadTenMissPct\%（完全观测 $n_{\text{cc}}=\BroadTenCompleteN$），且全部 \BroadTenEciMatched 个模型 100\% 匹配官方 ECI。
+  \item \textbf{\texttt{ECI-Resid} 全局 1D-IRT 残差面板（\texttt{ECI-Resid9} $n=\ResidNineN, p=\ResidNineP$；\texttt{ECI-Resid12} $n=\ResidTwelveN, p=\ResidTwelveP$）：}基于快照内官方 1D 2PL-IRT 全局模型（涵盖 \EciGlobalObsN 条观测、\EciGlobalModelsN 个模型与 \EciGlobalBenchN 项基准，全局解释方差 $R^2=\EciGlobalRsqPct\%$，均方根误差 $\text{RMSE}=\EciGlobalRmsePP$ 百分点），计算每个模型在各基准上的「实测得分 $-$ 1D-IRT 预期得分」残差。其中 \texttt{ECI-Resid9} 为\textbf{严格零插补完全面板}，作为验证实验室认知指纹的主证据；\texttt{ECI-Resid12} 扩展纳入 SimpleBench、ARC-AGI v1 与 WeirdML（缺失率 \ResidTwelveMissPct\%），用于绘制七大主力实验室 12 项基准全息画像。
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{基于 Epoch AI 冻结快照（\SnapshotDate）构建的四层嵌套分析面板概览}
+  \label{tab:cohorts}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \input{tables/tab01_cohorts.tex}
+\end{table}
+
+\subsection{选择性缺失审计与 Little's MCAR 检验}
+
+在开展任何含缺失数据的多元建模之前，必须严格诊断缺失机制是否满足完全随机缺失（MCAR）~\cite{littlerubin2019}。本文在 2025--2026 年全部具有官方 ECI 评分的 \AuditCohortN 个模型上，对 15 项主要基准构造观测指示变量 $M_{ij}\in\{0,1\}$，计算观测指示与全局能力 ECI 的点二列相关 $r(\text{obs}, \text{ECI})$、观测组与缺失组的 ECI 均值差 $\Delta\text{ECI}=\overline{\text{ECI}}_{\text{obs}}-\overline{\text{ECI}}_{\text{mis}}$，并以双侧 Fisher 精确检验比较闭源与开源模型、美国与中国模型的覆盖率差异；随后在 \texttt{Internal-6} 与 \texttt{Broad-10} 面板上执行 Little's MCAR 检验~\cite{little1988test}（表~\ref{tab:missingness}、图~\ref{fig:missing_ceiling}A）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{2025--2026 年主要基准缺失选择性审计（$n=\AuditCohortN$）与 Little's MCAR 检验}
+  \label{tab:missingness}
+  \footnotesize
+  \setlength{\tabcolsep}{3.1pt}
+  \input{tables/tab02_missingness.tex}
+\end{table}
+
+审计结果清晰推翻了「榜单缺失可按完全随机处理」的隐含假定，呈现出显著的\textbf{能力正选择}与\textbf{生态覆盖不对称}双重特征：
+\begin{enumerate}
+  \item \textbf{高难度前沿基准强烈偏向强模型：}常规基础题库 GPQA 与 Mock AIME 覆盖率均达 \MissGpqaCovPct\%，与模型整体能力基本无关（$r=\MissGpqaREci$ 与 \MissAimeREci）；但一旦转向高成本或前沿难题，观测指示与 ECI 呈现极强正相关——FrontierMath T1--3（$r=\MissFmOneThreeREci, \Delta\text{ECI}=+\MissFmOneThreeDeltaEci$）、FrontierMath T4（$r=\MissFmFourREci, \Delta\text{ECI}=+\MissFmFourDeltaEci$）、MirrorCode（$r=\MissMirrorREci, \Delta\text{ECI}=+\MissMirrorDeltaEci$）、Chess（$r=\MissChessREci$）与 SimpleQA（$r=\MissSimpleqaREci$）均仅优先在更强的前沿模型上运行评测。
+  \item \textbf{闭源与中美生态存在结构性覆盖断层：}以抽象推理前沿基准 ARC-AGI-2 为例，美国模型覆盖率高达 \MissArcTwoUsaPct\%，中国模型仅为 \MissArcTwoChinaPct\%，相差 \MissArcTwoDiffPP 个百分点（Fisher 精确检验 $p=$\,\MissArcTwoFisherP）；FrontierMath T1--3 在闭源模型中的覆盖率（\MissFmOneThreeClosedPct\%）接近开源模型（\MissFmOneThreeOpenPct\%）的两倍。与之相反，CritPt（开源 \MissCritptOpenPct\% vs 闭源 \MissCritptClosedPct\%）与 SciCode（开源 \MissScicodeOpenPct\% vs 闭源 \MissScicodeClosedPct\%）在开源社区中的覆盖反而更高。
+  \item \textbf{Little's MCAR 检验拒绝原假设：}无论在原始比例尺度还是 Logit 尺度上，Little's MCAR 检验均在 5\% 水平上拒绝完全随机缺失（\texttt{Internal-6}：原始 $\chi^2(\LittleIntSixDf)=\LittleIntSixRawChiSq, p=$\,\LittleIntSixRawP，Logit $\chi^2=\LittleIntSixLogitChiSq, p=$\,\LittleIntSixLogitP；\texttt{Broad-10}：原始 $\chi^2(\LittleBroadTenDf)=\LittleBroadTenRawChiSq, p=$\,\LittleBroadTenRawP，Logit $\chi^2=\LittleBroadTenLogitChiSq, p=$\,\LittleBroadTenLogitP）。
+\end{enumerate}
+
+上述缺失审计直接决定了后续建模的三项方法学准则：第一，剔除覆盖率最低、选择偏差最剧烈的 FrontierMath T4（\MissFmFourCovPct\%）与 MirrorCode（\MissMirrorCovPct\%），避免极端外推；第二，在 \texttt{Internal-6} 与 \texttt{Broad-10} 上摒弃有偏的简单列表删除（listwise deletion）与均值填补，改用随机缺失（MAR）下基于观测协方差结构的一致估计——无约束多元正态 EM 算法~\cite{littlerubin2019}，并始终与完全样本（CC）并行对照；第三，在验证最核心的实验室认知指纹发现时，坚持使用\textbf{零插补}的 \texttt{ECI-Resid9} 完全面板作为主证据，从源头上杜绝插补模型向下游推断泄漏组间信号。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig01_missingness_and_ceiling.pdf}
+  \caption{前沿基准缺失选择性偏差（A）、\texttt{Core-4} 原始得分天花板压缩（B）与相关矩阵尺度对比（C）。}
+  \label{fig:missing_ceiling}
+\end{figure}

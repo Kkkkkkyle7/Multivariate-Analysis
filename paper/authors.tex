@@ -1,0 +1,49 @@
+% ===========================================================================
+% 参数化作者、学号与成员分工配置（修改本文件后重新编译 main.tex 即可更新首页与分工表）
+% ===========================================================================
+
+\newcommand{\PaperTitle}{%
+  从单维总分到多维认知图谱：大模型公开评测的尺度失真、\\
+  实验室指纹与有界跨基准预测%
+}
+
+\newcommand{\PaperSubtitle}{%
+  基于 Epoch AI 冻结快照的嵌套多面板实用多元统计分析%
+}
+
+\newcommand{\CourseInfo}{%
+  华东师范大学统计学院\quad 2026--2027 学年第一学期《实用多元分析》期末课程项目（任课教师：张思亮）%
+}
+
+% 首页作者与学号（如团队有新增成员或需调整顺序，直接修改此处）
+\newcommand{\AuthorLine}{%
+  余家玮（学号：51284404098）\qquad 李叶（学号：51284404045）%
+}
+
+\newcommand{\AuthorAffiliation}{%
+  华东师范大学统计学院\quad 应用统计专业%
+}
+
+% 正文末尾团队成员分工与贡献率表（贡献率之和须为 100%）
+\newcommand{\TeamContributionTable}{%
+\begin{table}[H]
+  \centering
+  \caption{团队成员具体分工与贡献率说明}
+  \label{tab:team_contrib}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{llp{8.8cm}r}
+    \toprule
+    成员姓名 & 学号 & 具体承担工作与核心贡献 & 贡献率 \\
+    \midrule
+    余家玮 & 51284404098 &
+      多面板扩展框架设计与数据缺失审计；多域 MVN-EM、Oblimin 探索性因子分析与 Schmid--Leiman 双因子分解、域间典型相关分析、非度量 MDS、三层聚类与对应分析、生态多因素 MANOVA/PERMANOVA/Friedman RDA 判别及 \texttt{missMDA} 跨机构预测建模；双实现交叉验证、中文学术可视化、论文终稿统筹撰写与代码复现打包。 & 50\% \\
+    \addlinespace[4pt]
+    李叶 & 51284404045 &
+      研究选题构思与核心文献调研；Epoch AI 冻结快照获取、原始协议口径审计（含 SimpleQA/Chess 规则核查与 \texttt{Core-4} $n=54$ 主样本及 $n=61$ 对照样本构建）；\texttt{Core-4} 标准化 PCA 基线、11 机构留一敏感性、线性遮蔽分组交叉验证原型实现与初稿框架撰写；终稿方法核对与结论审校。 & 50\% \\
+    \midrule
+    \multicolumn{3}{r}{\textbf{合计}} & \textbf{100\%} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}

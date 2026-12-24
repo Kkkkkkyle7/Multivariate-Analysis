@@ -1,0 +1,244 @@
+% ===========================================================================
+% 附录 A：复现清单、运行环境与双实现交叉验证
+% ===========================================================================
+\section{复现清单、运行环境与双实现交叉验证}\label{app:repro}
+
+本研究全部计算均从本地只读冻结数据快照出发，不依赖实时网络榜单，亦不调用任何外部大模型接口。公开原始数据下载地址与快照校验信息如下：
+\begin{itemize}
+  \item \textbf{公开数据源：}Epoch AI Capabilities \& Benchmarking Hub，下载地址 \url{https://epoch.ai/data/benchmark_data.zip}；
+  \item \textbf{冻结快照：}\texttt{data/Epoch\_benchmark\_data\_20261114.zip}（快照日期 \SnapshotDate），完整 SHA256 校验值：\texttt{\SourceShaFull}；
+  \item \textbf{主计算与制图环境：}Python 3.11.15（macOS arm64），\texttt{numpy 2.4.6}、\texttt{pandas 3.0.4}、\texttt{scipy 1.17.1}、\texttt{scikit-learn 1.9.0}、\texttt{matplotlib 3.11.0}、\texttt{seaborn 0.13.2}；
+  \item \textbf{独立双实现复核环境：}Python 3.13.12（macOS arm64，禁用 \texttt{scikit-learn}，且不导入主流程任何分析模块），\texttt{numpy 2.4.4}、\texttt{pandas 3.0.2}、\texttt{scipy 1.17.1}、\texttt{statsmodels 0.14.6}；
+  \item \textbf{排版编译环境：}TeX Live 2026（\texttt{XeLaTeX} + \texttt{ctexart} + \texttt{booktabs} + \texttt{xurl}）。
+\end{itemize}
+
+为确保数据清洗与高维多元算法实现无任何数值漏洞，我们构建了两条互相独立的核验链路：其一，模块 1 在 \texttt{Core-4} 基线上与先期基线结果完成全部 \ParityChecksN 项逐单元核对，最大绝对误差为 \ParityMaxDiff（容差 \ParityTol）；其二，独立脚本 \texttt{code/04\_dual\_verify.py} 直接重读原始 ZIP 快照，在另一套 Python 3.13 + \texttt{statsmodels} 0.14.6 环境下改用直接矩阵奇异值分解（SVD）、Bj\"orck--Golub QR+SVD 典型相关、Cholesky 马氏距离及 \texttt{statsmodels} 官方 OLS/MANOVA 模块，完成涵盖 7 大类别、共计 \DualVerifyRowsN 项统计量的双实现交叉验证，全部 \DualVerifyPassN 项通过，全局最大绝对误差仅 \DualVerifyMaxDiff（表~\ref{tab:app_dual_verify}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{独立双实现数值交叉验证汇总（Python 3.11 主实现 vs Python 3.13 + \texttt{statsmodels} 独立复核）}
+  \label{tab:app_dual_verify}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \input{tables/tab17_app_dual_verify.tex}
+\end{table}
+
+% ===========================================================================
+% 附录 B：补充稳健性诊断与全量模型残差图谱
+% ===========================================================================
+\clearpage
+\section{补充稳健性诊断与全量模型残差图谱}\label{app:diag}
+
+本附录汇总正文第~\ref{sec:core4}~节与第~\ref{sec:efa_cca_eci}~节引用的三张补充诊断表及全量残差热图：表~\ref{tab:app_org_sens} 汇报 \texttt{Core-4} 逐一移除 11 家研发机构后的标准化主成分方向敏感性；表~\ref{tab:app_ols_diag} 汇报 \texttt{Core-4} 留一基准回归在原始尺度与 Laplace-Logit 尺度下的多重共线性（VIF）、Koenker 异方差（BP）、Shapiro--Wilk 残差正态性与 Cook's $D$ 影响点对比；表~\ref{tab:app_cases} 汇总 \texttt{Core-4} 结构异常配置与 \texttt{Broad-10} 中偏离全局 ECI 最大的代表模型；图~\ref{fig:app_residuals} 完整呈现全部 \CoreFourN 个前沿配置在 Laplace-Logit 单因子模型下的标准化特化残差矩阵。
+
+\begin{table}[htbp]
+  \centering
+  \caption{\texttt{Core-4}（$n=\CoreFourN$）逐一移除研发机构后的标准化第一主成分方向敏感性}
+  \label{tab:app_org_sens}
+  \footnotesize
+  \setlength{\tabcolsep}{4.8pt}
+  \input{tables/tab14_app_org_sens.tex}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{\texttt{Core-4}（$n=\CoreFourN$）留一基准 OLS 回归诊断对比：原始比例尺度 vs Laplace-Logit 尺度}
+  \label{tab:app_ols_diag}
+  \footnotesize
+  \setlength{\tabcolsep}{3.3pt}
+  \input{tables/tab15_app_ols_diag.tex}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{高残差结构异常配置（\texttt{Core-4}）与全局 ECI 最大偏离模型（\texttt{Broad-10}）案例审计}
+  \label{tab:app_cases}
+  \footnotesize
+  \setlength{\tabcolsep}{3.4pt}
+  \input{tables/tab16_app_cases.tex}
+\end{table}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig08_appendix_all_residuals.pdf}
+  \caption{\texttt{Core-4} 全部 \CoreFourN 个前沿模型配置在 Laplace-Logit 单因子模型下的标准化特化残差矩阵（按 Logit-PC1 降序分两栏排列）。}
+  \label{fig:app_residuals}
+\end{figure}
+
+% ===========================================================================
+% 附录 C：核心可复现分析代码节选
+% ===========================================================================
+\clearpage
+\section{核心可复现分析代码节选}\label{app:code}
+
+本项目全部可执行分析脚本已完整打包于随附复现压缩包（\texttt{code/run\_all.py} 支持一键端到端复现全部数据构建、统计建模、289 项双实现核验、图表导出与 PDF 编译）。受篇幅限制，以下节选各核心模块的关键算法实现（完整源码见复现包 \texttt{code/} 目录）。
+
+\begin{lstlisting}[style=pycode, caption={数据冻结快照 SHA256 校验、Laplace-Logit 变换与无约束 MVN-EM 估计（节选自 \texttt{code/common\_data.py}）}]
+SOURCE_URL = "https://epoch.ai/data/benchmark_data.zip"
+EXPECTED_SHA256 = "2c3df4dba84e0259e16dc02d77d66567bcdb606959b5b8faa288c38fa8368bc4"
+
+def verify_archive_sha256(zip_path: Path) -> str:
+    h = hashlib.sha256()
+    with zip_path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    digest = h.hexdigest()
+    if digest != EXPECTED_SHA256:
+        raise ValueError(f"Archive SHA256 mismatch: {digest}")
+    return digest
+
+def laplace_logit_transform(p: np.ndarray, n_items: np.ndarray) -> np.ndarray:
+    p_tilde = (n_items * p + 0.5) / (n_items + 1.0)
+    return np.log(p_tilde / (1.0 - p_tilde))
+
+def mvn_em(X: np.ndarray, max_iter: int = 2000, tol: float = 1e-10, ridge: float = 1e-8) -> dict:
+    """Unrestricted Multivariate Normal EM under MAR (non-circular, no low-rank bias)."""
+    n, p = X.shape
+    obs = ~np.isnan(X)
+    mu = np.nanmean(X, axis=0)
+    X_fill = np.where(obs, X, mu[None, :])
+    sigma = np.cov(X_fill, rowvar=False, ddof=0) + ridge * np.eye(p)
+    prev_ll = -np.inf
+    for it in range(1, max_iter + 1):
+        X_hat = X.copy()
+        extra_cov = np.zeros((p, p), dtype=float)
+        ll = 0.0
+        for i in range(n):
+            o = np.flatnonzero(obs[i])
+            m = np.flatnonzero(~obs[i])
+            xo_c = X[i, o] - mu[o]
+            Soo = sigma[np.ix_(o, o)]
+            sign, logdet = np.linalg.slogdet(Soo)
+            sol = np.linalg.solve(Soo, xo_c)
+            ll += -0.5 * (len(o) * np.log(2.0 * np.pi) + logdet + float(xo_c @ sol))
+            if len(m) > 0:
+                Smo = sigma[np.ix_(m, o)]
+                Smm = sigma[np.ix_(m, m)]
+                X_hat[i, m] = mu[m] + Smo @ sol
+                cond_cov = Smm - Smo @ np.linalg.solve(Soo, Smo.T)
+                extra_cov[np.ix_(m, m)] += cond_cov
+        mu_new = X_hat.mean(axis=0)
+        Xc = X_hat - mu_new[None, :]
+        sigma_new = (Xc.T @ Xc + extra_cov) / n + ridge * np.eye(p)
+        if abs(ll - prev_ll) < tol * max(1.0, abs(ll)):
+            mu, sigma = mu_new, sigma_new
+            break
+        mu, sigma, prev_ll = mu_new, sigma_new, ll
+    return {"mu": mu, "sigma": sigma, "X_imputed": X_hat, "iterations": it, "loglik": ll}
+\end{lstlisting}
+
+\begin{lstlisting}[style=pycode, caption={官方 \texttt{stderr} 蒙特卡洛测量误差传播与有界 Laplace-Logit Sigmoid 留出预测（节选自 \texttt{code/01\_core4\_scale\_cv.py}）}]
+def run_stderr_monte_carlo(P: np.ndarray, SE: np.ndarray, n_sim: int = 1000, seed: int = 20261115) -> dict:
+    rng = np.random.default_rng(seed)
+    base_pc1 = fit_pca(P, standardize=True)["t"][:, 0]
+    disc_list, shift_list = [], []
+    for _ in range(n_sim):
+        P_sim = np.clip(P + rng.normal(0.0, SE), 0.0, 1.0)
+        sim_pc1 = fit_pca(P_sim, standardize=True)["t"][:, 0]
+        if np.corrcoef(base_pc1, sim_pc1)[0, 1] < 0:
+            sim_pc1 = -sim_pc1
+        cmp = compare_scores(base_pc1, sim_pc1)
+        disc_list.append(cmp["strict_discordant_pairs"])
+        shift_list.append(cmp["max_rank_shift"])
+    return {
+        "disc_median": float(np.median(disc_list)),
+        "disc_ci95": [float(np.percentile(disc_list, 2.5)), float(np.percentile(disc_list, 97.5))],
+        "shift_median": float(np.median(shift_list)),
+    }
+
+def predict_logit_pca_sigmoid(Y_train: np.ndarray, Y_test_obs: np.ndarray, obs_idx: np.ndarray,
+                              target_idx: int, k: int = 1) -> np.ndarray:
+    """Zero-leakage fold-internal Logit-PCA reconstruction with pure Sigmoid inverse."""
+    pca = fit_pca(Y_train, standardize=True)
+    V_k = pca["v"][:, :k]
+    z_obs = (Y_test_obs - pca["mu"][obs_idx]) / pca["sd"][obs_idx]
+    V_obs = V_k[obs_idx, :]
+    scores, _, _, _ = np.linalg.lstsq(V_obs, z_obs.T, rcond=None)
+    z_hat_t = (V_k[target_idx, :] @ scores).ravel()
+    y_hat_t = pca["mu"][target_idx] + pca["sd"][target_idx] * z_hat_t
+    return 1.0 / (1.0 + np.exp(-y_hat_t))  # Guaranteed strictly inside (0, 1)
+\end{lstlisting}
+
+\begin{lstlisting}[style=pycode, caption={Schmid--Leiman 双因子分解与经验贝叶斯正则化 \texttt{missMDA-RegPCA}（节选自 \texttt{code/02\_multidomain\_efa\_cca\_eci.py}）}]
+def schmid_leiman_bifactor(pattern: np.ndarray, phi: np.ndarray, R: np.ndarray) -> dict:
+    """Orthogonalize oblique first-order EFA solution (Lambda, Phi) into g + S."""
+    g_2nd = fit_ml_efa_1factor(phi)["loadings"].ravel()
+    g_load = pattern @ g_2nd
+    U_2nd = np.diag(np.sqrt(np.clip(1.0 - g_2nd ** 2, 0.0, 1.0)))
+    S_load = pattern @ U_2nd
+    sum_g_sq = float(np.sum(g_load ** 2))
+    sum_s_sq = float(np.sum(S_load ** 2))
+    ecv = sum_g_sq / (sum_g_sq + sum_s_sq)
+    omega_h = float(np.sum(g_load) ** 2 / np.sum(R))
+    i_ecv = (g_load ** 2) / (g_load ** 2 + np.sum(S_load ** 2, axis=1))
+    return {"g": g_load, "S": S_load, "ecv": ecv, "omega_h": omega_h, "i_ecv": i_ecv}
+
+def fit_missmda_regpca(X_train: np.ndarray, ncp: int = 2, max_iter: int = 200, tol: float = 1e-7) -> dict:
+    """Iterative regularized PCA (Josse & Husson, 2016) with empirical-Bayes shrinkage."""
+    n, p = X_train.shape
+    obs = ~np.isnan(X_train)
+    mu = np.nanmean(X_train, axis=0)
+    sd = np.nanstd(X_train, axis=0, ddof=1)
+    Z = np.where(obs, (X_train - mu) / sd, 0.0)
+    for _ in range(max_iter):
+        Z_prev = Z.copy()
+        U, s, Vt = np.linalg.svd(Z, full_matrices=False)
+        sigma2 = float(np.sum(s[ncp:] ** 2) / max(1, (n - 1) * (p - ncp)))
+        shrink = np.maximum(0.0, 1.0 - (n - 1) * sigma2 / (s[:ncp] ** 2 + 1e-12))
+        Z_hat = (U[:, :ncp] * (s[:ncp] * shrink)) @ Vt[:ncp, :]
+        Z = np.where(obs, Z, Z_hat)
+        if np.linalg.norm(Z - Z_prev) / (np.linalg.norm(Z_prev) + 1e-12) < tol:
+            break
+    return {"mu": mu, "sd": sd, "Vt": Vt[:ncp, :], "s": s[:ncp], "shrink": shrink}
+\end{lstlisting}
+
+\begin{lstlisting}[style=pycode, caption={Friedman (1989) 双参数正则化判别分析（节选自 \texttt{code/03\_cluster\_manova\_da.py}）}]
+def fit_predict_friedman_rda(X_tr: np.ndarray, y_tr: np.ndarray, X_te: np.ndarray,
+                             lam: float, gamma: float) -> np.ndarray:
+    """Regularized Discriminant Analysis interpolating QDA (lam=0) and LDA (lam=1)."""
+    classes = np.unique(y_tr)
+    n, p = X_tr.shape
+    means = {c: X_tr[y_tr == c].mean(axis=0) for c in classes}
+    priors = {c: float(np.mean(y_tr == c)) for c in classes}
+    S_pool = sum((X_tr[y_tr == c] - means[c]).T @ (X_tr[y_tr == c] - means[c]) for c in classes)
+    S_pool = S_pool / max(1, n - len(classes))
+    log_post = np.zeros((len(X_te), len(classes)), dtype=float)
+    for j, c in enumerate(classes):
+        Xc = X_tr[y_tr == c] - means[c]
+        nc = len(Xc)
+        Sc = (Xc.T @ Xc) / max(1, nc - 1)
+        # Step 1: shrink class covariance toward pooled covariance via lambda
+        S_lam = ((1.0 - lam) * (nc - 1) * Sc + lam * (n - len(classes)) * S_pool) / (
+            (1.0 - lam) * (nc - 1) + lam * (n - len(classes))
+        )
+        # Step 2: shrink toward isotropic scalar matrix via gamma
+        tr_avg = float(np.trace(S_lam)) / p
+        S_reg = (1.0 - gamma) * S_lam + gamma * tr_avg * np.eye(p) + 1e-8 * np.eye(p)
+        sign, logdet = np.linalg.slogdet(S_reg)
+        diff = X_te - means[c]
+        quad = np.sum(diff * np.linalg.solve(S_reg, diff.T).T, axis=1)
+        log_post[:, j] = np.log(priors[c]) - 0.5 * (logdet + quad)
+    log_post -= np.max(log_post, axis=1, keepdims=True)
+    probs = np.exp(log_post)
+    return probs / probs.sum(axis=1, keepdims=True)
+\end{lstlisting}
+
+\begin{lstlisting}[style=pycode, caption={独立双实现复核入口：Bj\"orck--Golub QR+SVD CCA 与 \texttt{statsmodels} MANOVA（节选自 \texttt{code/04\_dual\_verify.py}）}]
+def cca_qr_svd_independent(X: np.ndarray, Y: np.ndarray) -> np.ndarray:
+    """Independent CCA via Bjorck-Golub QR factorization + SVD (no sklearn)."""
+    Xc = X - X.mean(axis=0, keepdims=True)
+    Yc = Y - Y.mean(axis=0, keepdims=True)
+    Qx, _ = linalg.qr(Xc, mode="economic")
+    Qy, _ = linalg.qr(Yc, mode="economic")
+    return np.clip(linalg.svdvals(Qx.T @ Qy), 0.0, 1.0)
+
+def manova_statsmodels_pillai(Y: np.ndarray, df_design: pd.DataFrame, formula: str) -> float:
+    """Independent Pillai trace check via statsmodels.multivariate.MANOVA."""
+    df_tmp = df_design.copy()
+    y_cols = [f"y{j}" for j in range(Y.shape[1])]
+    for j, col in enumerate(y_cols):
+        df_tmp[col] = Y[:, j]
+    res = MANOVA.from_formula(f"{' + '.join(y_cols)} ~ {formula}", data=df_tmp).mv_test()
+    return float(res.results[formula]["stat"].loc["Pillai's trace", "Value"])
+\end{lstlisting}

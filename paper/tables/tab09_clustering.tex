@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+面板 & Stress-1 & Hopkins & Ward $k^*$(Sil/Coph) & GMM最优(BIC/ICL) & Boot ARI & 跨法ARI & 组织CA $\chi^2(V)$ & 年代CA $\chi^2(V)$ \\
+\midrule
+\texttt{Core-4} ($n=54$) & $0.062$ & $0.617$ & $k=2$($0.44/0.62$) & tied-$k=1$ ($505/505$) & $0.766$ & $0.43/1.00$ & $17.6$($0.57$)* & --- \\
+\texttt{Internal-6} ($n=97$) & $0.041$ & $0.654$ & $k=2$($0.44/0.56$) & tied-$k=1$ ($960/960$) & $0.715$ & $0.44/0.96$ & $26.5$($0.52$)* & $17.4$($0.42$)** \\
+\texttt{Broad-10} ($n=83$) & $0.039$ & $0.643$ & $k=2$($0.45/0.67$) & tied-$k=2$ ($1174/1176$) & $0.438$ & $0.89/0.29$ & $18.7$($0.47$) & $27.6$($0.58$)** \\
+\texttt{ECI-Resid9} ($n=50$) & $0.158$ & $0.601$ & $k=2$($0.27/0.59$) & sph-$k=3$ ($1267/1278$) & $0.478$ & $0.91/0.76$ & $17.6$($0.59$)* & $2.5$($0.22$) \\
+\midrule
+\multicolumn{9}{p{15.6cm}}{\footnotesize 注：Stress-1 为非度量 SMACOF 2D 压力值；Hopkins 为 PCA 对齐超盒均值（相对同协方差 MVN 零假设超额 $+0.050\sim+0.072$）。Boot ARI 为 200 次自助重抽样 Ward $k^*$ 均值（\texttt{Broad-10} 的 GMM $k=2$ Boot ARI 达 $0.638$）；跨法 ARI 示「Ward vs GMM（同$k$）/ Ward vs $k$-means」。对应分析（CA）示 Ward $k^*$ 划分与组织/年代列联表 $\chi^2$ 及 Cram\'er's $V$（$^*p<0.05, ^{**}p<0.01$，10000 次精确蒙特卡洛检验）；\texttt{ECI-Resid9} 在 $k=3$ 下组织 CA 升至 $\chi^2=44.62, V=0.668$ ($p<0.001$)。} \\
+\bottomrule
+\end{tabular}

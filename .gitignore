@@ -1,0 +1,21 @@
+# Local submission zip archive (keep locally; raw scripts & sources are tracked directly)
+*.zip
+!data/Epoch_benchmark_data_20261114.zip
+
+# Redundant raster PNG figures (vector PDFs in figures/ are tracked for LaTeX compilation)
+figures/*.png
+
+# LaTeX build artifacts & duplicate paper/main.pdf (final report PDF is at repo root)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/main.pdf
+
+# Python & macOS clutter
+__pycache__/
+*.py[cod]
+.DS_Store

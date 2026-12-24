@@ -1,0 +1,74 @@
+% ===========================================================================
+% 第三节：严审四基准的尺度诊断、排序稳健性与评测噪声边界
+% ===========================================================================
+\section{严审四基准的尺度诊断、排序稳健性与评测噪声边界}\label{sec:core4}
+
+在将分析拓展至高维多域之前，本节首先在 100\% 统一内部协议的 \texttt{Core-4} 主样本（$n=\CoreFourN, p=\CoreFourP$）上建立严密的统计基准，回答两个先导性问题：其一，单维主成分在原始比例尺度下看似表现出的「残余失拟」究竟反映真实多维能力，还是有界比例变量在满分天花板附近的非线性扭曲？其二，各种汇总排序规则的差异相对于公开基准自带的评测抽样噪声究竟处于何种量级？
+
+\subsection{尺度失真机理与 Laplace-Logit 变换模型}
+
+考察图~\ref{fig:missing_ceiling}B 可以直观看到，\texttt{Core-4} 四项基准在前沿模型上的难度分布高度不均衡：SimpleQA（中位数 $44.9\%$）与 Chess（中位数 $36.0\%$）处于区分度充裕的中段区间；而 GPQA 中位数已达 $90.9\%$，Mock AIME 更是高达 $96.9\%$——在全部 \CoreFourN 个前沿配置中，有 $34$ 个（$63.0\%$）得分 $\ge 95\%$，更有 $9$ 个直接触及 $100\%$ 绝对满分（单变量偏度 $-1.836$，Shapiro--Wilk 检验 $p=5.7\times 10^{-7}$）。当潜变量能力 $\theta_i$ 通过 S 型作答函数映射为正确率 $p_{ij}\in[0,1]$ 时，顶部压缩会产生剧烈的异方差与相关性衰减（attenuation），使本应单调共变的强模型在饱和基准上被强行压平。
+
+为消除边界压缩同时保留各基准的题量信息，本文采用基于题量 $N_j$ 的 \textbf{Laplace 平滑 Logit 变换}作为主尺度：
+\begin{equation}\label{eq:laplace_logit}
+  \tilde{p}_{ij} = \frac{N_j p_{ij} + 0.5}{N_j + 1}, \qquad
+  y_{ij} = \operatorname{logit}(\tilde{p}_{ij}) = \ln\!\left(\frac{\tilde{p}_{ij}}{1-\tilde{p}_{ij}}\right),
+\end{equation}
+其中四项基准的题量分别为 $N_{\text{GPQA}}=198$、$N_{\text{AIME}}=45$、$N_{\text{SimpleQA}}=1000$ 与 $N_{\text{Chess}}=100$。相较于固定截断 $\operatorname{logit}(\operatorname{clip}(p_{ij},\varepsilon,1-\varepsilon))$，式~\eqref{eq:laplace_logit} 在贝叶斯 Beta$(\tfrac{1}{2},\tfrac{1}{2})$ Jeffreys 先验下具有明确的统计解释，且平滑幅度自动与各基准的题目数成反比；同时本文仍汇报 $\varepsilon=0.005$ 与 $\varepsilon=0.01$ 两种固定截断变体作为敏感性对照。
+
+在标准化观测矩阵 $\bm{Z}\in\mathbb{R}^{n\times p}$ 上，我们依次检验多元正态性（Mardia 多元偏度 $b_{1,p}$、峰度 $b_{2,p}$~\cite{mardia1970multivariate} 与 Henze--Zirkler 检验）、因子分析适配度（Kaiser--Meyer--Olkin 抽样适配度 KMO~\cite{kaiser1974index} 与 Bartlett 球形检验~\cite{bartlett1950tests}）、主成分维数（Horn 平行分析 95\% 阈值~\cite{horn1965parallel}），并拟合单因子最大似然因子分析模型（1F ML-EFA）：
+\begin{equation}\label{eq:1f_efa}
+  \bm{z}_i = \bm{\lambda} f_i + \bm{\epsilon}_i, \qquad f_i\sim \mathcal{N}(0,1), \quad \bm{\epsilon}_i\sim \mathcal{N}(\bm{0}, \bm{\Psi}), \quad \bm{\Sigma} = \bm{\lambda}\bm{\lambda}^\top + \bm{\Psi},
+\end{equation}
+其中 $\bm{\Psi}=\operatorname{diag}(\psi_1,\dots,\psi_p)$ 为特殊方差阵，在 $p=4$ 时自由度为 $\text{df}=\tfrac{1}{2}[(p-1)^2-(p+1)]=2$，可利用 Bartlett 修正似然比卡方统计量、Tucker--Lewis 指数（TLI）与标准化残差均方根（SRMR）精确诊断单维模型的结构失拟。
+
+\subsection{天花板伪影的实证消解}
+
+表~\ref{tab:core4_scale}、图~\ref{fig:missing_ceiling}C 与图~\ref{fig:scale_noise}A 汇总了原始比例尺度与多种 Logit 变体下的完整诊断对比，揭示出清晰的「天花板伪影」证据链：
+\begin{enumerate}
+  \item \textbf{相关结构显著修复：}在原始尺度下，高度饱和的 Mock AIME 与宽幅分布的 Chess 之间的 Pearson 相关系数被压低至 $r=0.550$；经 Laplace-Logit 展开顶部区间后，二者相关系数立即跃升至 $r=0.716$（增幅 $+0.166$，图~\ref{fig:missing_ceiling}C 红框），整体抽样适配度 KMO 同步由 \CoreRawKMO（勉强合格）跃升至 \CoreLogitKMO（良好）。
+  \item \textbf{单维解释力与非正态性同步改善：}标准化第一主成分解释方差比从原始尺度的 \CoreRawPCOnePct\%（1{,}000 次自助法 95\% CI：$[\CoreRawBootPCOneCILow\%, \CoreRawBootPCOneCIHigh\%]$）升至 \CoreLogitPCOnePct\%（95\% CI：$[\CoreLogitBootPCOneCILow\%, \CoreLogitBootPCOneCIHigh\%]$），第二特征值则从 \CoreRawEigTwo 明显回落至 \CoreLogitEigTwo（图~\ref{fig:scale_noise}A），Horn 平行分析在两种尺度下均严格保留 1 个有效主成分（95\% 阈值 $\lambda_1=1.50, \lambda_2=1.19$）。同时，Mardia 多元偏度由 \CoreRawMardiaSkew 降至 \CoreLogitMardiaSkew，Henze--Zirkler 统计量由 \CoreRawHZ（$p=$\,\CoreRawHZP）显著收敛至 \CoreLogitHZ（$p=$\,\CoreLogitHZP）。
+  \item \textbf{单因子失拟卡方骤降 66\%：}最具说服力的证据来自 1F ML-EFA 失拟检验。原始尺度下，单因子模型遭到强烈拒绝（$\chi^2(2)=\CoreRawEfaChiSq, p=$\,\CoreRawEfaP，TLI 仅 \CoreRawEfaTLI，SRMR 高达 \CoreRawEfaSRMR）；仅作无参单调的 Laplace-Logit 变换后，失拟卡方立刻大幅下降 $66\%$ 至 $\chi^2(2)=\CoreLogitEfaChiSq$（$p=$\,\CoreLogitEfaP），TLI 跃升至 \CoreLogitEfaTLI，SRMR 降至 \CoreLogitEfaSRMR，且与两种固定截断 Logit 变体高度一致（$\varepsilon=0.005$：TLI $=\CoreEpsFiveEfaTLI$，SRMR $=\CoreEpsFiveEfaSRMR$）。进一步检查局部残差发现，剩余失拟主要由 3 个极端特化配置驱动（附录表~\ref{tab:app_cases} Panel A：\texttt{claude-sonnet-4-6\_max}、\texttt{claude-sonnet-5\_max} 与 \texttt{gpt-5.4-nano\_high}）；在 Logit 尺度下剔除这 3 个高残差配置（$n=51$）后，单因子模型完全不被拒绝（$\chi^2(2)=\CoreDropThreeLogitEfaChiSq, p=$\,\CoreDropThreeLogitEfaP，TLI $=\CoreDropThreeLogitEfaTLI$，SRMR $=\CoreDropThreeLogitEfaSRMR$）。附录表~\ref{tab:app_ols_diag} 的留一基准 OLS 诊断同样印证了这一点：Mock AIME 残差正态性在 Logit 变换后由 $p=0.011$ 改善至 $p=0.822$，最大 Cook's $D$ 由 $0.80$ 骤降至 $0.19$。
+\end{enumerate}
+
+这一发现纠正了原始尺度分析中容易产生的误判：在 \texttt{Core-4} 四项基准内部，原始尺度下的强非正态与严重单因子失拟并非源于稳定的第二通用维度，而是由顶部天花板压缩与极少数高特化配置共同造成的尺度伪影。
+
+\begin{table}[htbp]
+  \centering
+  \caption{\texttt{Core-4} 尺度诊断、多元正态性检验与单因子最大似然因子分析（ML-EFA）对比}
+  \label{tab:core4_scale}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \input{tables/tab03_core4_scale.tex}
+\end{table}
+
+\subsection{汇总规则敏感性与官方 \texttt{stderr} 评测噪声边界}
+
+除尺度问题外，榜单实践还常争论「简单均值、Z 标准化均值、标准化主成分与协方差主成分何者更合理」。单纯报告两种排序之间的 Spearman $\rho$ 或逆序对数缺乏客观参照系——若基准本身在有限题目上的随机抽样误差就能导致大量名次互换，那么远小于抽样噪声的加权规则差异在统计上并无实质意义。
+
+为此，本文利用快照中四项基准 100\% 完备的官方评测标准误 $\hat{s}_{ij}=\texttt{stderr}_{ij}$，执行 $B=\NoiseMcN$ 次参数化蒙特卡洛测量误差传播实验：在每次模拟中，独立抽样扰动成绩 $p_{ij}^{(b)} = \operatorname{clip}\!\big(p_{ij} + \eta_{ij}^{(b)},\, 0,\, 1\big)$（其中 $\eta_{ij}^{(b)}\sim \mathcal{N}(0, \hat{s}_{ij}^2)$），重新计算标准化 PC1 与 Laplace-Logit PC1 排名，统计全部 $\binom{54}{2}=1{,}431$ 个模型对中与观测排名的严格逆序对数和最大单模型名次位移。同时，我们也精确复核并保留了纳入 7 条日期标记记录（$n=\CoreFourRecentN$）、52 模型组等权、逐项删去单一基准以及逐一移除全部 11 家研发机构（附录表~\ref{tab:app_org_sens}）的完整敏感性分析（表~\ref{tab:core4_sens}、图~\ref{fig:scale_noise}B）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{\texttt{Core-4} 汇总规则排序敏感性、删项稳健性与官方 \texttt{stderr} 蒙特卡洛评测噪声对照}
+  \label{tab:core4_sens}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \input{tables/tab04_core4_sensitivity.tex}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig02_ceiling_and_noise.pdf}
+  \caption{\texttt{Core-4} 特征值碎石对比与单因子失拟演进（A），以及汇总规则排序差异与 \NoiseMcN 次官方 \texttt{stderr} 评测抽样噪声区间对照（B）。}
+  \label{fig:scale_noise}
+\end{figure}
+
+表~\ref{tab:core4_sens} 与图~\ref{fig:scale_noise}B 给出了一项极具实践警示意义的定量边界：
+\begin{itemize}
+  \item \textbf{单次评测抽样噪声的真实量级：}仅靠官方 \texttt{stderr} 抽样波动（其中题量较小的 Mock AIME 与 GPQA 的观测噪声方差分别占各自横截面总方差的 \CoreAimeNoiseVarPct\% 与 \CoreGpqaNoiseVarPct\%，而千题级的 SimpleQA 仅占 \CoreSimpleqaNoiseVarPct\%），在原始标准化 PC1 上就足以产生中位数 \textbf{\NoiseRawDiscMed 对}严格逆序（95\% 区间 $[\NoiseRawDiscCILow, \NoiseRawDiscCIHigh]$，最大单模型位移中位数 \NoiseRawMaxShiftMed 位，95\% 区间 $[\NoiseRawMaxShiftCILow, \NoiseRawMaxShiftCIHigh]$）；在放大高分段梯度的 Laplace-Logit 尺度下，抽样噪声对应的逆序对中位数进一步达到 \NoiseLogitDiscMed 对（$[\NoiseLogitDiscCILow, \NoiseLogitDiscCIHigh]$）。
+  \item \textbf{绝大多数合理汇总规则的分歧已被评测噪声淹没：}标准化 Z-均值与标准化 PC1 几乎等价（$\rho=\CoreZMeanVsPCOneRho$，仅 \CoreZMeanVsPCOneDisc 对逆序、最大位移 \CoreZMeanVsPCOneMaxShift 位）；纳入 7 条日期标记记录（\CoreFlaggedSixOneDisc 对）、改为模型组等权（\CoreGroupEqDisc 对）乃至逐一移除任意一家研发机构（$\le\CoreOrgSensMaxDisc$ 对，附录表~\ref{tab:app_org_sens}）对主方向的扰动均可忽略。即便在原始等权均分（\CoreRawMeanVsPCOneDisc 对）与 Laplace-Logit PC1（\CoreLogitVsRawDisc 对）之间，其排序分歧依然严格落于评测噪声 95\% 区间下界（\NoiseRawDiscCILow 对）以下。
+  \item \textbf{唯一显著突破噪声边界的警示——未标准化协方差 PC1：}若直接对未标准化的原始比例矩阵作协方差主成分分析，由于 SimpleQA 与 Chess 的原始方差远高于已近饱和的 GPQA 与 Mock AIME，主成分权重会严重向低分宽幅任务倾斜，导致与标准化 PC1 产生高达 \textbf{\CoreUnstdVsStdDisc 对}严格逆序（$\rho=\CoreUnstdVsStdRho$，最大位移达 \CoreUnstdVsStdMaxShift 位），明确突破评测抽样噪声中位数。同时，逐基准删除检验显示，移除 SimpleQA 会带来 90 对逆序（最大位移 13 位），提示结晶事实知识维度对模型局部排序具有不可忽视的边际贡献。
+\end{itemize}
+
+最后，附录图~\ref{fig:app_residuals} 展示了全部 \CoreFourN 个配置在 Laplace-Logit 单因子模型下的标准化特化残差矩阵。可以清晰观察到，即便在纠正天花板失真后，部分前沿模型依然呈现系统性的跨任务偏离（例如 \path{claude-fable-5-2_max} 在 SimpleQA 上高达 $+1.62\sigma$ 而 GPQA 偏低 $-1.18\sigma$；\path{gpt-5.4-nano_high} 在 Chess 上偏强 $+1.45\sigma$ 而 SimpleQA 偏弱 $-0.85\sigma$）。然而，仅靠 $p=4$ 项基准在数学自由度上不足以识别多维潜因子（$m=2$ 时自由度为负）。因此，我们必须在下一节将视角拓展至多域宽面板与全局 ECI 残差空间，系统检验多维潜在能力结构与研发实验室认知指纹。

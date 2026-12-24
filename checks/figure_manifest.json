@@ -1,0 +1,95 @@
+{
+  "source_url": "https://epoch.ai/data/benchmark_data.zip",
+  "script": "code/05_plot_figures.py",
+  "n_figures": 8,
+  "figures": [
+    {
+      "figure_id": "fig01_missingness_and_ceiling",
+      "title_zh": "缺失选择性偏差、Core-4 天花板效应与相关矩阵尺度对比",
+      "png_path": "figures/fig01_missingness_and_ceiling.png",
+      "pdf_path": "figures/fig01_missingness_and_ceiling.pdf",
+      "width_px": 4504,
+      "height_px": 1586,
+      "dpi": 300,
+      "png_bytes": 784777,
+      "pdf_bytes": 283011
+    },
+    {
+      "figure_id": "fig02_ceiling_and_noise",
+      "title_zh": "Core-4 尺度诊断与排名不确定性对照",
+      "png_path": "figures/fig02_ceiling_and_noise.png",
+      "pdf_path": "figures/fig02_ceiling_and_noise.pdf",
+      "width_px": 3395,
+      "height_px": 1490,
+      "dpi": 300,
+      "png_bytes": 485211,
+      "pdf_bytes": 266513
+    },
+    {
+      "figure_id": "fig03_multidomain_efa_cca",
+      "title_zh": "Broad-10 三因子载荷分解与三队列域间典型相关对比",
+      "png_path": "figures/fig03_multidomain_efa_cca.png",
+      "pdf_path": "figures/fig03_multidomain_efa_cca.pdf",
+      "width_px": 4304,
+      "height_px": 2062,
+      "dpi": 300,
+      "png_bytes": 634608,
+      "pdf_bytes": 297084
+    },
+    {
+      "figure_id": "fig04_eci_lab_fingerprints",
+      "title_zh": "ECI 残差主成分空间与七大实验室认知指纹热图",
+      "png_path": "figures/fig04_eci_lab_fingerprints.png",
+      "pdf_path": "figures/fig04_eci_lab_fingerprints.pdf",
+      "width_px": 3921,
+      "height_px": 1766,
+      "dpi": 300,
+      "png_bytes": 723818,
+      "pdf_bytes": 249405
+    },
+    {
+      "figure_id": "fig05_mds_clusters_ca",
+      "title_zh": "Broad-10 非度量 MDS 图谱与 ECI 残差对应分析双标图",
+      "png_path": "figures/fig05_mds_clusters_ca.png",
+      "pdf_path": "figures/fig05_mds_clusters_ca.pdf",
+      "width_px": 3734,
+      "height_px": 1707,
+      "dpi": 300,
+      "png_bytes": 712205,
+      "pdf_bytes": 301675
+    },
+    {
+      "figure_id": "fig06_ecosystem_manova_rda",
+      "title_zh": "三层生态能力剖面与严格 LOMO 判别分析对比",
+      "png_path": "figures/fig06_ecosystem_manova_rda.png",
+      "pdf_path": "figures/fig06_ecosystem_manova_rda.pdf",
+      "width_px": 3717,
+      "height_px": 1704,
+      "dpi": 300,
+      "png_bytes": 518135,
+      "pdf_bytes": 267605
+    },
+    {
+      "figure_id": "fig07_bounded_cv_calibration",
+      "title_zh": "有界 Sigmoid 校准诊断与 LOMO / Org-LOO 留出预测误差总览",
+      "png_path": "figures/fig07_bounded_cv_calibration.png",
+      "pdf_path": "figures/fig07_bounded_cv_calibration.pdf",
+      "width_px": 3911,
+      "height_px": 1767,
+      "dpi": 300,
+      "png_bytes": 686274,
+      "pdf_bytes": 280039
+    },
+    {
+      "figure_id": "fig08_appendix_all_residuals",
+      "title_zh": "附录：Core-4 全部 54 个配置的 Laplace-Logit 标准化特化残差双栏热图",
+      "png_path": "figures/fig08_appendix_all_residuals.png",
+      "pdf_path": "figures/fig08_appendix_all_residuals.pdf",
+      "width_px": 4696,
+      "height_px": 3439,
+      "dpi": 300,
+      "png_bytes": 1350932,
+      "pdf_bytes": 264186
+    }
+  ]
+}
