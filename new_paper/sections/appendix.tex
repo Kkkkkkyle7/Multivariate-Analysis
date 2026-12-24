@@ -1,0 +1,67 @@
+\section{样本选择与得分尺度}
+KMO 衡量简单相关相对于偏相关的强弱，Bartlett 球形检验考察相关矩阵是否为单位阵 \citep{kaiser1974index,bartlett1950tests}。Mardia 检验考察多元偏度与峰度 \citep{mardia1970multivariate}。
+\tbl{t01}{样本组成与缺失情况}{tab01_cohorts.tex}{各面板的样本单位见正文。核心四项的 54 个配置属于 52 个模型组。六项和十项的 2025/2026 年模型数分别为 20/77 和 17/66。两份残差表取自官方 ECI 的逐项观测，选取的基准不同。}
+\par\vspace{13pt}
+\tbl{t02}{不同模型群体的评测覆盖率}{tab02_missingness.tex}{在 153 个具有 ECI 的近期模型中选列十项。观测率与分组覆盖率以百分数表示。$r$ 为是否观测与 ECI 的点二列相关，$\Delta$ECI 为有记录者减去无记录者的平均能力差。分组覆盖率采用双侧 Fisher 精确检验。星号标记外部评测，剑号标记未纳入十项面板的基准。}
+\par\vspace{13pt}
+\tbl{t03}{四项成绩的正态性、因子适用性和单因子拟合}{tab03_core4_scale.tex}{PC1 占比来自相关矩阵。Mardia 两列和 HZ 分别报告多元偏度、峰度及 Henze--Zirkler 检验的 $p$ 值。KMO 概括相关与偏相关的相对大小。TLI 越高、标准化残差均方根（SRMR）越低通常表示拟合越好。}
+\clearpage
+\section{排序敏感性与探索性因子分析}
+排名比较和因子分析的目标不同。前者只关心先后关系，后者考察相关矩阵能否由少数共同因子解释。
+\tbl{t04}{汇总规则、样本选择与测量扰动对排名的影响}{tab04_core4_sensitivity.tex}{参照为 54 个配置在原始尺度上的标准化 PC1。纳入额外记录时只比较共同配置。模拟行列出中位数及第 2.5、97.5 百分位数。最大位移按名次计。}
+\par\vspace{13pt}
+\tbl{t05}{因子数与样本选择对最大似然拟合的影响}{tab05_efa_fit.tex}{EM 使用可得观测估计协方差，CC 仅用完整样本。$m$ 为因子数。Heywood 标记独特方差不超过 0.005 的变量。六项三因子模型自由度为零。Clean-8 去掉了竞赛数学和决策推理，仍使用原十项面板中的 83 个模型。}
+\clearpage
+\section{因子载荷、典型相关与实验室分组}
+
+\tbl{t06}{十项评测的模式载荷与通用因子分解}{tab06_broad10_loadings.tex}{前三列为斜交模式载荷，星号标记外部评测。绝对值不低于 0.40 的载荷加粗。$h^2$ 和 $\psi$ 分别为共同度与独特方差，$g$ 为通用因子载荷，$S_1$ 至 $S_3$ 为领域载荷。I-ECV 表示该项共同方差中由通用因子解释的比例。}
+\par\vspace{13pt}
+\tbl{t07}{跨领域典型相关与留出验证}{tab07_cca.tex}{$\rho_1,\rho_2$ 为样本内典型相关。$\Lambda_1$ 为 Wilks 统计量。置换检验重复 5,000 次，LOMO 按模型组留出。末列分别列出两个方向的冗余指数。联合和分块 EM 通过不同的缺失处理比较跨块信息的影响。}
+\par\vspace{13pt}
+\tbl{t08}{扣除 ECI 预期后的分组差异}{tab08_eci_resid.tex}{括号中的 $G$ 指组数。二维分析使用前两个残差主成分，全维分析使用所有标准化残差。分组检验使用 5,000 次置换。实验室行只纳入至少有三个模型的机构，中美行不含欧洲模型。}
+\clearpage
+\section{聚类与组间推断}
+组间差异检验从均值、协方差及组内分散程度三个角度展开。单变量事后比较使用 Benjamini--Hochberg 方法控制错误发现率 \citep{benjamini1995fdr}。
+\tbl{t09}{模型分组的稳定性与对应分析}{tab09_clustering.tex}{Stress-1 衡量非度量 MDS 的二维失真。Sil、Coph 分别为轮廓系数和共表型相关。Boot ARI 为 200 次自助抽样后与原划分的一致性，跨法 ARI 依次比较 Ward 与同组数 GMM、$k$ 均值。最后两列为对应分析的 $\chi^2$ 与 Cramér's $V$，$^{*}p<0.05$，$^{**}p<0.01$。}
+\par\vspace{13pt}
+\tbl{t10}{组间均值、协方差和离散度检验}{tab10_manova.tex}{两组比较用 Hotelling $T^2$，多组或双因素比较用 Pillai 迹 $V$。PERM 为 PERMANOVA，DISP 为 PERMDISP，两者均置换 5,000 次。机构置换基于机构均值向量。双因素行的竖线后为控制变量。分组变量缺失或不在比较范围内的模型不纳入该行。}
+\clearpage
+\begingroup\renewcommand{\tableheight}{1.00}
+\section{正则化判别与四项成绩预测}
+本研究的 RDA 实现直接混合组内协方差与合并协方差，再向等方差矩阵收缩。令 $p$ 为维度，$I_p$ 为单位阵。
+\begin{align}
+ S_g(\lambda)&=(1-\lambda)\widehat\Sigma_g+\lambda\widehat\Sigma_P,\\
+ S_g(\lambda,\gamma)&=(1-\gamma)S_g(\lambda)+\gamma\,\frac{\operatorname{tr}S_g(\lambda)}p I_p .
+\end{align}
+\tbl{t11}{模型组留出下的分类结果}{tab11_discriminant.tex}{每行最优值加粗、次优值加下划线。BalAcc 为平衡准确率（\%），多分类 AUC 按一对其余取宏平均。RDA 以本轮留出 BalAcc 选参数；若按 AUC 选取，六项与十项中美判别的 AUC 分别为 0.833 和 0.873。最后一组标签来自全样本聚类，只表示对既有划分的可分性。}
+\par\vspace{7pt}
+\tbl{t12}{核心四项的遮蔽预测与越界次数}{tab12_cv_core4.tex}{RMSE 和平均绝对误差（MAE）以百分点为单位，越界按个数计。NMSE 按各训练折对应科目的原始方差归一化。最后四列为模型组留出时的分项 RMSE。两种留出的总体最低 RMSE 加粗，次低值加下划线。}
+\endgroup
+\clearpage
+\section{多域预测与机构敏感性}
+
+\tbl{t13}{多域面板的遮蔽预测}{tab13_cv_multidomain.tex}{各面板最低 RMSE 加粗，次低值加下划线。误差以百分点计。NMSE 为相对于该面板同一留出方式下均值基线的均方误差比，与四项表的分母不同。每一折仅根据训练集拟合模型，测试集中每次只遮住一个已观测单元。}
+\par\vspace{13pt}
+\tbl{t14}{逐一移除机构后的主成分排序}{tab14_app_org_sens.tex}{依次剔除一家机构，重估标准化主成分方向，再投影全部 54 个配置，与原排序比较。本表衡量排序敏感性，与预测未知机构缺项的任务不同。}
+\clearpage
+\section{模型诊断与复现核查}
+
+\tbl{t15}{四项回归的残差和影响点诊断}{tab15_app_ols_diag.tex}{以其余三项成绩预测目标项。VIF 为方差膨胀因子，BP 为学生化 Breusch--Pagan 检验，Shapiro 为残差正态性检验。末列按 $4/54$ 的经验阈值统计高影响记录。}
+\par\vspace{13pt}
+\tbl{t16}{偏离总体趋势的代表性配置与模型}{tab16_app_cases.tex}{A 组依次列出原始尺度第一主成分重构残差范数最大的三个配置和 Logit 空间 $T^2$ 最大的两个配置。B 组用十项 PC1 线性回归 ECI，所列差值为实测 ECI 减预测 ECI，与逐项得分残差的单位不同。}
+\par\vspace{13pt}
+\tbl{t17}{两套实现的数值比对}{tab17_app_dual_verify.tex}{独立脚本直接读取原始压缩包，逐项比较数据构建和指定统计量。这一步检查计算一致性，不能替代模型假设的检验。完整的 289 条核对记录见重跑结果包中的 \texttt{checks/dual\_verification\_table.csv}。}
+\clearpage
+\section{各配置的单项偏差}
+核心四项采用平滑 Logit 变换。令 $\bm Z$ 为按列标准化的成绩矩阵，$\bm v_1$ 为第一主成分的单位载荷向量。每个格子为 $\bm Z-\bm Z\bm v_1\bm v_1^\top$ 的一个元素。各项残差均在标准化尺度上计算。正文图~\ref{fig:res} 则以官方 ECI 为参照，单位是百分点。
+\begin{center}
+\includegraphics[width=\linewidth]{f8.pdf}
+\captionof{figure}{54 个推理配置在四项基准上的标准化重构残差。按第一主成分得分从左栏到右栏降序排列，蓝色为正，橙色为负。两栏使用相同色标。}\label{fig:full}
+\end{center}
+\subsection{复现路径}
+冻结数据为 \texttt{data/Epoch\_benchmark\_data\_20261114.zip}，SHA256 校验值为\\
+{\small\texttt{\SourceShaFull}}。
+
+本文使用仓库版本 \texttt{47fc9b1}。主分析使用 Python 3.11.15，独立复核使用 Python 3.13.12 与 statsmodels 0.14.6。\texttt{code/run\_all.py} 从冻结快照构建样本。核心四项的基线数据和历史结果均存放在仓库的 \texttt{data/baseline\_reference/} 目录下，文件名为 \texttt{main\_data.csv} 和 \texttt{results.json}。
+
+脚本 01 重新估计主成分及留出预测结果，逐项对照历史基线。脚本 04 独立读取原始归档，复核数据构建与核心统计量。本次重跑通过全部 \ParityChecksN{} 项基线核对与 \DualVerifyRowsN{} 项独立复核，最大绝对误差分别为 \ParityMaxDiff{} 和 \DualVerifyMaxDiff{}。本版使用 \texttt{new\_paper/draw.py} 制图，并以 XeLaTeX 编译 \texttt{new\_paper/main.tex}。

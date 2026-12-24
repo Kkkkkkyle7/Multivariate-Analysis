@@ -1,0 +1,26 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{LDA} & \multicolumn{2}{c}{QDA} & \multicolumn{2}{c}{Friedman RDA} & \multicolumn{2}{c}{L2 Logistic (平衡)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+判别任务与队列 & $n$ & BalAcc & AUC & BalAcc & AUC & $(\lambda,\gamma)$ / BalAcc & AUC & BalAcc & AUC \\
+\midrule
+\multicolumn{10}{l}{\textcolor{teal}{中美分组判别}} \\
+\texttt{Core-4} 原始尺度 & $52$ & $64.1$ & $\underline{0.727}$ & $60.2$ & $0.682$ & $(0.25,0)$ $\underline{66.7}$ & $0.684$ & $\mathbf{68.4}$ & $\mathbf{0.772}$ \\
+\texttt{Core-4} Logit 尺度 & $52$ & $\underline{67.1}$ & $0.766$ & $65.8$ & $0.747$ & $(0.75,0)$ $\mathbf{71.4}$ & $\mathbf{0.781}$ & $65.8$ & $\underline{0.774}$ \\
+\texttt{Internal-6} Logit & $95$ & $66.2$ & $0.727$ & $\mathbf{74.9}$ & $\mathbf{0.819}$ & $(0,0)$ $\mathbf{74.9}$ & $\mathbf{0.819}$ & $\underline{67.2}$ & $\underline{0.746}$ \\
+\texttt{Broad-10} Logit & $82$ & $66.9$ & $0.808$ & $71.2$ & $0.805$ & $(0.25,0.05)$ $\underline{76.4}$ & $\mathbf{0.863}$ & $\mathbf{77.5}$ & $\underline{0.821}$ \\
+\midrule
+\multicolumn{10}{l}{\textcolor{teal}{开放状态与发布年份}} \\
+\texttt{Internal-6} 三类分组 & $88$ & $38.2$ & $0.666$ & $\underline{49.9}$ & $\mathbf{0.692}$ & $(0,0)$ $\underline{49.9}$ & $\mathbf{0.692}$ & $\mathbf{51.1}$ & $\underline{0.682}$ \\
+\texttt{Internal-6} 2025 vs 2026 & $97$ & $83.7$ & $0.940$ & $82.4$ & $0.941$ & $(0.5,0)$ $\mathbf{91.2}$ & $\mathbf{0.953}$ & $\underline{89.2}$ & $\underline{0.944}$ \\
+\texttt{Broad-10} 2025 vs 2026 & $83$ & $85.2$ & $0.916$ & $72.0$ & $0.832$ & $(0.25,0.05)$ $\mathbf{88.9}$ & $\mathbf{0.939}$ & $\underline{88.8}$ & $\underline{0.926}$ \\
+\midrule
+\multicolumn{10}{l}{\textcolor{teal}{对已有聚类标签的判别}} \\
+\texttt{Internal-6} Ward ($k=2$) & $97$ & $\underline{93.9}$ & $0.989$ & $91.8$ & $0.958$ & $(0.75,0)$ $\underline{93.9}$ & $\underline{0.990}$ & $\mathbf{98.0}$ & $\mathbf{0.999}$ \\
+\texttt{Internal-6} Ward ($k=3$) & $97$ & $91.7$ & $\underline{0.991}$ & $89.2$ & $0.963$ & $(0.25,0)$ $\underline{95.4}$ & $0.988$ & $\mathbf{97.1}$ & $\mathbf{0.999}$ \\
+\texttt{Internal-6} GMM ($k=2$) & $97$ & $\mathbf{100.0}$ & $\mathbf{1.000}$ & $95.6$ & $\mathbf{1.000}$ & $(0.5,0)$ $\mathbf{100.0}$ & $\mathbf{1.000}$ & $\underline{98.4}$ & $\underline{0.994}$ \\
+\texttt{Broad-10} Ward ($k=2$) & $83$ & $\underline{94.0}$ & $0.970$ & $87.9$ & $0.936$ & $(0.5,0.05)$ $\underline{94.0}$ & $\underline{0.988}$ & $\mathbf{96.6}$ & $\mathbf{0.998}$ \\
+\texttt{Broad-10} Ward ($k=3$) & $83$ & $\underline{95.8}$ & $0.978$ & $71.6$ & $0.884$ & $(1,0.05)$ $\mathbf{96.5}$ & $\underline{0.982}$ & $\mathbf{96.5}$ & $\mathbf{0.998}$ \\
+\texttt{Broad-10} GMM ($k=2$) & $83$ & $97.1$ & $\mathbf{1.000}$ & $91.2$ & $0.933$ & $(0.5,0.05)$ $\mathbf{100.0}$ & $\mathbf{1.000}$ & $\underline{98.5}$ & $\underline{0.999}$ \\
+\bottomrule
+\end{tabular}

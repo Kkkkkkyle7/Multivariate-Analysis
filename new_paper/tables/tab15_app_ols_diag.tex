@@ -1,0 +1,15 @@
+\begin{tabular}{llrrrrrlr}
+\toprule
+尺度 & 因变量 & $R^2$ & 调整$R^2$ & 最大VIF & BP $p$ & Shapiro $p$ & 最大 Cook's $D$ (模型) & 超$4/n$数 \\
+\midrule
+原始比例 & GPQA & $0.799$ & $0.787$ & $2.81$ & $0.183$ & $0.141$ & $0.57$ (\texttt{gpt-5.4-nano\_high}) & 6 \\
+ & AIME & $0.710$ & $0.693$ & $3.56$ & $0.155$ & $0.011$ & $0.80$ (\texttt{claude-sonnet-4-6\_max}) & 5 \\
+ & SQA & $0.734$ & $0.718$ & $3.72$ & $0.658$ & $0.767$ & $0.22$ (\texttt{claude-fable-5-2\_max}) & 6 \\
+ & Chess & $0.638$ & $0.616$ & $4.94$ & $0.059$ & $0.696$ & $0.53$ (\texttt{gpt-5.4-nano\_high}) & 4 \\
+\midrule
+Laplace-Logit & GPQA & $0.740$ & $0.725$ & $3.05$ & $0.003$ & $0.459$ & $0.85$ (\texttt{claude-fable-5-2\_max}) & 6 \\
+ & AIME & $0.677$ & $0.658$ & $3.02$ & $0.703$ & $0.822$ & $0.19$ (\texttt{claude-opus-5-5\_max}) & 5 \\
+ & SQA & $0.674$ & $0.654$ & $3.07$ & $0.039$ & $0.040$ & $0.65$ (\texttt{claude-fable-5-2\_max}) & 4 \\
+ & Chess & $0.673$ & $0.654$ & $3.84$ & $0.021$ & $0.187$ & $0.39$ (\texttt{gpt-5.4-nano\_high}) & 2 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,93 @@
+% !TeX program = xelatex
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage[UTF8,scheme=plain,heading=false,fontset=none]{ctex}
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,array,tabularx,multirow,adjustbox}
+\usepackage{balance,etoolbox,listings,xurl,enumitem,ragged2e}
+\patchcmd{\thebibliography}{References}{参考文献}{}{}
+% Static TrueType fonts provide explicit Unicode maps for PDF.js.
+\setCJKmainfont[Path=fonts/,BoldFont=StudySerifSC-Bold.ttf,ItalicFont=StudySerifSC-Regular.ttf]{StudySerifSC-Regular.ttf}
+\setCJKsansfont[Path=fonts/,BoldFont=StudySerifSC-Bold.ttf]{StudySerifSC-Regular.ttf}
+\setCJKmonofont[Path=fonts/,BoldFont=StudySerifSC-Bold.ttf]{StudySerifSC-Regular.ttf}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont[Scale=.87]{Latin Modern Mono}
+\definecolor{ink}{HTML}{162F4A}
+\definecolor{teal}{HTML}{15636F}
+\definecolor{muted}{HTML}{425766}
+\definecolor{rulegray}{HTML}{A9BDC1}
+\input{authors}
+\hypersetup{colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=teal,
+pdftitle={\papertitle},
+pdfauthor={余家玮，李叶，杨巨豪},bookmarksnumbered=true}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\abstractname}{摘\quad 要}
+\renewcommand{\lstlistingname}{代码}
+\setcitestyle{authoryear,round,semicolon,aysep={,}}
+\setlength{\titlebox}{119pt}
+\setlength{\emergencystretch}{2.5em}
+\captionsetup{hypcap=false,labelfont={bf,color=ink},labelsep=quad,font=small,justification=justified,singlelinecheck=false,skip=4pt}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\setcounter{dbltopnumber}{1}
+\renewcommand{\dbltopfraction}{.74}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\setlength{\parskip}{2pt plus .3pt minus .2pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\aboverulesep}{.35ex}
+\setlength{\belowrulesep}{.42ex}
+\setlength{\heavyrulewidth}{.8pt}
+\setlength{\lightrulewidth}{.4pt}
+\setlength{\cmidrulewidth}{.35pt}
+\setlength{\parindent}{1em}
+\setlist{nosep,leftmargin=1.6em}
+\graphicspath{{figures/}}
+\newcommand{\focus}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\widefig}[3]{\begin{figure*}[!t]\centering
+  \includegraphics[width=\textwidth]{f#1.pdf}\caption{#2}\label{fig:#3}\end{figure*}}
+\newcommand{\tabnote}[1]{\par\smallskip{\fontsize{8.5}{11}\selectfont\color{muted}\noindent #1\par}}
+\newcommand{\tableheight}{1.11}
+\newcommand{\tbl}[4]{\par\noindent\begin{minipage}{\linewidth}
+\captionof{table}{#2}\label{tab:#1}
+\centering\fontsize{9}{11.25}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{\tableheight}
+\begin{adjustbox}{max width=\linewidth}\input{tables/#3}\end{adjustbox}
+\par\raggedright\tabnote{#4}
+\end{minipage}\par}
+\lstdefinestyle{pycode}{language=Python,keywordstyle=\color{ink},commentstyle=\color{muted},
+stringstyle=\color{teal},frame=lines,framerule=.4pt,rulecolor=\color{rulegray},basicstyle=\ttfamily\fontsize{8.5}{10.5}\selectfont,
+breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,captionpos=t,aboveskip=8pt,belowskip=7pt}
+\input{numbers}
+\begin{document}
+\raggedbottom
+\twocolumn[{\begin{minipage}{\textwidth}
+\centering
+\hrule height 1.05pt\relax\vspace{7pt}
+{\fontsize{16}{22}\selectfont\bfseries\papertitle\par}
+\vspace{7pt}\hrule height .55pt\relax\vspace{9pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{.78\textwidth}{@{\extracolsep{\fill}}ccc@{}}
+\authorsline
+\end{tabular*}}\par\vspace{14pt}
+\end{minipage}}]
+\linespread{1.18}\selectfont
+\suppressfloats[t]
+\input{sections/01_intro}
+\input{sections/02_measurement}
+\input{sections/03_factors}
+\input{sections/04_profiles}
+\input{sections/05_groups}
+\input{sections/06_prediction}
+\input{sections/07_discussion}
+\input{sections/references}
+\onecolumn
+\appendix
+\linespread{1.04}\selectfont
+\input{sections/appendix}
+\input{sections/code}
+\end{document}
+

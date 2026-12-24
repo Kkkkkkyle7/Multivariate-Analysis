@@ -1,0 +1,100 @@
+\clearpage
+\section{主要算法的实现节选}
+以下片段取自仓库脚本。为便于核查，按估计步骤排列，各段沿用所属函数中的局部变量。完整实现见 \texttt{code/} 目录。
+\begin{lstlisting}[style=pycode,caption={按缺失模式计算条件均值与条件协方差（common\_data.py）}]
+for pat, idxs in patterns.items():
+    obs_idx = np.flatnonzero(pat)
+    mis_idx = np.flatnonzero(~np.array(pat))
+    if len(mis_idx) == 0:
+        continue
+    S_oo = sigma[np.ix_(obs_idx, obs_idx)]
+    S_mo = sigma[np.ix_(mis_idx, obs_idx)]
+    S_mm = sigma[np.ix_(mis_idx, mis_idx)]
+    B = np.linalg.solve(S_oo + ridge * np.eye(len(obs_idx)), S_mo.T).T
+    cond_cov = S_mm - B @ S_mo.T
+    X_obs_sub = X[np.ix_(idxs, obs_idx)]
+    X_mis_hat = mu[mis_idx][None, :] + (X_obs_sub - mu[obs_idx][None, :]) @ B.T
+    X_new[np.ix_(idxs, mis_idx)] = X_mis_hat
+    extra_cov[np.ix_(mis_idx, mis_idx)] += len(idxs) * cond_cov
+\end{lstlisting}
+\begin{lstlisting}[style=pycode,caption={用单项标准误扰动成绩并重算排名（脚本 01）}]
+for m in range(n_mc):
+    noise = rng.normal(loc=0.0, scale=se_mat)
+    x_pert = np.clip(x_base + noise, 0.0, 1.0)
+
+    pr = fit_pca(x_pert, standardize=True)
+    sc_r = pr["t"][:, 0].copy()
+    if np.corrcoef(base_raw_pc1, sc_r)[0, 1] < 0:
+        sc_r = -sc_r
+    cmp_r = compare_scores(base_raw_pc1, sc_r)
+    rec["raw"]["pc1_ratio"][m] = pr["ev"][0] / pr["ev"].sum()
+    rec["raw"]["pc2_ratio"][m] = pr["ev"][1] / pr["ev"].sum()
+    for k in ("spearman", "kendall_tau_b", "strict_discordant_pairs", "max_rank_shift"):
+        rec["raw"][k][m] = cmp_r[k]
+\end{lstlisting}
+\begin{lstlisting}[style=pycode,caption={由斜交载荷得到通用因子与领域因子的贡献（脚本 02）}]
+u2 = np.sqrt(np.clip(1.0 - gamma ** 2, 0.0, None))
+g_load = Lambda @ gamma  # (p,)
+if np.sum(g_load) < 0:
+    g_load = -g_load
+    gamma = -gamma
+grp_load = Lambda * u2[None, :]  # (p, m)
+
+repro_sl = np.outer(g_load, g_load) + grp_load @ grp_load.T
+repro_obl = Lambda @ Phi @ Lambda.T
+repro_diff = float(np.linalg.norm(repro_sl - repro_obl, ord="fro"))
+
+ss_g = float(np.sum(g_load ** 2))
+ss_grp = np.sum(grp_load ** 2, axis=0)
+ss_common = ss_g + float(np.sum(ss_grp))
+ecv = float(ss_g / ss_common) if ss_common > 0 else np.nan
+\end{lstlisting}
+\clearpage\subsection{留出重构、分类与独立核对}
+\begin{lstlisting}[style=pycode,caption={保留主要奇异值并按估计的噪声水平收缩（脚本 02）}]
+dof_resid = max((n - 1 - ncp) * (p - ncp), 1)
+sigma2 = float(np.sum(d[ncp:] ** 2) / dof_resid)
+
+d_top = d[:ncp]
+eig_top = (d_top ** 2) / (n - 1.0)
+shrink = np.clip(1.0 - sigma2 / np.maximum(eig_top, 1e-12), 0.0, 1.0)
+d_shrunk = d_top * shrink
+
+Z_hat = (U[:, :ncp] * d_shrunk[None, :]) @ Vt[:ncp, :]
+X_hat = mu[None, :] + Z_hat * sd[None, :]
+\end{lstlisting}
+\begin{lstlisting}[style=pycode,caption={根据其余已测项目估计被遮住的单项成绩（脚本 02）}]
+z_obs = (x_row[obs_idx] - mu[obs_idx]) / sd[obs_idx]
+V_obs = V_k[obs_idx, :]
+A = V_obs.T @ V_obs + np.diag(sigma2 / signal_var)
+t_hat = np.linalg.solve(A, V_obs.T @ z_obs)
+z_hat_j = float(V_k[target_j, :] @ t_hat)
+return float(mu[target_j] + sd[target_j] * z_hat_j)
+\end{lstlisting}
+\begin{lstlisting}[style=pycode,caption={在类别内协方差和合并协方差之间收缩（脚本 03）}]
+S_blend = (1.0 - self.lam) * covs[c] + self.lam * S_pool
+tr_avg = float(np.trace(S_blend) / p)
+S_reg = (1.0 - self.gamma) * S_blend + self.gamma * tr_avg * np.eye(p)
+S_reg = 0.5 * (S_reg + S_reg.T)
+min_eig = float(np.min(linalg.eigvalsh(S_reg)))
+if min_eig < self.jitter:
+    S_reg = S_reg + (self.jitter - min_eig + self.jitter) * np.eye(p)
+_, ld = np.linalg.slogdet(S_reg)
+self.logdet_[c] = float(ld)
+self.cov_inv_[c] = linalg.inv(S_reg)
+\end{lstlisting}
+\begin{lstlisting}[style=pycode,caption={以 QR 分解和奇异值分解复核典型相关（脚本 04）}]
+def cca_via_qr_svd(x: np.ndarray, y: np.ndarray) -> Dict[str, Any]:
+    """Exact CCA via reduced QR (scipy.linalg.qr) + SVD (scipy.linalg.svd)."""
+    xc = np.asarray(x, dtype=float) - np.mean(x, axis=0)
+    yc = np.asarray(y, dtype=float) - np.mean(y, axis=0)
+    qx, _ = linalg.qr(xc, mode="economic")
+    qy, _ = linalg.qr(yc, mode="economic")
+    rhos = linalg.svd(qx.T @ qy, compute_uv=False)
+    rhos = np.clip(rhos, 0.0, 1.0)
+    wilks_all = np.array([float(np.prod(1.0 - rhos[k:] ** 2)) for k in range(len(rhos))])
+    return {
+        "rhos": rhos,
+        "wilks_lambdas": wilks_all,
+        "wilks_lambda_1": float(wilks_all[0]),
+    }
+\end{lstlisting}
