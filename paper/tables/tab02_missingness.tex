@@ -1,6 +1,6 @@
-\begin{tabular}{llrrrrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
 \toprule
-基准（*外部） & 领域 & 观测率 & $r(\text{obs},\text{ECI})$ & $\Delta\text{ECI}$ & 闭源\% & 开源\% & 闭/开 $p$ & 美/中\% & 美/中 $p$ \\
+基准 & 领域 & 观测率 & $r(\text{obs},\text{ECI})$ & $\Delta\text{ECI}$ & 闭源\% & 开源\% & 闭/开 $p$ & 美/中\% & 美/中 $p$ \\
 \midrule
 GPQA 科学推理 & 科学推理 & $85.6$ & $+0.04$ & $+1.2$ & $84.8$ & $86.0$ & $1.000$ & $84.4/88.7$ & $0.624$ \\
 Mock AIME 数学 & 竞赛数学 & $85.6$ & $+0.14$ & $+3.8$ & $85.9$ & $84.2$ & $0.815$ & $85.4/86.8$ & $1.000$ \\
@@ -13,7 +13,5 @@ Chess 棋局 & 策略棋局 & $54.2$ & $+0.62$ & $+12.2$ & $67.4$ & $31.6$ & $2.
 \midrule
 FrontierMath T4$^{\dagger}$ & 前沿数学T4 & $47.1$ & $+0.72$ & $+14.3$ & $60.9$ & $28.1$ & $1.1\times 10^{-4}$ & $58.3/28.3$ & $5.7\times 10^{-4}$ \\
 MirrorCode 代码$^{\dagger}$ & 代码生成 & $25.5$ & $+0.64$ & $+14.5$ & $37.0$ & $8.8$ & $1.0\times 10^{-4}$ & $33.3/11.3$ & $0.003$ \\
-\midrule
-\multicolumn{10}{p{15.6cm}}{\footnotesize 注：在 $n=153$ 个具有 ECI 评分的 2025--2026 模型上审计；$\Delta\text{ECI}=\overline{\text{ECI}}_{\text{obs}}-\overline{\text{ECI}}_{\text{mis}}$；$p$ 为双侧 Fisher 精确检验。$^{\dagger}$为因覆盖率过低/高度选择性而未纳入 \texttt{Broad-10} 的前沿基准。Little's MCAR 检验拒绝完全随机缺失：\texttt{Internal-6} 原始 $\chi^2(57)=91.49$ ($p=0.003$)、Logit $p=0.042$；\texttt{Broad-10} 原始 $\chi^2(180)=254.02$ ($2.3\times 10^{-4}$)、Logit $p=0.032$。} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}

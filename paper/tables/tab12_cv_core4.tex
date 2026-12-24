@@ -1,10 +1,10 @@
-\begin{tabular}{lrrrrrrrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
 \toprule
- & \multicolumn{4}{c}{LOMO-52 留出} & \multicolumn{3}{c}{Org-LOO-11 留出} & \multicolumn{4}{c}{LOMO 分项 RMSE (pp)} \\
+ & \multicolumn{4}{c}{模型组留出（52 折）} & \multicolumn{3}{c}{机构留出（11 折）} & \multicolumn{4}{c}{模型组留出的分项 RMSE} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-12}
 方法 & RMSE & MAE & NMSE & 越界 & RMSE & NMSE & 越界 & GPQA & AIME & SQA & Chess \\
 \midrule
-\multicolumn{12}{l}{\textit{A. 原始尺度线性预测（无界）}} \\
+\multicolumn{12}{l}{\textcolor{teal}{A. 原始尺度线性预测}} \\
 Mean 基线 & $13.04$ & $8.93$ & $1.113$ & 0 & $13.44$ & $1.237$ & 0 & $4.28$ & $5.95$ & $17.59$ & $17.80$ \\
 Linear-OLS & $7.86$ & $5.33$ & $0.358$ & 7 & $8.15$ & $0.417$ & 7 & $2.09$ & $3.58$ & $9.77$ & $11.61$ \\
 Linear-Ridge & $7.85$ & $5.32$ & $0.357$ & 7 & $8.17$ & $0.422$ & 7 & $2.08$ & $3.57$ & $9.74$ & $11.59$ \\
@@ -12,14 +12,12 @@ Linear-PCA1 & $9.07$ & $5.94$ & $0.494$ & 13 & $9.39$ & $0.570$ & 14 & $2.42$ & 
 Linear-PCA2 & $8.92$ & $6.06$ & $0.444$ & 11 & $9.02$ & $0.587$ & 14 & $2.23$ & $4.10$ & $10.82$ & $13.39$ \\
 Linear-PLS1 & $8.65$ & $5.74$ & $0.452$ & 8 & $9.05$ & $0.534$ & 9 & $2.31$ & $4.09$ & $10.91$ & $12.57$ \\
 \midrule
-\multicolumn{12}{l}{\textit{B. Laplace-Logit 有界 Sigmoid 预测（数学保证 0 越界）}} \\
+\multicolumn{12}{l}{\textcolor{teal}{B. 平滑 Logit 与 Sigmoid 反变换}} \\
 Logit-Mean & $13.09$ & $8.83$ & $1.127$ & 0 & $13.53$ & $1.256$ & 0 & $4.30$ & $5.98$ & $17.64$ & $17.88$ \\
-Logit-OLS & $7.51$ & $5.06$ & $0.361$ & 0 & $8.49$ & $0.456$ & 0 & $2.27$ & $3.64$ & $10.40$ & $9.96$ \\
+Logit-OLS & $\underline{7.51}$ & $5.06$ & $0.361$ & 0 & $8.49$ & $0.456$ & 0 & $2.27$ & $3.64$ & $10.40$ & $9.96$ \\
 Logit-Ridge & $\mathbf{7.49}$ & $5.05$ & $0.363$ & 0 & $8.35$ & $0.461$ & 0 & $2.29$ & $3.67$ & $10.33$ & $9.94$ \\
-Logit-PCA1 & $7.68$ & $5.09$ & $0.398$ & 0 & $7.76$ & $0.453$ & 0 & $2.38$ & $3.98$ & $10.93$ & $9.75$ \\
+Logit-PCA1 & $7.68$ & $5.09$ & $0.398$ & 0 & $\underline{7.76}$ & $0.453$ & 0 & $2.38$ & $3.98$ & $10.93$ & $9.75$ \\
 Logit-PCA2 & $8.99$ & $6.17$ & $0.513$ & 0 & $9.55$ & $0.668$ & 0 & $2.56$ & $4.71$ & $13.55$ & $10.55$ \\
 Logit-PLS1 & $7.58$ & $5.05$ & $0.401$ & 0 & $\mathbf{7.75}$ & $0.463$ & 0 & $2.41$ & $4.01$ & $10.54$ & $9.85$ \\
-\midrule
-\multicolumn{12}{p{15.6cm}}{\footnotesize 注：所有预测均还原至 $[0,100]$ 百分点（pp）评估（共 $216$ 单元），NMSE 分母统一为训练折原始尺度方差；越界指预测落于 $[0,1]$ 外。配对折级 Wilcoxon 检验：Logit-PCA1 显著优于 Linear-PCA1（LOMO $p=0.021$, Org-LOO $p=0.042$）；Logit-OLS 显著优于 Linear-OLS（LOMO $p=0.020$）；Logit-PLS1 显著优于 Linear-PLS1（LOMO $p=0.003$, Org-LOO $p=0.010$）；Logit-PCA1 显著优于 Logit-PCA2（LOMO $p=0.011$, Org-LOO $p=0.014$）。} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}

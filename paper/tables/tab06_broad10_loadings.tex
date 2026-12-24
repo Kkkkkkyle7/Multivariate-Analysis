@@ -1,8 +1,8 @@
-\begin{tabular}{lrrrrrrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
 \toprule
  & \multicolumn{5}{c}{Oblimin 3 因子模式载荷} & \multicolumn{5}{c}{Schmid--Leiman 双因子分解} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-11}
-基准（*外部） & $F_1$ & $F_2$ & $F_3$ & $h^2$ & $\psi$ & $g$ & $S_1$ & $S_2$ & $S_3$ & I-ECV \\
+基准 & $F_1$ & $F_2$ & $F_3$ & $h^2$ & $\psi$ & $g$ & $S_1$ & $S_2$ & $S_3$ & I-ECV \\
 \midrule
 GPQA 科学推理 & $\mathbf{1.00}$ & $-0.09$ & $0.15$ & $0.94$ & $0.06$ & $0.89$ & $0.37$ & $-0.01$ & $0.14$ & $0.84$ \\
 Mock AIME 数学 & $0.29$ & $\mathbf{0.69}$ & $-0.08$ & $0.89$ & $0.11$ & $0.93$ & $0.11$ & $0.05$ & $-0.08$ & $0.98$ \\
@@ -14,7 +14,5 @@ DTBench 决策* & $\mathbf{0.66}$ & $0.20$ & $0.19$ & $0.89$ & $0.11$ & $0.90$ &
 SimpleQA 事实 & $0.32$ & $0.28$ & $\mathbf{0.56}$ & $0.91$ & $0.09$ & $0.79$ & $0.12$ & $0.02$ & $0.52$ & $0.69$ \\
 Chess 棋局 & $-0.09$ & $\mathbf{0.95}$ & $0.08$ & $0.82$ & $0.18$ & $0.90$ & $-0.03$ & $0.07$ & $0.07$ & $0.99$ \\
 Mystery 策略 & $0.07$ & $\mathbf{0.71}$ & $0.25$ & $0.82$ & $0.18$ & $0.87$ & $0.03$ & $0.05$ & $0.23$ & $0.93$ \\
-\midrule
-\multicolumn{11}{p{15.6cm}}{\footnotesize 注：加粗示 $|\lambda|\ge 0.40$。斜交因子相关 $\Phi$: $r(F_1,F_2)=0.932$, $r(F_1,F_3)=0.347$, $r(F_2,F_3)=0.397$。$F_1$ 对应科学/物理/代码/抽象推理，$F_2$ 对应前沿数学与策略博弈，$F_3$ 对应事实知识记忆（SimpleQA）。Schmid--Leiman 汇总：$\omega_h=0.939$, $\omega_t=0.987$, $\text{ECV}=0.892$（因 $r(F_1,F_2)=0.932$，二阶 $F_2$ 载荷达边界 $\gamma_2=0.997$，故 $S_2$ 特定方差极小）。} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}

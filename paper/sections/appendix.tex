@@ -1,0 +1,73 @@
+\newcommand{\appplot}[3]{\par\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth]{f#1.pdf}
+\captionof{figure}{#3}\label{fig:#2}\end{minipage}\par}
+\section{样本选择与得分尺度}
+在 153 个有 ECI 记录的模型中，前沿数学第 1 至 3 级的成绩覆盖率从最低能力组的 12.9\% 上升至最高组的 100\%。科学推理在这两组的覆盖率分别为 93.5\% 和 90.0\%。只分析成绩完整的模型会改变样本构成，影响程度随任务而异。
+\tbl{t01}{样本组成与缺失情况}{tab01_cohorts.tex}{各面板的样本单位见正文。核心四项的 54 个配置属于 52 个模型组。六项和十项的 2025/2026 年模型数分别为 20/77 和 17/66。两份残差表取自官方 ECI 的逐项观测，选取的基准不同。}
+\par\vspace{13pt}
+\appplot{10}{coverage}{\textbf{评测覆盖率与整体能力的关系。}（a）按 ECI 升序将模型等分为五组，颜色越深表示有成绩的模型占比越高。末两项为十项面板之外的补充评测。（b）按开放状态分别计算覆盖率，排除状态未知的 4 个模型。（c）各项有成绩组与无成绩组的平均 ECI 之差，单位为指数点。}
+\par\vspace{13pt}
+\tbl{t03}{四项成绩的正态性、因子适用性和单因子拟合}{tab03_core4_scale.tex}{KMO 比较简单相关与偏相关的强弱。Bartlett 球形检验考察相关矩阵是否为单位阵 \citep{kaiser1974index,bartlett1950tests}。Mardia 两列与 HZ 分别报告多元偏度、峰度和 Henze--Zirkler 检验的 $p$ 值 \citep{mardia1970multivariate}。}
+\clearpage
+\section{排序敏感性与探索性因子分析}
+排名对权重变动的敏感性与因子模型的拟合优度衡量不同性质。十项评测中，仅第一主成分超过随机阈值，但允许任务之间存在局部关联后，三因子模型在 83 个模型上的 BIC 最低。改用 37 个完整样本时，两因子模型的 BIC 最低。
+\tbl{t04}{汇总规则、样本选择与测量扰动对排名的影响}{tab04_core4_sensitivity.tex}{参照为 54 个配置在原始尺度上的标准化 PC1。纳入额外记录时只比较共同配置。模拟行列出中位数及第 2.5、97.5 百分位数。最大位移按名次计。}
+\par\vspace{13pt}
+\appplot{11}{horn}{\textbf{主成分保留与因子数选择。}（a）横轴为主成分序号，虚线为 1,000 次独立正态模拟中同序特征值的第 95 百分位数。（b）在同一行内比较 BIC，零点表示该样本中 BIC 最低的模型。空心符号表示至少一项独特方差不超过 0.005。八项面板从十项中剔除竞赛数学与决策推理。}
+\clearpage
+\begingroup\renewcommand{\tableheight}{.95}
+\section{因子载荷、典型相关与实验室分组}
+\appplot{12}{paths}{\textbf{十项评测的层次因子结构。}上层为高阶载荷，下层为各项绝对值最大的斜交模式载荷。F3 仅有一项高载荷。}
+\par\vspace{6pt}
+
+\tbl{t06}{十项评测的模式载荷与通用因子分解}{tab06_broad10_loadings.tex}{星号标记外部评测。模式载荷绝对值不低于 0.40 时加粗。$h^2$ 为共同度，$\psi$ 为独特方差。$g$ 和 $S_1$ 至 $S_3$ 分别为通用和领域载荷。I-ECV 为通用因子所占的共同方差比例。}
+\par\vspace{6pt}
+\tbl{t07}{跨领域典型相关与留出验证}{tab07_cca.tex}{$\rho_1,\rho_2$ 为样本内典型相关。$\Lambda_1$ 为 Wilks 统计量。置换检验重复 5,000 次，LOMO 按模型组留出。末列分别列出两个方向的冗余指数。联合和分块 EM 通过不同的缺失处理比较跨块信息的影响。}
+\par\vspace{6pt}
+\tbl{t08}{扣除 ECI 预期后的分组差异}{tab08_eci_resid.tex}{括号中的 $G$ 指组数。二维分析使用前两个残差主成分，全维分析使用所有标准化残差。分组检验使用 5,000 次置换。实验室行只纳入至少有三个模型的机构，中美行不含欧洲模型。}
+\endgroup
+\clearpage
+\section{聚类与组间推断}\label{sec:groupchecks}
+模型层面的比较可能同时受组内离散程度和机构构成影响。十项面板的开源状态检验在纳入国别后，$p$ 值由 0.029 变为 0.687，样本量由 81 变为 80。中美分组的置换检验以机构均值为单位时，三个面板的 $p$ 值均超过 0.15。
+\appplot{13}{tree}{\textbf{聚类层次与划分的稳定性。}（a）每列为一个模型，按 Ward 树叶序排列。颜色为 EM 补全后的标准化 Logit 成绩，色标两端截于 $\pm 2$。虚线标出两簇切分位置。（b）200 次自助抽样中重估划分与原划分的平均调整兰德指数，越接近 1 表示划分越稳定。}
+\par\vspace{13pt}
+\tbl{t10}{组间均值、协方差和离散度检验}{tab10_manova.tex}{两组用 Hotelling $T^2$，多组或双因素用 Pillai 迹 $V$，Box's $M$ 检验协方差齐性 \citep{johnson2007applied,box1949general}。PERM 为 PERMANOVA，DISP 检验组内离散程度，均置换 5,000 次。竖线后为控制变量。单变量事后检验控制错误发现率 \citep{benjamini1995fdr}。}
+\clearpage
+\begingroup\renewcommand{\tableheight}{1.00}
+\section{分组判别与留出预测}
+\subsection{正则化判别}\label{sec:discriminant}
+Friedman 正则化判别分析将各组协方差向合并估计收缩，再向等方差矩阵收缩 \citep{friedman1989rda}。十项面板的中美判别中，按模型组留出时，线性判别和正则化判别的平衡准确率分别为 66.9\% 与 76.4\%，ROC 曲线下面积分别为 0.808 与 0.863。由于收缩参数的选择和评价共用同一轮留出，结果可能偏乐观。
+
+\subsection{核心四项的单项预测}
+\tbl{t12}{核心四项的遮蔽预测与越界次数}{tab12_cv_core4.tex}{RMSE 和平均绝对误差（MAE）以百分点为单位，越界按个数计。NMSE 按各训练折对应科目的原始方差归一化。最后四列为模型组留出时的分项 RMSE。两种留出的总体最低 RMSE 加粗，次低值加下划线。}
+\subsection{多域面板的机构配对检验}\label{sec:robcv}
+记机构 $g$ 的测试记录数为 $n_g$，保留 $k$ 个主成分时该机构的平方误差和为 $S_{gk}$，误差以百分点计。设机构数为 $G$，总记录数为 $N=\sum_g n_g$。表~\ref{tab:paired} 中的两种误差分别为
+\begin{equation}
+ R_k^{\rm obs}=\sqrt{\frac{\sum_g S_{gk}}{N}},\qquad
+ R_k^{\rm org}=\frac{1}{G}\sum_g\sqrt{\frac{S_{gk}}{n_g}} .
+\end{equation}
+两种规则都以 $\Delta=R_1-R_2$ 衡量降幅。由于开方和平均的顺序不同，两种降幅的差异不完全由机构样本量决定。假定各机构内两种预测可交换且各机构的交换独立，将每家机构的预测整体交换，枚举 $2^{13}$ 或 $2^{12}$ 种安排，计算 $|\Delta|$ 不小于观测值的比例。区间取 20,000 次按机构有放回抽样的第 2.5 和第 97.5 百分位数。不同折的训练集存在重叠，且重抽样时固定了已拟合的预测，推断限于当前留出样本。
+
+记任务 $j$ 的平方误差和为 $S_{kj}^{*}$。图~\ref{fig:gain}b 中的任务降幅不能直接相加。按观测等权时，任务 $j$ 对总体降幅的贡献为 $(S_{1j}^{*}-S_{2j}^{*})/[N(R_1^{\rm obs}+R_2^{\rm obs})]$。十项面板中，前沿物理与事实问答分别贡献 0.134 和 0.098 个百分点。
+\endgroup
+\clearpage
+\section{多域预测与机构敏感性}
+
+\tbl{t13}{多域面板的遮蔽预测}{tab13_cv_multidomain.tex}{各面板最低 RMSE 加粗，次低值加下划线。误差以百分点计。NMSE 为相对于该面板同一留出方式下均值基线的均方误差比，与四项表的分母不同。每一折仅根据训练集拟合模型，测试集中每次只遮住一个已观测单元。}
+\par\vspace{13pt}
+移除 Anthropic 后，PC1 的方差占比升至 80.5\%，逆序对数最多，但仅涉及 1,431 对配置中的 9 对。移除 OpenAI 时，单个配置的最大位移为 3 名。两种统计量分别刻画整体排序和局部名次的变化。
+\par\vspace{5pt}
+\appplot{14}{stability}{\textbf{综合排名对单家机构的敏感性。}逐一移除机构并重新估计原始比例尺度的标准化 PC1，再将全部 54 个配置投影到该方向。各次排名与全样本排名的 Spearman 相关均不低于 0.9991。此处所有任务的成绩均可见。}
+\clearpage
+\begingroup\renewcommand{\tableheight}{.95}
+\section{回归诊断与代表性偏差}
+\subsection{回归残差及高影响配置}
+平滑 Logit 尺度下，事实问答的残差右尾偏离正态分布。科学推理、事实问答和棋局均有异方差迹象。高影响配置用于检查模型对个别观测的敏感性，主分析保留全部 54 个配置。
+\par\vspace{4pt}
+\appplot{15}{diagnostic}{\textbf{四项成绩的回归诊断。}各列用其余三项预测该项。上、中、下依次为内部学生化残差图、正态 Q--Q 图和 Cook 距离。BP、SW 分别为学生化 Breusch--Pagan 和 Shapiro--Wilk 检验。橙色标出 Cook 距离超过 $4/54$ 的配置。}
+
+\subsection{单一主成分遗漏的任务差异}
+将核心四项的平滑 Logit 成绩按列标准化为 $\bm Z$，令 $\bm v_1$ 为第一主成分的单位载荷向量。图~\ref{fig:examples} 展示重构残差 $\bm Z-\bm Z\bm v_1\bm v_1^\top$。这里的参照是四项成绩的共同变化，图~\ref{fig:res} 则使用官方 ECI 给出的逐项预期。
+\par\vspace{6pt}
+\appplot{8}{examples}{\textbf{代表性配置的四项重构残差。}横线上方按残差向量长度降序列出前八个配置，下方为引言中的两个配置。蓝色表示高于一维重构值，橙色表示低于重构值，单位为标准差。右侧为残差向量的欧氏长度。样本按偏差大小选取，不用于估计偏差的总体频率。}
+\endgroup

@@ -14,8 +14,7 @@ generates:
     2. ``paper/tables/tab01_cohorts.tex`` through ``tab16_app_cases.tex``
        (plus ``tab17_app_dual_verify.tex`` automatically when
        ``checks/dual_verification_table.csv`` exists): compact, booktabs-only
-       LaTeX ``tabular`` snippets designed to fit natively within 16.3 cm
-       textwidth (A4 paper, 2.35 cm margins) without ``\\resizebox``.
+       LaTeX table snippets for the full-width appendix.
 
 No raw data re-computation, network requests, or manual numbers are used.
 """
@@ -238,6 +237,14 @@ def load_inputs() -> Dict[str, Any]:
     manifest = json.loads((DATASETS_DIR / "manifest.json").read_text(encoding="utf-8"))
     m1 = json.loads((RESULTS_DIR / "module1_core4_scale_cv.json").read_text(encoding="utf-8"))
     m2 = json.loads((RESULTS_DIR / "module2_efa_cca_eci.json").read_text(encoding="utf-8"))
+    # All published ten-task loadings and ECVs use the refined rotation.
+    primary = json.loads((RESULTS_DIR / "sensitivity/primary_rotation.json").read_text(encoding="utf8"))
+    if not primary["gradient"] < 1e-9:
+        raise ValueError("The primary ten-task rotation did not converge.")
+    ten = m2["part3_efa_oblimin_bifactor"]["broad10_em"]
+    for key in ("phi", "pattern"):
+        ten["models"]["m3"]["oblimin"][key] = primary[key]
+    ten["schmid_leiman"] = primary["schmid_leiman"]
     m3 = json.loads((RESULTS_DIR / "module3_cluster_manova_da.json").read_text(encoding="utf-8"))
     miss_df = pd.read_csv(RESULTS_DIR / "missingness_audit.csv")
     core4_scores_df = pd.read_csv(RESULTS_DIR / "core4_scores_residuals.csv")
@@ -1064,7 +1071,7 @@ def build_tab01_cohorts(data: Dict[str, Any]) -> str:
             f"${c4['eci_matched']}$",
         ),
         (
-            r"\texttt{Internal-6}（内部6题）",
+            r"\texttt{Internal-6}（内部六项）",
             f"${i6['n']}$",
             f"${i6['n_complete']}$",
             f"${i6['p']}$",
@@ -1075,7 +1082,7 @@ def build_tab01_cohorts(data: Dict[str, Any]) -> str:
             f"${i6['eci_matched']}$",
         ),
         (
-            r"\texttt{Broad-10}（跨域10题）",
+            r"\texttt{Broad-10}（跨域十项）",
             f"${b10['n']}$",
             f"${b10['n_complete']}$",
             f"${b10['p']}$",
@@ -1119,13 +1126,6 @@ def build_tab01_cohorts(data: Dict[str, Any]) -> str:
         lines.append(" & ".join(r) + r" \\")
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{9}{p{15.6cm}}{\footnotesize 注：数据冻结快照为 \texttt{2026-11-14}。"
-                rf"\texttt{{Core-4}} 含 ${c4['n_groups']}$ 个独立模型组（剔除 ${c4['flagged_n']}$ 条高噪声标记记录；对照样本 $n={c4['recent_n']}$）。"
-                rf"\texttt{{Internal-6}} 与 \texttt{{Broad-10}} 分别覆盖 2025/2026 年模型 ${i6['year_counts']['2025.0']}/{i6['year_counts']['2026.0']}$ 与 ${b10['year_counts']['2025.0']}/{b10['year_counts']['2026.0']}$ 个；"
-                rf"全局 1D-IRT 拟合覆盖 ${er['full_n_obs']}$ 条观测、${er['full_n_models']}$ 个模型、${er['full_n_benchmarks']}$ 项基准（$R^2={er['full_r2']*100:.2f}\%$）。}} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1154,7 +1154,7 @@ def build_tab02_missingness(data: Dict[str, Any]) -> str:
     lines = [
         r"\begin{tabular}{llrrrrrrrr}",
         r"\toprule",
-        r"基准（*外部） & 领域 & 观测率 & $r(\text{obs},\text{ECI})$ & $\Delta\text{ECI}$ & 闭源\% & 开源\% & 闭/开 $p$ & 美/中\% & 美/中 $p$ \\",
+        r"基准 & 领域 & 观测率 & $r(\text{obs},\text{ECI})$ & $\Delta\text{ECI}$ & 闭源\% & 开源\% & 闭/开 $p$ & 美/中\% & 美/中 $p$ \\",
         r"\midrule",
     ]
     for b in selected:
@@ -1180,14 +1180,6 @@ def build_tab02_missingness(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{10}{p{15.6cm}}{\footnotesize 注：在 $n=153$ 个具有 ECI 评分的 2025--2026 模型上审计；"
-                r"$\Delta\text{ECI}=\overline{\text{ECI}}_{\text{obs}}-\overline{\text{ECI}}_{\text{mis}}$；$p$ 为双侧 Fisher 精确检验。"
-                r"$^{\dagger}$为因覆盖率过低/高度选择性而未纳入 \texttt{Broad-10} 的前沿基准。"
-                rf"Little's MCAR 检验拒绝完全随机缺失：\texttt{{Internal-6}} 原始 $\chi^2({lmcar['internal6_raw']['df']})={lmcar['internal6_raw']['chi2_mcar']:.2f}$ ($p={lmcar['internal6_raw']['p_value']:.3f}$)、Logit $p={lmcar['internal6_logit']['p_value']:.3f}$；"
-                rf"\texttt{{Broad-10}} 原始 $\chi^2({lmcar['broad10_raw']['df']})={lmcar['broad10_raw']['chi2_mcar']:.2f}$ ({fmt_p_sci(lmcar['broad10_raw']['p_value'])})、Logit $p={lmcar['broad10_logit']['p_value']:.3f}$。}} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1235,10 +1227,10 @@ def build_tab03_core4_scale(data: Dict[str, Any]) -> str:
         ]
 
     rows = [
-        _scale_row("原始比例尺度 (Raw)", scales["raw"]),
-        _scale_row("Laplace-Logit (主尺度)", scales["laplace_logit"], bold=True),
-        _scale_row(r"固定截断 Logit ($\varepsilon=0.005$)", scales["logit_eps005"]),
-        _scale_row(r"固定截断 Logit ($\varepsilon=0.01$)", scales["logit_eps01"]),
+        _scale_row("原始比例", scales["raw"]),
+        _scale_row("平滑 Logit", scales["laplace_logit"], bold=True),
+        _scale_row(r"固定平滑 Logit ($\varepsilon=0.005$)", scales["logit_eps005"]),
+        _scale_row(r"固定平滑 Logit ($\varepsilon=0.01$)", scales["logit_eps01"]),
     ]
     dt3_rows = [
         _dt3_row("剔除 3 极值 (Raw)", dt3["raw"]),
@@ -1258,13 +1250,6 @@ def build_tab03_core4_scale(data: Dict[str, Any]) -> str:
         lines.append(" & ".join(r) + r" \\")
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{11}{p{15.6cm}}{\footnotesize 注：PC1\% 为相关矩阵标准化主成分第一特征值占比；"
-                r"Mardia 偏度/峰度 $p$ 报告小样本/有限样本修正值；HZ 为 Henze--Zirkler 多元正态检验；"
-                r"1 因子 ML-EFA 报告 Bartlett 修正 $\chi^2(\text{df}=2)$、TLI 与 SRMR。"
-                r"剔除 3 极值指移除 1D-PCA 残差范数最高的 3 个配置（\texttt{claude-sonnet-4-6\_max}、\texttt{claude-sonnet-5\_max}、\texttt{gpt-5.4-nano\_high}），仅复算 PCA 与 1 因子 ML-EFA。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1302,7 +1287,7 @@ def build_tab04_core4_sensitivity(data: Dict[str, Any]) -> str:
     block_b = [
         _r_row("主样本基准 (Main-54)", "$54$", sens_by["main54"]["pc1_ratio"], sens_by["main54"]),
         _r_row("纳入 7 条标记记录 (Recent-61)", "$61$", sens_by["include_flagged61"]["pc1_ratio"], sens_by["include_flagged61"]),
-        _r_row("模型组等权 (52 组等权)", "$54$", sens_by["group_equal54"]["pc1_ratio"], sens_by["group_equal54"]),
+        _r_row("模型组等权（52 组）", "$54$", sens_by["group_equal54"]["pc1_ratio"], sens_by["group_equal54"]),
         _r_row("逐基准删去 GPQA (留 3 题)", "$54$", sens_by["drop_gpqa_diamond"]["pc1_ratio"], sens_by["drop_gpqa_diamond"]),
         _r_row("逐基准删去 Mock AIME (留 3 题)", "$54$", sens_by["drop_otis_mock_aime_2024_2025"]["pc1_ratio"], sens_by["drop_otis_mock_aime_2024_2025"]),
         _r_row("逐基准删去 SimpleQA (留 3 题)", "$54$", sens_by["drop_simpleqa_verified"]["pc1_ratio"], sens_by["drop_simpleqa_verified"]),
@@ -1321,14 +1306,14 @@ def build_tab04_core4_sensitivity(data: Dict[str, Any]) -> str:
         ]
 
     block_c = [
-        _noise_row(r"评测噪声基准：原始 PC1 (\texttt{stderr} MC)", me["raw_pca"]),
-        _noise_row(r"评测噪声基准：Logit PC1 (\texttt{stderr} MC)", me["laplace_logit_pca"]),
+        _noise_row(r"原始 PC1 (\texttt{stderr} MC)", me["raw_pca"]),
+        _noise_row(r"Logit PC1 (\texttt{stderr} MC)", me["laplace_logit_pca"]),
     ]
 
     lines = [
         r"\begin{tabular}{lrrrrrr}",
         r"\toprule",
-        r"汇总规则 / 敏感性设定 / 噪声基准 & 样本 $n$ & PC1\% & Spearman $\rho$ & Kendall $\tau_b$ & 严格逆序对 & 最大位移 \\",
+        r"比较对象 & 样本 $n$ & PC1\% & Spearman $\rho$ & Kendall $\tau_b$ & 严格逆序对 & 最大位移 \\",
         r"\midrule",
         r"\multicolumn{7}{l}{\textit{A. 汇总规则与尺度对比（相对 Main-54 标准化 PC1，总配对数 $1431$）}} \\",
     ]
@@ -1345,18 +1330,13 @@ def build_tab04_core4_sensitivity(data: Dict[str, Any]) -> str:
     lines.extend(
         [
             r"\midrule",
-            rf"\multicolumn{{7}}{{l}}{{\textit{{C. 官方 \texttt{{stderr}} 评测噪声 Monte Carlo 基准（$B={me['n_mc']}$，中位数与 95\% 区间）}}}} \\",
+            rf"\multicolumn{{7}}{{l}}{{\textit{{C. \texttt{{stderr}} 评测噪声 Monte Carlo 基准（$B={me['n_mc']}$，中位数与 95\% 区间）}}}} \\",
         ]
     )
     for r in block_c:
         lines.append(" & ".join(r) + r" \\")
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{7}{p{15.6cm}}{\footnotesize 注：所有排名比较均在相同的 54 个主样本配置（$\binom{54}{2}=1431$ 对）上计算。"
-                r"结果显示，除\textbf{未标准化协方差 PC1}（100 逆序对、最大位移 18 位）外，其余汇总规则与尺度变换产生的排名变动均小于单次基准评测固有抽样噪声（84--95 逆序对、最大位移 10--11 位）。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1422,12 +1402,6 @@ def build_tab05_efa_fit(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{10}{p{15.6cm}}{\footnotesize 注：所有模型在 Logit ($\varepsilon=0.005$) 相关矩阵上用最大似然（ML）估计，报告 Bartlett 修正 $\chi^2$。"
-                r"\texttt{Internal-6} 在 $m=3$ 时自由度 $\text{df}=0$（饱和模型）。"
-                r"\texttt{Clean-8} 为剔除天花板效应最强的 Mock AIME 与 DTBench 后的 8 题子面板，其 $m=3$ 依然无 Heywood 边界解且 $\text{RMSEA}=0.031, \text{TLI}=0.998$。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1451,7 +1425,7 @@ def build_tab06_broad10_loadings(data: Dict[str, Any]) -> str:
         r"\toprule",
         r" & \multicolumn{5}{c}{Oblimin 3 因子模式载荷} & \multicolumn{5}{c}{Schmid--Leiman 双因子分解} \\",
         r"\cmidrule(lr){2-6}\cmidrule(lr){7-11}",
-        r"基准（*外部） & $F_1$ & $F_2$ & $F_3$ & $h^2$ & $\psi$ & $g$ & $S_1$ & $S_2$ & $S_3$ & I-ECV \\",
+        r"基准 & $F_1$ & $F_2$ & $F_3$ & $h^2$ & $\psi$ & $g$ & $S_1$ & $S_2$ & $S_3$ & I-ECV \\",
         r"\midrule",
     ]
     for it in items:
@@ -1476,14 +1450,6 @@ def build_tab06_broad10_loadings(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{11}{p{15.6cm}}{\footnotesize 注：加粗示 $|\lambda|\ge 0.40$。"
-                rf"斜交因子相关 $\Phi$: $r(F_1,F_2)={phi[0][1]:.3f}$, $r(F_1,F_3)={phi[0][2]:.3f}$, $r(F_2,F_3)={phi[1][2]:.3f}$。"
-                rf"$F_1$ 对应科学/物理/代码/抽象推理，$F_2$ 对应前沿数学与策略博弈，$F_3$ 对应事实知识记忆（SimpleQA）。"
-                rf"Schmid--Leiman 汇总：$\omega_h={sl['omega_h']:.3f}$, $\omega_t={sl['omega_t']:.3f}$, $\text{{ECV}}={sl['ecv']:.3f}$"
-                r"（因 $r(F_1,F_2)=0.932$，二阶 $F_2$ 载荷达边界 $\gamma_2=0.997$，故 $S_2$ 特定方差极小）。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1533,12 +1499,6 @@ def build_tab07_cca(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{10}{p{15.6cm}}{\footnotesize 注：域划分：\texttt{Core-4} 为数理科学(2) vs 事实棋局(2)；"
-                r"\texttt{Internal-6} 为数理科学(3) vs 事实博弈(3)；\texttt{Broad-10} 为STEM/物理/代码(5) vs 抽象/决策/事实/博弈(5)。"
-                r"分块 EM 严格在 $X$、$Y$ 块内独立填补以杜绝跨块信息泄露；5 折 $\rho_1$ 为 20 次重复 5 折交叉验证均值；置换 $p_1/p_2$ 基于 $B=5000$ 次序列置换检验；冗余为 Stewart--Love 总冗余指数。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1551,16 +1511,16 @@ def build_tab08_eci_resid(data: Dict[str, Any]) -> str:
     part5 = data["m2"]["part5_eci_convergence_and_fingerprints"]
 
     group_labels = [
-        ("major_labs_n_ge_3", "主力实验室 ($n\\ge 3$)"),
-        ("us_majors_vs_china_pooled", "美主力 vs 中国合并"),
-        ("closed_vs_open", "空对照：闭源 vs 开源"),
-        ("usa_vs_china", "空对照：美国 vs 中国"),
+        ("major_labs_n_ge_3", "实验室 ($n\\ge 3$)"),
+        ("us_majors_vs_china_pooled", "美主要机构与中国合并组"),
+        ("closed_vs_open", "闭源 vs 开源"),
+        ("usa_vs_china", "美国 vs 中国"),
     ]
 
     lines = [
         r"\begin{tabular}{lrrrrrrr}",
         r"\toprule",
-        r"残差面板与分组对照 & $n$($G$) & PC1 $F$($\eta^2$) & PC2 $F$($\eta^2$) & 2D Pillai & Pillai $F$($p$) & 2D $R^2$($p_{\text{perm}}$) & 全维 $R^2$($p_{\text{perm}}$) \\",
+        r"残差面板与分组对照 & $n$($G$) & PC1 $F$($\eta^2$) & PC2 $F$($\eta^2$) & 二维 $V$ & Pillai $F$($p$) & 二维 $R^2$($p_{\text{perm}}$) & 全维 $R^2$($p_{\text{perm}}$) \\",
         r"\midrule",
     ]
     # Note: 8 columns! Let's verify header count: 1 + 7 = 8 cols!
@@ -1604,12 +1564,6 @@ def build_tab08_eci_resid(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{8}{p{15.6cm}}{\footnotesize 注：残差定义为真实得分减去全局 1D-IRT (ECI) 预测值。"
-                r"2D Pillai 与 2D $R^2$ 在前两残差主成分上检验，全维 $R^2$ 在全部 $p$ 项标准化残差上以 $B=5000$ 次 PERMANOVA 检验。"
-                r"控制 1D-ECI 后，开源/闭源与美/中差异归零（$R^2\le 0.017, p>0.39$），而实验室身份解释超过半数残差方差（$R^2=0.545, p<0.001$）。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1632,7 +1586,7 @@ def build_tab09_clustering(data: Dict[str, Any]) -> str:
     lines = [
         r"\begin{tabular}{lrrrrrrrrr}",
         r"\toprule",
-        r"面板 & Stress-1 & Hopkins & Ward $k^*$(Sil/Coph) & GMM最优(BIC/ICL) & Boot ARI & 跨法ARI & 组织CA $\chi^2(V)$ & 年代CA $\chi^2(V)$ \\",
+        r"面板 & Stress-1 & Hopkins & Ward $k^*$(Sil/Coph) & GMM (BIC/ICL) & Boot ARI & 跨法 ARI & 机构 $\chi^2(V)$ & 年份 $\chi^2(V)$ \\",
         r"\midrule",
     ]
     # Header has 9 columns -> tabular spec should have 9 columns (l + 8r)!
@@ -1679,12 +1633,6 @@ def build_tab09_clustering(data: Dict[str, Any]) -> str:
     b10_boot_gmm = cl["broad10"]["stability_bootstrap_200"]["gmm_best_bic_ge2"]["ari_mean"]
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{9}{p{15.6cm}}{\footnotesize 注：Stress-1 为非度量 SMACOF 2D 压力值；Hopkins 为 PCA 对齐超盒均值（相对同协方差 MVN 零假设超额 $+0.050\sim+0.072$）。"
-                rf"Boot ARI 为 200 次自助重抽样 Ward $k^*$ 均值（\texttt{{Broad-10}} 的 GMM $k=2$ Boot ARI 达 ${b10_boot_gmm:.3f}$）；跨法 ARI 示「Ward vs GMM（同$k$）/ Ward vs $k$-means」。"
-                rf"对应分析（CA）示 Ward $k^*$ 划分与组织/年代列联表 $\chi^2$ 及 Cram\'er's $V$（$^*p<0.05, ^{{**}}p<0.01$，10000 次精确蒙特卡洛检验）；\texttt{{ECI-Resid9}} 在 $k=3$ 下组织 CA 升至 $\chi^2={r9_org3['chi2']:.2f}, V={r9_org3['cramers_v']:.3f}$ ($p<0.001$)。}} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1796,13 +1744,6 @@ def build_tab10_manova(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{9}{p{15.6cm}}{\footnotesize 注：Box's M 报告 $F$ 近似 $p$ 值（小组样本不足时标记「跳过」）；"
-                r"两组比较报告 Hotelling $T^2$，多组/双因素 Type-III 报告 Pillai 迹 $V$；"
-                r"PERM 与 DISP 分别为 $B=5000$ 次置换的 PERMANOVA 与 PERMDISP（离中位数距离方差齐性检验）；"
-                r"机构置换 $p$ 为将各机构聚合为均值向量后的精确穷举置换检验 $p$ 值（中美机构均无显著差异，$p=0.156\sim 0.302$）。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1810,23 +1751,30 @@ def build_tab10_manova(data: Dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def ranked(values: Sequence[str], *, lower: bool = False) -> List[str]:
+    """Mark the best and second distinct displayed scores, including ties."""
+    order = sorted(set(values), key=lambda v: float(v.strip("$")), reverse=not lower)
+    return [bold_if(v, True) if v == order[0] else
+            rf"$\underline{{{v[1:-1]}}}$" if v in order[1:2] else v for v in values]
+
+
 def build_tab11_discriminant(data: Dict[str, Any]) -> str:
     """Table 11: Strictly grouped LOMO-CV discriminant analysis comparison."""
     da = data["m3"]["block3_discriminant_analysis"]
 
     tasks = [
-        ("中美判别（4 队列）", [
+        ("中美分组判别", [
             ("taskA_core4_raw_usa_china", r"\texttt{Core-4} 原始尺度"),
             ("taskA_core4_logit_usa_china", r"\texttt{Core-4} Logit 尺度"),
             ("taskA_internal6_logit_usa_china", r"\texttt{Internal-6} Logit"),
             ("taskA_broad10_logit_usa_china", r"\texttt{Broad-10} Logit"),
         ]),
-        ("生态分层与代际演进", [
-            ("taskB_internal6_logit_ecosystem3", r"\texttt{Internal-6} 三层生态 (3类)"),
+        ("开放状态与发布年份", [
+            ("taskB_internal6_logit_ecosystem3", r"\texttt{Internal-6} 三类分组"),
             ("taskC_internal6_logit_year", r"\texttt{Internal-6} 2025 vs 2026"),
             ("taskC_broad10_logit_year", r"\texttt{Broad-10} 2025 vs 2026"),
         ]),
-        ("无监督聚类效度判别验证", [
+        ("对已有聚类标签的判别", [
             ("taskD_internal6_ward_best", r"\texttt{Internal-6} Ward ($k=2$)"),
             ("taskD_internal6_ward_k3", r"\texttt{Internal-6} Ward ($k=3$)"),
             ("taskD_internal6_gmm_ge2", r"\texttt{Internal-6} GMM ($k=2$)"),
@@ -1839,7 +1787,7 @@ def build_tab11_discriminant(data: Dict[str, Any]) -> str:
     lines = [
         r"\begin{tabular}{lrrrrrrrrr}",
         r"\toprule",
-        r" & & \multicolumn{2}{c}{LDA} & \multicolumn{2}{c}{QDA} & \multicolumn{2}{c}{最优 Friedman RDA} & \multicolumn{2}{c}{L2 Logistic (平衡)} \\",
+        r" & & \multicolumn{2}{c}{LDA} & \multicolumn{2}{c}{QDA} & \multicolumn{2}{c}{Friedman RDA} & \multicolumn{2}{c}{L2 Logistic (平衡)} \\",
         r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
         r"判别任务与队列 & $n$ & BalAcc & AUC & BalAcc & AUC & $(\lambda,\gamma)$ / BalAcc & AUC & BalAcc & AUC \\",
         r"\midrule",
@@ -1857,35 +1805,26 @@ def build_tab11_discriminant(data: Dict[str, Any]) -> str:
             lr = lomo["LogReg_L2_Balanced"]
             bals = [lda["balanced_accuracy"], qda["balanced_accuracy"], rda["balanced_accuracy"], lr["balanced_accuracy"]]
             aucs = [lda["roc_auc"], qda["roc_auc"], rda["roc_auc"], lr["roc_auc"]]
-            max_bal = max(bals)
-            max_auc = max(aucs)
+            bal = ranked([fmt_pct(v, 1) for v in bals])
+            auc = ranked([fmt_num(v, 3) for v in aucs])
             row = [
-                tlabel,
-                f"${t['n']}$",
-                bold_if(fmt_pct(lda["balanced_accuracy"], 1), abs(lda["balanced_accuracy"] - max_bal) < 1e-9),
-                bold_if(fmt_num(lda["roc_auc"], 3), abs(lda["roc_auc"] - max_auc) < 1e-9),
-                bold_if(fmt_pct(qda["balanced_accuracy"], 1), abs(qda["balanced_accuracy"] - max_bal) < 1e-9),
-                bold_if(fmt_num(qda["roc_auc"], 3), abs(qda["roc_auc"] - max_auc) < 1e-9),
-                f"{_parse_rda_params(rda_name)} " + bold_if(fmt_pct(rda["balanced_accuracy"], 1), abs(rda["balanced_accuracy"] - max_bal) < 1e-9),
-                bold_if(fmt_num(rda["roc_auc"], 3), abs(rda["roc_auc"] - max_auc) < 1e-9),
-                bold_if(fmt_pct(lr["balanced_accuracy"], 1), abs(lr["balanced_accuracy"] - max_bal) < 1e-9),
-                bold_if(fmt_num(lr["roc_auc"], 3), abs(lr["roc_auc"] - max_auc) < 1e-9),
+                tlabel, f"${t['n']}$", bal[0], auc[0], bal[1], auc[1],
+                f"{_parse_rda_params(rda_name)} {bal[2]}", auc[2], bal[3], auc[3],
             ]
             lines.append(" & ".join(row) + r" \\")
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{10}{p{15.6cm}}{\footnotesize 注：所有指标均为严格按模型组留出（LOMO-CV）且含缺失面板严格在训练折内拟合 EM 填补器的无泄露泛化评估；"
-                r"BalAcc 以百分数（\%）报告，多分类 AUC 为宏平均 OvR ROC-AUC；各行最优 BalAcc 与最优 AUC 加粗。"
-                r"最优 RDA 按 LOMO BalAcc 选取（按 AUC 寻优时 \texttt{Internal-6} 与 \texttt{Broad-10} 中美判别 RDA 的 AUC 进一步达 $0.833$ 与 $0.873$）。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
     )
     return "\n".join(lines) + "\n"
+
+
+def rank_rmse(metrics, keys):
+    scores = ranked([fmt_num(metrics[k]["rmse_pp"], 2) for k in keys], lower=True)
+    return dict(zip(keys, scores))
 
 
 def build_tab12_cv_core4(data: Dict[str, Any]) -> str:
@@ -1901,7 +1840,7 @@ def build_tab12_cv_core4(data: Dict[str, Any]) -> str:
     sig_org = cv["organization_loo"]["paired_significance"]
 
     groups = [
-        ("A. 原始尺度线性预测（无界）", [
+        ("A. 原始尺度线性预测", [
             ("Linear_Mean", "Mean 基线"),
             ("Linear_OLS", "Linear-OLS"),
             ("Linear_Ridge", "Linear-Ridge"),
@@ -1909,7 +1848,7 @@ def build_tab12_cv_core4(data: Dict[str, Any]) -> str:
             ("Linear_PCA2", "Linear-PCA2"),
             ("Linear_PLS1", "Linear-PLS1"),
         ]),
-        ("B. Laplace-Logit 有界 Sigmoid 预测（数学保证 0 越界）", [
+        ("B. 平滑 Logit 与 Sigmoid 反变换", [
             ("Logit_Mean_sigmoid", "Logit-Mean"),
             ("Logit_OLS_sigmoid", "Logit-OLS"),
             ("Logit_Ridge_sigmoid", "Logit-Ridge"),
@@ -1919,13 +1858,13 @@ def build_tab12_cv_core4(data: Dict[str, Any]) -> str:
         ]),
     ]
 
-    best_lomo = min(lomo_all[m]["rmse_pp"] for _, ml in groups for m, _ in ml)
-    best_org = min(org_all[m]["rmse_pp"] for _, ml in groups for m, _ in ml)
+    ranked_lomo = rank_rmse(lomo_all, [m for _, ml in groups for m, _ in ml])
+    ranked_org = rank_rmse(org_all, [m for _, ml in groups for m, _ in ml])
 
     lines = [
         r"\begin{tabular}{lrrrrrrrrrrr}",
         r"\toprule",
-        r" & \multicolumn{4}{c}{LOMO-52 留出} & \multicolumn{3}{c}{Org-LOO-11 留出} & \multicolumn{4}{c}{LOMO 分项 RMSE (pp)} \\",
+        r" & \multicolumn{4}{c}{模型组留出（52 折）} & \multicolumn{3}{c}{机构留出（11 折）} & \multicolumn{4}{c}{模型组留出的分项 RMSE} \\",
         r"\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-12}",
         r"方法 & RMSE & MAE & NMSE & 越界 & RMSE & NMSE & 越界 & GPQA & AIME & SQA & Chess \\",
         r"\midrule",
@@ -1943,11 +1882,11 @@ def build_tab12_cv_core4(data: Dict[str, Any]) -> str:
             pt = lomo_pt[mid]
             row = [
                 mlabel,
-                bold_if(fmt_num(rl["rmse_pp"], 2), abs(rl["rmse_pp"] - best_lomo) < 1e-6),
+                ranked_lomo[mid],
                 fmt_num(rl["mae_pp"], 2),
                 fmt_num(rl["normalized_mse"], 3),
                 fmt_int(rl["outside_01"]),
-                bold_if(fmt_num(ro["rmse_pp"], 2), abs(ro["rmse_pp"] - best_org) < 1e-6),
+                ranked_org[mid],
                 fmt_num(ro["normalized_mse"], 3),
                 fmt_int(ro["outside_01"]),
                 fmt_num(pt["gpqa_diamond"], 2),
@@ -1967,13 +1906,6 @@ def build_tab12_cv_core4(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{12}{p{15.6cm}}{\footnotesize 注：所有预测均还原至 $[0,100]$ 百分点（pp）评估（共 $216$ 单元），NMSE 分母统一为训练折原始尺度方差；越界指预测落于 $[0,1]$ 外。"
-                rf"配对折级 Wilcoxon 检验：Logit-PCA1 显著优于 Linear-PCA1（LOMO $p={p_pca1_l:.3f}$, Org-LOO $p={p_pca1_o:.3f}$）；"
-                rf"Logit-OLS 显著优于 Linear-OLS（LOMO $p={p_ols_l:.3f}$）；Logit-PLS1 显著优于 Linear-PLS1（LOMO $p={p_pls_l:.3f}$, Org-LOO $p={p_pls_o:.3f}$）；"
-                rf"Logit-PCA1 显著优于 Logit-PCA2（LOMO $p={p_1v2_l:.3f}$, Org-LOO $p={p_1v2_o:.3f}$）。}} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -1998,9 +1930,9 @@ def build_tab13_cv_multidomain(data: Dict[str, Any]) -> str:
     lines = [
         r"\begin{tabular}{lrrrrrrrr}",
         r"\toprule",
-        r" & \multicolumn{4}{c}{LOMO 按模型组留出} & \multicolumn{4}{c}{Org-LOO 按机构留出} \\",
+        r" & \multicolumn{4}{c}{模型组留出} & \multicolumn{4}{c}{机构留出} \\",
         r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}",
-        r"预测方法（Logit Sigmoid 有界） & RMSE & MAE & NMSE & 越界 & RMSE & MAE & NMSE & 越界 \\",
+        r"预测方法 & RMSE & MAE & NMSE & 越界 & RMSE & MAE & NMSE & 越界 \\",
         r"\midrule",
     ]
 
@@ -2021,18 +1953,18 @@ def build_tab13_cv_multidomain(data: Dict[str, Any]) -> str:
         lines.append(rf"\multicolumn{{9}}{{l}}{{\textit{{{ptitle}}}}} \\")
         ml = cv[pkey]["lomo"]["methods"]
         mo = cv[pkey]["org_loo"]["methods"]
-        best_l = min(ml[k]["rmse_pp"] for k, _ in method_order)
-        best_o = min(mo[k]["rmse_pp"] for k, _ in method_order)
+        ranked_l = rank_rmse(ml, [k for k, _ in method_order])
+        ranked_o = rank_rmse(mo, [k for k, _ in method_order])
         for mkey, mlabel in method_order:
             rl = ml[mkey]
             ro = mo[mkey]
             row = [
                 mlabel,
-                bold_if(fmt_num(rl["rmse_pp"], 2), abs(rl["rmse_pp"] - best_l) < 1e-6),
+                ranked_l[mkey],
                 fmt_num(rl["mae_pp"], 2),
                 fmt_num(rl["nmse_vs_mean"], 3),
                 fmt_int(rl["outside_01"]),
-                bold_if(fmt_num(ro["rmse_pp"], 2), abs(ro["rmse_pp"] - best_o) < 1e-6),
+                ranked_o[mkey],
                 fmt_num(ro["mae_pp"], 2),
                 fmt_num(ro["nmse_vs_mean"], 3),
                 fmt_int(ro["outside_01"]),
@@ -2041,11 +1973,6 @@ def build_tab13_cv_multidomain(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{9}{p{15.6cm}}{\footnotesize 注：所有方法严格在训练折内估计 EM 均值/协方差、正则化 PCA 或岭回归参数，测试折逐单元遮蔽预测并经纯 Sigmoid 反变换至 $(0,100)$ 百分点，实现全 0 越界（未截断仿射反变换参考对照会产生 3--8 次越界）；"
-                r"NMSE 相对训练折均值基线方差归一化。跨机构留出（Org-LOO）下正则化双因子 \texttt{missMDA-RegPCA2} 在两面板均取得最优 RMSE（$8.33$ 与 $8.00$ pp）。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -2077,11 +2004,6 @@ def build_tab14_app_org_sens(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{7}{p{15.6cm}}{\footnotesize 注：每次完整移除单一机构后在剩余样本上重估标准化主成分加载方向，再将全部 54 个配置投影至新 PC1 并与全样本基准排序比较（共 1431 对）。"
-                r"全部 11 次移除下 Spearman $\rho\ge 0.9991$、逆序对 $\le 9$、最大位移 $\le 3$，远低于单次基准评测噪声（84 逆序对）。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -2100,7 +2022,7 @@ def build_tab15_app_ols_diag(data: Dict[str, Any]) -> str:
         r"尺度 & 因变量 & $R^2$ & 调整$R^2$ & 最大VIF & BP $p$ & Shapiro $p$ & 最大 Cook's $D$ (模型) & 超$4/n$数 \\",
         r"\midrule",
     ]
-    for s_idx, (skey, slabel) in enumerate([("raw", "原始 Raw"), ("laplace_logit", "Laplace-Logit")]):
+    for s_idx, (skey, slabel) in enumerate([("raw", "原始比例"), ("laplace_logit", "Laplace-Logit")]):
         if s_idx > 0:
             lines.append(r"\midrule")
         for b_idx, bcol in enumerate(cols):
@@ -2121,12 +2043,6 @@ def build_tab15_app_ols_diag(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{9}{p{15.6cm}}{\footnotesize 注：在 $n=54$ 主样本上以其余 3 项基准回归目标基准；"
-                r"BP $p$ 为 Koenker 学生化 Breusch--Pagan 异方差检验，Shapiro $p$ 为残差正态性检验，Cook's $D$ 经验阈值为 $4/54=0.074$。"
-                r"Logit 尺度下 Mock AIME 残差正态性由 $p=0.011$ 改善至 $p=0.822$，最大 Cook's $D$ 由 $0.80$ 降至 $0.19$。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -2196,11 +2112,6 @@ def build_tab16_app_cases(data: Dict[str, Any]) -> str:
 
     lines.extend(
         [
-            r"\midrule",
-            (
-                r"\multicolumn{9}{p{15.6cm}}{\footnotesize 注：Panel A 列出 1D-PCA 正交残差范数前 3 名及 Logit 空间 Hotelling $T^2$ 前 2 名前沿模型（\texttt{claude-fable-5-2\_max} 在 GPQA 相对落后但 SimpleQA 达 $94.0\%$）；"
-                r"Panel B 中正残差（如 Anthropic 系列）反映该实验室在 \texttt{Broad-10} 外的长程软件/代理基准表现相对更强，负残差（如 Gemini Flash）反映其在知识/物理等 \texttt{Broad-10} 基准上相对突出。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -2219,52 +2130,52 @@ def build_tab17_app_dual_verify(dual_report: Dict[str, Any]) -> str:
     cat_meta = [
         (
             "1_Archive_Cohorts",
-            "1. 原始归档与多面板构建",
+            "1. 数据构建",
             r"\texttt{common\_data.py} 解析构建",
-            r"独立重读原始 ZIP 逐格比对",
+            r"重读 ZIP 逐格比对",
         ),
         (
             "2_PCA_SVD_vs_eigh",
-            "2. 标准化与残差 PCA",
+            "2. 两类 PCA",
             r"相关矩阵特征分解 (\texttt{eigh})",
-            r"中心化矩阵直接 SVD (\texttt{scipy.linalg.svd})",
+            r"直接 SVD (\texttt{scipy.linalg.svd})",
         ),
         (
             "3_KMO_Bartlett_Mardia",
-            "3. KMO / Bartlett / Mardia",
+            "3. 适用性检验",
             r"逆相关矩阵与协方差阵推导",
-            r"独立偏相关与 Cholesky 马氏距离推导",
+            r"偏相关与 Cholesky 分解",
         ),
         (
             "4_OLS_statsmodels",
-            "4. 留一基准 OLS 与诊断",
+            "4. OLS 诊断",
             r"手写正规方程与 VIF/BP/Cook",
             r"\texttt{statsmodels.OLS} + \texttt{het\_breuschpagan}",
         ),
         (
             "5_MANOVA_statsmodels",
-            "5. 多元方差分析 (MANOVA)",
+            "5. MANOVA",
             r"Hotelling $T^2$ 与手写 Pillai 迹",
             r"\texttt{statsmodels.multivariate.MANOVA}",
         ),
         (
             "6_CCA_QR_SVD",
-            "6. 跨能力域典型相关 (CCA)",
+            "6. 典型相关",
             r"广义特征值分解求解",
-            r"Bj\"orck--Golub QR+SVD 独立求解",
+            r"Bj\"orck--Golub QR+SVD ",
         ),
         (
             "7_Masked_CV_QR_SVD",
-            "7. 严审遮蔽分组交叉验证",
+            "7. 留出预测",
             r"折内特征分解与岭求解",
-            r"折内独立 QR/SVD 与 Sigmoid 反变换",
+            r"折内QR/SVD 与 Sigmoid",
         ),
     ]
 
     lines = [
         r"\begin{tabular}{lrrllrc}",
         r"\toprule",
-        r"核对模块 & 核对项 & 通过项 & 主实现路径 & 独立复核路径 & 最大绝对误差 & 结果 \\",
+        r"核对模块 & 核对项 & 通过项 & 主实现路径 & 独立复核路径 & 最大绝对差 & 结果 \\",
         r"\midrule",
     ]
     for ckey, clabel, prim_desc, ver_desc in cat_meta:
@@ -2285,7 +2196,7 @@ def build_tab17_app_dual_verify(dual_report: Dict[str, Any]) -> str:
 
     tot_diff = float(summary["overall_max_abs_diff"])
     tot_row = [
-        r"\textbf{合计 / 全局最差}",
+        r"\textbf{合计}",
         bold_if(fmt_int(summary["total_checks"]), True),
         bold_if(fmt_int(summary["passed_checks"]), True),
         rf"Python {p_env['python']} + \texttt{{sklearn}} {p_env['sklearn']}",
@@ -2297,12 +2208,6 @@ def build_tab17_app_dual_verify(dual_report: Dict[str, Any]) -> str:
         [
             r"\midrule",
             " & ".join(tot_row) + r" \\",
-            r"\midrule",
-            (
-                r"\multicolumn{7}{p{15.6cm}}{\footnotesize 注：独立复核脚本 \texttt{code/04\_dual\_verify.py} 不导入主流程任何分析模块，直接重读原始快照 ZIP（SHA256 前 12 位 \texttt{\SourceShaShort}）并在独立 Python "
-                + f"{v_env['python']}（\\texttt{{statsmodels}} {v_env['statsmodels']}，禁用 \\texttt{{sklearn}}）下完成全部 {int(summary['total_checks'])} 项数值比对；"
-                + r"容差标准为数据集单元格 $10^{-12}$、交叉验证单元格 $10^{-11}$、全局统计量 $10^{-10}$。完整明细见随附代码包 \texttt{checks/dual\_verification\_table.csv}。} \\"
-            ),
             r"\bottomrule",
             r"\end{tabular}",
         ]
@@ -2440,6 +2345,13 @@ def main() -> None:
     print(f"[OK] Wrote {numbers_path} ({registry.count} validated macros).")
     for fname, content in table_builders:
         n_cols, n_rows = validate_tabular_tex(fname, content)
+        # Captions and notes live in sections/appendix.tex. Stretch narrow tables
+        # to the available text width after validating the native column spec.
+        content = content.replace(r"\textit{", r"\textcolor{teal}{")
+        if int(fname[3:5]) in {1, 2, 4, 6, 12, 13, 14}:
+            content = re.sub(r"\\begin\{tabular\}\{([^}]+)\}",
+                             r"\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}\1@{}}", content)
+            content = content.replace(r"\end{tabular}", r"\end{tabular*}")
         out_path = TABLES_DIR / fname
         out_path.write_text(content, encoding="utf-8")
         print(f"[OK] Wrote {out_path.name:28s} ({n_cols:2d} cols, {n_rows:2d} rows, syntax verified)")

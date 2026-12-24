@@ -1,4 +1,4 @@
-\begin{tabular}{lrrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 移除研发机构 & 剩余 $n_{\text{train}}$ & PC1\% & Spearman $\rho$ & Kendall $\tau_b$ & 严格逆序对 & 最大位移 \\
 \midrule
@@ -13,7 +13,5 @@ OpenAI & 47 & $74.78$ & $0.9993$ & $0.9916$ & 6 & 3 \\
 Thinking Machines & 53 & $76.11$ & $1.0000$ & $1.0000$ & 0 & 0 \\
 Z.ai (Zhipu AI) & 51 & $76.78$ & $0.9999$ & $0.9986$ & 1 & 1 \\
 xAI & 48 & $76.70$ & $0.9996$ & $0.9944$ & 4 & 2 \\
-\midrule
-\multicolumn{7}{p{15.6cm}}{\footnotesize 注：每次完整移除单一机构后在剩余样本上重估标准化主成分加载方向，再将全部 54 个配置投影至新 PC1 并与全样本基准排序比较（共 1431 对）。全部 11 次移除下 Spearman $\rho\ge 0.9991$、逆序对 $\le 9$、最大位移 $\le 3$，远低于单次基准评测噪声（84 逆序对）。} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}

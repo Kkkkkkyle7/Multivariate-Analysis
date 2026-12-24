@@ -1,186 +1,92 @@
-% !TEX program = xelatex
-% ===========================================================================
-% 华东师范大学统计学院《实用多元分析》期末课程项目论文主文件
-% 编译命令：xelatex -interaction=nonstopmode main.tex （运行两遍以收敛交叉引用）
-% ===========================================================================
-\documentclass[zihao=5, a4paper, UTF8, fontset=none]{ctexart}
-
-% --- 页面版式（正文宽度 16.5 cm，完整容纳所有三线表而无需 \resizebox） ---
-\usepackage[a4paper, top=2.15cm, bottom=2.15cm, left=2.25cm, right=2.25cm, headheight=20pt]{geometry}
-
-% --- 字体配置（macOS TeX Live 2026 原生清晰中英文字体） ---
-\usepackage{fontspec}
-\setmainfont{Times New Roman}
-\setsansfont{Helvetica Neue}
-\setmonofont[Scale=0.84]{Menlo}
-\setCJKmainfont[BoldFont=Heiti SC, ItalicFont=Kaiti SC]{Songti SC}
-\setCJKsansfont{Heiti SC}
-\setCJKmonofont[Scale=0.88]{PingFang SC}
-
-% --- 数学、表格、图形、超链接与代码排版宏包 ---
-\usepackage{amsmath, amssymb, amsfonts, bm}
-\usepackage{booktabs, multirow, array, tabularx}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{caption}
-\usepackage{subcaption}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
-\usepackage{xurl}
-\usepackage{listings}
-\usepackage{tcolorbox}
-\usepackage[colorlinks=true, linkcolor=NavyBlue, citecolor=NavyBlue, urlcolor=TealAccent, bookmarksnumbered=true]{hyperref}
-
-% --- 统一学术配色 ---
-\definecolor{NavyBlue}{HTML}{1B3B6F}
-\definecolor{TealAccent}{HTML}{2A9D8F}
-\definecolor{CoralAccent}{HTML}{C8553D}
-\definecolor{SlateGray}{HTML}{4A5568}
-\definecolor{LightBg}{HTML}{F7F9FC}
-\definecolor{CodeBg}{HTML}{F8FAFC}
-\definecolor{CodeBorder}{HTML}{CBD5E1}
-
-% --- 行距与段落 ---
-\linespread{1.22}\selectfont
-\setlength{\parskip}{0.25em}
-\setlength{\parindent}{2em}
-\emergencystretch=1.8em
-\setlist[itemize]{nosep, leftmargin=1.8em, topsep=2pt}
-\setlist[enumerate]{nosep, leftmargin=1.8em, topsep=2pt}
-
-% --- 浮动体控制（减少孤立图页与大面积留白） ---
-\renewcommand{\topfraction}{0.88}
-\renewcommand{\bottomfraction}{0.82}
-\renewcommand{\textfraction}{0.10}
-\renewcommand{\floatpagefraction}{0.75}
-\setlength{\floatsep}{9pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\intextsep}{9pt plus 2pt minus 2pt}
-
-% --- 图表标题格式 ---
-\captionsetup{
-  font={small},
-  labelfont={bf, color=NavyBlue},
-  labelsep=quad,
-  skip=4pt
-}
+% !TeX program = xelatex
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage[UTF8,scheme=plain,heading=false,fontset=none]{ctex}
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,array,tabularx,multirow,adjustbox}
+\usepackage{balance,etoolbox,xurl,enumitem,ragged2e}
+\patchcmd{\thebibliography}{References}{参考文献}{}{}
+% Static TrueType fonts provide explicit Unicode maps for PDF.js.
+\setCJKmainfont[Path=fonts/,BoldFont=StudySerifSC-Bold.ttf,ItalicFont=StudySerifSC-Regular.ttf]{StudySerifSC-Regular.ttf}
+\setCJKsansfont[Path=fonts/,BoldFont=StudySerifSC-Bold.ttf]{StudySerifSC-Regular.ttf}
+\setCJKmonofont[Path=fonts/,BoldFont=StudySerifSC-Bold.ttf]{StudySerifSC-Regular.ttf}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont[Scale=.87]{Latin Modern Mono}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{teal}{HTML}{08796F}
+\definecolor{muted}{HTML}{466073}
+\definecolor{rulegray}{HTML}{A9BDC1}
+\input{authors}
+\hypersetup{colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=teal,
+pdftitle={\papertitle},
+pdfauthor={余家玮，李叶，杨巨豪},bookmarksnumbered=true}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\abstractname}{摘\quad 要}
+\setcitestyle{authoryear,round,semicolon,aysep={,}}
+\setlength{\titlebox}{119pt}
+\setlength{\emergencystretch}{2.5em}
+\captionsetup{hypcap=false,labelfont={bf,color=ink},labelsep=quad,font=small,justification=justified,singlelinecheck=false,skip=4pt}
 \captionsetup[table]{position=top}
 \captionsetup[figure]{position=bottom}
+\setcounter{dbltopnumber}{1}
+\renewcommand{\dbltopfraction}{.74}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\setlength{\parskip}{2pt plus .3pt minus .2pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\aboverulesep}{.35ex}
+\setlength{\belowrulesep}{.42ex}
+\setlength{\heavyrulewidth}{.8pt}
+\setlength{\lightrulewidth}{.4pt}
+\setlength{\cmidrulewidth}{.35pt}
+\setlength{\parindent}{1em}
+\setlist{nosep,leftmargin=1.6em}
+\graphicspath{{figures/}}
+\newcommand{\focus}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\widefig}[3]{\begin{figure*}[!t]\centering
+  \includegraphics[width=\textwidth]{f#1.pdf}\caption{#2}\label{fig:#3}\end{figure*}}
+\newcommand{\tabnote}[1]{\par\smallskip{\fontsize{8.5}{11}\selectfont\color{muted}\noindent #1\par}}
+\newcommand{\tableheight}{1.11}
+\newcommand{\tbl}[4]{\par\noindent\begin{minipage}{\linewidth}
+\captionof{table}{#2}\label{tab:#1}
+\centering\fontsize{9}{11.25}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{\tableheight}
+\begin{adjustbox}{max width=\linewidth}\input{tables/#3}\end{adjustbox}
+\par\raggedright\tabnote{#4}
+\end{minipage}\par}
 
-% --- 节标题格式 ---
-\ctexset{
-  section = {
-    format = \large\bfseries\color{NavyBlue},
-    beforeskip = 1.1ex plus 0.4ex minus 0.2ex,
-    afterskip = 0.6ex plus 0.2ex,
-    name = {,、},
-    number = \chinese{section},
-    aftername = \hspace{0.15em}
-  },
-  subsection = {
-    format = \normalsize\bfseries\color{NavyBlue},
-    beforeskip = 0.85ex plus 0.3ex minus 0.15ex,
-    afterskip = 0.4ex plus 0.15ex
-  },
-  subsubsection = {
-    format = \small\bfseries\color{SlateGray},
-    beforeskip = 0.6ex plus 0.2ex,
-    afterskip = 0.25ex
-  }
-}
-
-% --- 页眉页脚 ---
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\color{SlateGray}华东师范大学统计学院《实用多元分析》期末课程项目}
-\fancyhead[R]{\footnotesize\color{SlateGray}大模型公开评测的多维能力结构与有界预测}
-\fancyfoot[C]{\footnotesize\color{SlateGray}第 \thepage\ 页}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{CodeBorder}\leaders\hrule height \headrulewidth\hfill}}
-\fancypagestyle{plain}{%
-  \fancyhf{}%
-  \fancyfoot[C]{\footnotesize\color{SlateGray}第 \thepage\ 页}%
-  \renewcommand{\headrulewidth}{0pt}%
-}
-
-% --- 摘要与重点提示框 ---
-\newtcolorbox{findingbox}[1][]{
-  colback=LightBg,
-  colframe=NavyBlue,
-  coltitle=white,
-  fonttitle=\small\bfseries,
-  boxrule=0.6pt,
-  arc=2pt,
-  left=8pt, right=8pt, top=5pt, bottom=5pt,
-  title=#1
-}
-
-% --- 附录代码排版样式（UTF-8 安全，简洁易读） ---
-\renewcommand{\lstlistingname}{代码}
-\captionsetup[lstlisting]{justification=raggedright, singlelinecheck=false}
-\lstdefinestyle{pycode}{
-  language=Python,
-  backgroundcolor=\color{CodeBg},
-  frame=single,
-  rulecolor=\color{CodeBorder},
-  frameround=tttt,
-  basicstyle=\ttfamily\scriptsize,
-  keywordstyle=\color{NavyBlue}\bfseries,
-  commentstyle=\color{SlateGray}\itshape,
-  stringstyle=\color{CoralAccent},
-  numbers=left,
-  numberstyle=\tiny\color{SlateGray},
-  numbersep=6pt,
-  stepnumber=1,
-  breaklines=true,
-  breakatwhitespace=true,
-  showstringspaces=false,
-  tabsize=4,
-  columns=flexible,
-  keepspaces=true,
-  aboveskip=6pt,
-  belowskip=6pt
-}
-
-% --- 图形搜索路径 ---
-\graphicspath{{../figures/}}
-
-% --- 导入自动生成的数值宏与作者配置 ---
-\input{numbers.tex}
-\input{authors.tex}
-
-% ===========================================================================
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+\input{numbers}
 \begin{document}
-
-% 首页：题目、作者与学号、摘要与关键词
-\input{sections/sec0_frontmatter.tex}
-
-% 正文部分（严格控制在 25 页以内，不含参考文献与附录）
-\input{sections/sec1_intro.tex}
-\input{sections/sec2_data.tex}
-\input{sections/sec3_core4_scale.tex}
-\input{sections/sec4_efa_cca_eci.tex}
-\input{sections/sec5_cluster_manova_da.tex}
-\input{sections/sec6_bounded_cv.tex}
-\input{sections/sec7_discussion_ending.tex}
-
-% 参考文献（不计入正文 25 页上限）
-\clearpage
-\input{sections/sec8_refs.tex}
-
-% 附录（不计入正文 25 页上限）
-\clearpage
+\raggedbottom
+\twocolumn[{\begin{minipage}{\textwidth}
+\centering
+\hrule height 1.05pt\relax\vspace{7pt}
+{\fontsize{16}{22}\selectfont\bfseries\papertitle\par}
+\vspace{7pt}\hrule height .55pt\relax\vspace{9pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{.78\textwidth}{@{\extracolsep{\fill}}ccc@{}}
+\authorsline
+\end{tabular*}}\par\vspace{14pt}
+\end{minipage}}]
+\linespread{1.18}\selectfont
+\suppressfloats[t]
+\input{sections/01_intro}
+\input{sections/02_measurement}
+\input{sections/03_factors}
+\input{sections/04_profiles}
+\input{sections/05_groups}
+\input{sections/06_prediction}
+\input{sections/07_discussion}
+\input{sections/references}
+\onecolumn
 \appendix
-\ctexset{
-  section = {
-    format = \large\bfseries\color{NavyBlue},
-    name = {附录 ,：},
-    number = \Alph{section},
-    aftername = \hspace{0.15em}
-  }
-}
-\input{sections/sec9_appendix.tex}
-
+\linespread{1.04}\selectfont
+\input{sections/appendix}
+\input{sections/sensitivity}
 \end{document}

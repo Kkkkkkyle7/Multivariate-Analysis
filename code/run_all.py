@@ -14,8 +14,8 @@ Execution Order:
     4. code/03_cluster_manova_da.py     -> SMACOF MDS, Ward/GMM/CA, Box's M/MANOVA/PERMANOVA, Friedman RDA
     5. code/04_dual_verify.py           -> Independent dual-implementation check (Python 3.13 + statsmodels)
     6. code/05_plot_figures.py          -> Generate 8 Chinese 300-DPI figures (PNG + PDF)
-    7. code/06_build_tables_macros.py   -> Export 518 LaTeX macros & 17 booktabs tables
-    8. xelatex paper/main.tex (x2)      -> Compile final PDF report
+    7. code/06_build_tables_macros.py   -> Run 07–10, export macros and tables, render figures
+    8. xelatex paper/main.tex (up to 3 passes)      -> Compile final PDF report
 """
 
 from __future__ import annotations
@@ -73,6 +73,24 @@ def run_step(label: str, cmd: list[str], cwd: Path, env: dict[str, str]) -> None
     print(f"[OK]  {label} completed in {dt:.1f}s.")
 
 
+def compile_paper(env: dict[str, str]) -> None:
+    """Publish the report only after compilation passes succeed."""
+    xelatex = shutil.which("xelatex") or "/Library/TeX/texbin/xelatex"
+    if not Path(xelatex).exists():
+        raise FileNotFoundError("xelatex not found in PATH or /Library/TeX/texbin/xelatex.")
+    for pass_i in (1, 2, 3):
+        run_step(
+            f"8/8 XeLaTeX Compilation (Pass {pass_i})",
+            [xelatex, "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
+            PAPER_DIR,
+            env,
+        )
+        log = (PAPER_DIR / "main.log").read_text(encoding="utf-8", errors="replace")
+        if pass_i >= 2 and "Rerun to get cross-references right" not in log:
+            break
+    shutil.copyfile(PAPER_DIR / "main.pdf", ROOT / "多元统计分析.pdf")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Reproduce all analyses, figures, tables, and PDF.")
     parser.add_argument(
@@ -86,8 +104,14 @@ def main() -> None:
         help="Independent Python executable with statsmodels for 04_dual_verify.py.",
     )
     parser.add_argument("--skip-verify", action="store_true", help="Skip 04_dual_verify.py.")
-    parser.add_argument("--skip-pdf", action="store_true", help="Skip XeLaTeX PDF compilation.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--paper-only", action="store_true", help="Compile the existing manuscript without rerunning analyses.")
+    mode.add_argument("--skip-pdf", action="store_true", help="Skip XeLaTeX PDF compilation.")
     args = parser.parse_args()
+
+    if args.paper_only:
+        compile_paper(os.environ.copy())
+        return
 
     if not DATA_ZIP.exists():
         raise FileNotFoundError(
@@ -120,19 +144,19 @@ def main() -> None:
             )
 
     run_step("6/8 Module 5: Chinese 300-DPI Academic Figures", [args.primary_python, str(CODE_DIR / "05_plot_figures.py")], ROOT, env)
-    run_step("7/8 Module 6: LaTeX Macros & Booktabs Tables", [args.primary_python, str(CODE_DIR / "06_build_tables_macros.py")], ROOT, env)
 
+    for script, extra in [
+        ("07_ecv_bootstrap.py", []),
+        ("08_paired_sensitivity.py", []),
+        ("09_rotation_check.py", []),
+        ("09_rotation_check.py", ["--starts", "6"]),
+        ("10_paper_estimates.py", []),
+    ]:
+        run_step(f"7/8 Sensitivity analysis: {script}", [args.primary_python, str(CODE_DIR / script), *extra], ROOT, env)
+    run_step("7/8 Module 6: LaTeX Macros & Booktabs Tables", [args.primary_python, str(CODE_DIR / "06_build_tables_macros.py")], ROOT, env)
+    run_step("7/8 Paper figures", [args.primary_python, str(PAPER_DIR / "draw.py")], ROOT, env)
     if not args.skip_pdf:
-        xelatex = shutil.which("xelatex") or "/Library/TeX/texbin/xelatex"
-        if not Path(xelatex).exists():
-            raise FileNotFoundError("xelatex not found in PATH or /Library/TeX/texbin/xelatex.")
-        for pass_i in (1, 2):
-            run_step(
-                f"8/8 XeLaTeX Compilation (Pass {pass_i}/2)",
-                [xelatex, "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
-                PAPER_DIR,
-                env,
-            )
+        compile_paper(env)
 
     print("\n[DONE] Full reproduction pipeline finished successfully.")
 
