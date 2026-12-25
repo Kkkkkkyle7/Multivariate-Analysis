@@ -1,0 +1,721 @@
+sse,panel,sample,lab,task,rule,n,best,n_best,hit1,hit3,loss1,loss3
+,internal6,observed,Alibaba,chess_puzzles,random,7,46.0,1,0.14285714285714285,0.42857142857142855,23.0,9.314285714285715
+,internal6,observed,Alibaba,chess_puzzles,mean,7,46.0,1,0.0,1.0,9.0,0.0
+393.13661360507655,internal6,observed,Alibaba,chess_puzzles,pca1,7,46.0,1,0.0,1.0,9.0,0.0
+383.56614365363885,internal6,observed,Alibaba,chess_puzzles,pca2,7,46.0,1,0.0,1.0,9.0,0.0
+,internal6,complete,Alibaba,chess_puzzles,random,5,46.0,1,0.2,0.6,23.0,8.7
+,internal6,complete,Alibaba,chess_puzzles,mean,5,46.0,1,1.0,1.0,0.0,0.0
+196.17495956125035,internal6,complete,Alibaba,chess_puzzles,pca1,5,46.0,1,1.0,1.0,0.0,0.0
+165.77012579556492,internal6,complete,Alibaba,chess_puzzles,pca2,5,46.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Alibaba,frontiermath_tiers_1_3_v2,random,12,74.73684210526315,1,0.08333333333333333,0.25,37.807017543859644,19.10845295055821
+,internal6,observed,Alibaba,frontiermath_tiers_1_3_v2,mean,12,74.73684210526315,1,0.0,0.0,9.122807017543849,9.122807017543849
+1554.3906202052099,internal6,observed,Alibaba,frontiermath_tiers_1_3_v2,pca1,12,74.73684210526315,1,0.0,1.0,9.122807017543849,0.0
+1462.7675359811592,internal6,observed,Alibaba,frontiermath_tiers_1_3_v2,pca2,12,74.73684210526315,1,0.0,1.0,9.122807017543849,0.0
+,internal6,complete,Alibaba,frontiermath_tiers_1_3_v2,random,5,74.73684210526315,1,0.2,0.6,31.08771929824561,6.701754385964909
+,internal6,complete,Alibaba,frontiermath_tiers_1_3_v2,mean,5,74.73684210526315,1,1.0,1.0,0.0,0.0
+329.5944927706601,internal6,complete,Alibaba,frontiermath_tiers_1_3_v2,pca1,5,74.73684210526315,1,1.0,1.0,0.0,0.0
+385.825778513136,internal6,complete,Alibaba,frontiermath_tiers_1_3_v2,pca2,5,74.73684210526315,1,1.0,1.0,0.0,0.0
+,internal6,observed,Alibaba,gpqa_diamond,random,15,92.67676767676768,1,0.06666666666666667,0.2,7.20538720538721,3.0819180819180843
+,internal6,observed,Alibaba,gpqa_diamond,mean,15,92.67676767676768,1,0.0,1.0,0.37878787878787534,0.0
+134.0752291121763,internal6,observed,Alibaba,gpqa_diamond,pca1,15,92.67676767676768,1,1.0,1.0,0.0,0.0
+119.707981322972,internal6,observed,Alibaba,gpqa_diamond,pca2,15,92.67676767676768,1,1.0,1.0,0.0,0.0
+,internal6,complete,Alibaba,gpqa_diamond,random,5,92.67676767676768,1,0.2,0.6,5.151515151515153,0.9595959595959584
+,internal6,complete,Alibaba,gpqa_diamond,mean,5,92.67676767676768,1,1.0,1.0,0.0,0.0
+8.547031766723086,internal6,complete,Alibaba,gpqa_diamond,pca1,5,92.67676767676768,1,1.0,1.0,0.0,0.0
+9.52447840392059,internal6,complete,Alibaba,gpqa_diamond,pca2,5,92.67676767676768,1,1.0,1.0,0.0,0.0
+,internal6,observed,Alibaba,mystery_game_puzzles,random,14,38.0,1,0.07142857142857142,0.21428571428571427,20.214285714285715,12.417582417582418
+,internal6,observed,Alibaba,mystery_game_puzzles,mean,14,38.0,1,0.0,1.0,19.0,0.0
+566.008629221821,internal6,observed,Alibaba,mystery_game_puzzles,pca1,14,38.0,1,1.0,1.0,0.0,0.0
+643.922391219219,internal6,observed,Alibaba,mystery_game_puzzles,pca2,14,38.0,1,1.0,1.0,0.0,0.0
+,internal6,complete,Alibaba,mystery_game_puzzles,random,5,38.0,1,0.2,0.6,14.0,3.6
+,internal6,complete,Alibaba,mystery_game_puzzles,mean,5,38.0,1,1.0,1.0,0.0,0.0
+248.72726531528002,internal6,complete,Alibaba,mystery_game_puzzles,pca1,5,38.0,1,1.0,1.0,0.0,0.0
+289.4746378867853,internal6,complete,Alibaba,mystery_game_puzzles,pca2,5,38.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Alibaba,otis_mock_aime_2024_2025,random,15,100.0,1,0.06666666666666667,0.2,10.555555555555559,4.9987789987790014
+,internal6,observed,Alibaba,otis_mock_aime_2024_2025,mean,15,100.0,1,1.0,1.0,0.0,0.0
+115.71723725024006,internal6,observed,Alibaba,otis_mock_aime_2024_2025,pca1,15,100.0,1,0.0,1.0,0.5555555555555713,0.0
+310.99829604673124,internal6,observed,Alibaba,otis_mock_aime_2024_2025,pca2,15,100.0,1,0.0,1.0,0.5555555555555713,0.0
+,internal6,complete,Alibaba,otis_mock_aime_2024_2025,random,5,99.44444444444443,1,0.2,0.6,7.9999999999999885,1.7777777777777715
+,internal6,complete,Alibaba,otis_mock_aime_2024_2025,mean,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+12.253124504169755,internal6,complete,Alibaba,otis_mock_aime_2024_2025,pca1,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+29.92700399183786,internal6,complete,Alibaba,otis_mock_aime_2024_2025,pca2,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+,internal6,observed,Alibaba,simpleqa_verified,random,10,55.76730190571715,1,0.1,0.3,16.18814381630471,5.213171035988557
+,internal6,observed,Alibaba,simpleqa_verified,mean,10,55.76730190571715,1,0.0,0.0,8.46730190571715,3.7632938896850803
+2082.6806521701646,internal6,observed,Alibaba,simpleqa_verified,pca1,10,55.76730190571715,1,0.0,1.0,9.967301905717143,0.0
+2410.2676051895287,internal6,observed,Alibaba,simpleqa_verified,pca2,10,55.76730190571715,1,0.0,1.0,9.967301905717143,0.0
+,internal6,complete,Alibaba,simpleqa_verified,random,5,55.76730190571715,1,0.2,0.6,19.377765448497644,4.152506347872444
+,internal6,complete,Alibaba,simpleqa_verified,mean,5,55.76730190571715,1,0.0,1.0,9.967301905717143,0.0
+510.46360296050466,internal6,complete,Alibaba,simpleqa_verified,pca1,5,55.76730190571715,1,0.0,1.0,9.967301905717143,0.0
+782.7118125436618,internal6,complete,Alibaba,simpleqa_verified,pca2,5,55.76730190571715,1,0.0,1.0,9.967301905717143,0.0
+,internal6,observed,Anthropic,chess_puzzles,random,15,79.0,1,0.06666666666666667,0.2,38.2,19.806593406593407
+,internal6,observed,Anthropic,chess_puzzles,mean,15,79.0,1,1.0,1.0,0.0,0.0
+1710.9451476775655,internal6,observed,Anthropic,chess_puzzles,pca1,15,79.0,1,1.0,1.0,0.0,0.0
+1710.057799945946,internal6,observed,Anthropic,chess_puzzles,pca2,15,79.0,1,1.0,1.0,0.0,0.0
+,internal6,complete,Anthropic,chess_puzzles,random,12,79.0,1,0.08333333333333333,0.25,34.583333333333336,16.85
+,internal6,complete,Anthropic,chess_puzzles,mean,12,79.0,1,1.0,1.0,0.0,0.0
+1334.5641312062326,internal6,complete,Anthropic,chess_puzzles,pca1,12,79.0,1,1.0,1.0,0.0,0.0
+1307.7208093786348,internal6,complete,Anthropic,chess_puzzles,pca2,12,79.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Anthropic,frontiermath_tiers_1_3_v2,random,14,95.0877192982456,1,0.07142857142857142,0.21428571428571427,26.11528822055137,7.01850780798148
+,internal6,observed,Anthropic,frontiermath_tiers_1_3_v2,mean,14,95.0877192982456,1,1.0,1.0,0.0,0.0
+901.8570061554651,internal6,observed,Anthropic,frontiermath_tiers_1_3_v2,pca1,14,95.0877192982456,1,1.0,1.0,0.0,0.0
+677.8910336475395,internal6,observed,Anthropic,frontiermath_tiers_1_3_v2,pca2,14,95.0877192982456,1,1.0,1.0,0.0,0.0
+,internal6,complete,Anthropic,frontiermath_tiers_1_3_v2,random,12,95.0877192982456,1,0.08333333333333333,0.25,23.187134502923968,6.9027113237639455
+,internal6,complete,Anthropic,frontiermath_tiers_1_3_v2,mean,12,95.0877192982456,1,1.0,1.0,0.0,0.0
+674.1145711801984,internal6,complete,Anthropic,frontiermath_tiers_1_3_v2,pca1,12,95.0877192982456,1,1.0,1.0,0.0,0.0
+533.0344729830122,internal6,complete,Anthropic,frontiermath_tiers_1_3_v2,pca2,12,95.0877192982456,1,1.0,1.0,0.0,0.0
+,internal6,observed,Anthropic,gpqa_diamond,random,15,96.02272727272728,1,0.06666666666666667,0.2,7.3863636363636385,2.3611111111111107
+,internal6,observed,Anthropic,gpqa_diamond,mean,15,96.02272727272728,1,1.0,1.0,0.0,0.0
+49.11432157622926,internal6,observed,Anthropic,gpqa_diamond,pca1,15,96.02272727272728,1,1.0,1.0,0.0,0.0
+61.04273171043495,internal6,observed,Anthropic,gpqa_diamond,pca2,15,96.02272727272728,1,1.0,1.0,0.0,0.0
+,internal6,complete,Anthropic,gpqa_diamond,random,12,96.02272727272728,1,0.08333333333333333,0.25,4.882154882154882,1.7372589531680436
+,internal6,complete,Anthropic,gpqa_diamond,mean,12,96.02272727272728,1,1.0,1.0,0.0,0.0
+13.61877791456516,internal6,complete,Anthropic,gpqa_diamond,pca1,12,96.02272727272728,1,1.0,1.0,0.0,0.0
+14.131798688356355,internal6,complete,Anthropic,gpqa_diamond,pca2,12,96.02272727272728,1,1.0,1.0,0.0,0.0
+,internal6,observed,Anthropic,mystery_game_puzzles,random,15,90.0,1,0.06666666666666667,0.2,48.333333333333336,27.46153846153846
+,internal6,observed,Anthropic,mystery_game_puzzles,mean,15,90.0,1,1.0,1.0,0.0,0.0
+1323.0023492718374,internal6,observed,Anthropic,mystery_game_puzzles,pca1,15,90.0,1,1.0,1.0,0.0,0.0
+1237.5723877261441,internal6,observed,Anthropic,mystery_game_puzzles,pca2,15,90.0,1,1.0,1.0,0.0,0.0
+,internal6,complete,Anthropic,mystery_game_puzzles,random,12,90.0,1,0.08333333333333333,0.25,45.833333333333336,24.509090909090908
+,internal6,complete,Anthropic,mystery_game_puzzles,mean,12,90.0,1,1.0,1.0,0.0,0.0
+1095.7709792936864,internal6,complete,Anthropic,mystery_game_puzzles,pca1,12,90.0,1,1.0,1.0,0.0,0.0
+1020.142394360872,internal6,complete,Anthropic,mystery_game_puzzles,pca2,12,90.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Anthropic,otis_mock_aime_2024_2025,random,16,100.0,4,0.25,0.6071428571428571,8.24761904761905,0.8590022675736971
+,internal6,observed,Anthropic,otis_mock_aime_2024_2025,mean,16,100.0,4,0.0,1.0,0.27777777777777146,0.0
+328.3481557912443,internal6,observed,Anthropic,otis_mock_aime_2024_2025,pca1,16,100.0,4,0.0,1.0,0.27777777777777146,0.0
+138.5153789780505,internal6,observed,Anthropic,otis_mock_aime_2024_2025,pca2,16,100.0,4,0.0,1.0,0.27777777777777146,0.0
+,internal6,complete,Anthropic,otis_mock_aime_2024_2025,random,12,100.0,3,0.25,0.6181818181818182,4.442592592592594,0.4501515151515159
+,internal6,complete,Anthropic,otis_mock_aime_2024_2025,mean,12,100.0,3,0.0,1.0,0.27777777777777146,0.0
+108.75274021765894,internal6,complete,Anthropic,otis_mock_aime_2024_2025,pca1,12,100.0,3,0.0,1.0,0.27777777777777146,0.0
+42.75275374146375,internal6,complete,Anthropic,otis_mock_aime_2024_2025,pca2,12,100.0,3,0.0,1.0,0.27777777777777146,0.0
+,internal6,observed,Anthropic,simpleqa_verified,random,15,94.0,1,0.06666666666666667,0.2,44.10666666666667,25.243296703296703
+,internal6,observed,Anthropic,simpleqa_verified,mean,15,94.0,1,1.0,1.0,0.0,0.0
+2139.515887615137,internal6,observed,Anthropic,simpleqa_verified,pca1,15,94.0,1,1.0,1.0,0.0,0.0
+1974.8347814294484,internal6,observed,Anthropic,simpleqa_verified,pca2,15,94.0,1,1.0,1.0,0.0,0.0
+,internal6,complete,Anthropic,simpleqa_verified,random,12,94.0,1,0.08333333333333333,0.25,41.59166666666667,23.774090909090916
+,internal6,complete,Anthropic,simpleqa_verified,mean,12,94.0,1,1.0,1.0,0.0,0.0
+2072.9162134060716,internal6,complete,Anthropic,simpleqa_verified,pca1,12,94.0,1,1.0,1.0,0.0,0.0
+1807.276768451233,internal6,complete,Anthropic,simpleqa_verified,pca2,12,94.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,ByteDance,chess_puzzles,random,6,40.0,1,0.16666666666666666,0.5,18.0,8.05
+,internal6,observed,ByteDance,chess_puzzles,mean,6,40.0,1,1.0,1.0,0.0,0.0
+226.65097808351643,internal6,observed,ByteDance,chess_puzzles,pca1,6,40.0,1,1.0,1.0,0.0,0.0
+238.44243709124257,internal6,observed,ByteDance,chess_puzzles,pca2,6,40.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,ByteDance,gpqa_diamond,random,6,93.11868686868688,1,0.16666666666666666,0.5,5.460858585858595,1.8750000000000022
+,internal6,observed,ByteDance,gpqa_diamond,mean,6,93.11868686868688,1,1.0,1.0,0.0,0.0
+21.020602132894254,internal6,observed,ByteDance,gpqa_diamond,pca1,6,93.11868686868688,1,1.0,1.0,0.0,0.0
+22.83440469631507,internal6,observed,ByteDance,gpqa_diamond,pca2,6,93.11868686868688,1,1.0,1.0,0.0,0.0
+,internal6,observed,ByteDance,otis_mock_aime_2024_2025,random,6,99.16666666666669,1,0.16666666666666666,0.5,8.287037037037052,1.7222222222222272
+,internal6,observed,ByteDance,otis_mock_aime_2024_2025,mean,6,99.16666666666669,1,1.0,1.0,0.0,0.0
+20.464812527120124,internal6,observed,ByteDance,otis_mock_aime_2024_2025,pca1,6,99.16666666666669,1,1.0,1.0,0.0,0.0
+33.8316678216133,internal6,observed,ByteDance,otis_mock_aime_2024_2025,pca2,6,99.16666666666669,1,1.0,1.0,0.0,0.0
+,internal6,observed,ByteDance,simpleqa_verified,random,6,44.7,1,0.16666666666666666,0.5,10.600000000000003,2.295000000000002
+,internal6,observed,ByteDance,simpleqa_verified,mean,6,44.7,1,0.0,1.0,2.8000000000000043,0.0
+348.3379702840213,internal6,observed,ByteDance,simpleqa_verified,pca1,6,44.7,1,0.0,1.0,2.8000000000000043,0.0
+297.6157608762653,internal6,observed,ByteDance,simpleqa_verified,pca2,6,44.7,1,0.0,1.0,2.8000000000000043,0.0
+,internal6,observed,DeepSeek,chess_puzzles,random,5,48.0,1,0.2,0.6,9.8,0.8
+,internal6,observed,DeepSeek,chess_puzzles,mean,5,48.0,1,0.0,1.0,2.0,0.0
+218.49605558785316,internal6,observed,DeepSeek,chess_puzzles,pca1,5,48.0,1,0.0,1.0,2.0,0.0
+206.28247892945194,internal6,observed,DeepSeek,chess_puzzles,pca2,5,48.0,1,0.0,1.0,2.0,0.0
+,internal6,complete,DeepSeek,chess_puzzles,random,5,48.0,1,0.2,0.6,9.8,0.8
+,internal6,complete,DeepSeek,chess_puzzles,mean,5,48.0,1,0.0,1.0,2.0,0.0
+218.49605558785316,internal6,complete,DeepSeek,chess_puzzles,pca1,5,48.0,1,0.0,1.0,2.0,0.0
+206.28247892945194,internal6,complete,DeepSeek,chess_puzzles,pca2,5,48.0,1,0.0,1.0,2.0,0.0
+,internal6,observed,DeepSeek,frontiermath_tiers_1_3_v2,random,5,71.2280701754386,1,0.2,0.6,10.035087719298252,1.8245614035087754
+,internal6,observed,DeepSeek,frontiermath_tiers_1_3_v2,mean,5,71.2280701754386,1,0.0,1.0,6.666666666666671,0.0
+165.83144164058115,internal6,observed,DeepSeek,frontiermath_tiers_1_3_v2,pca1,5,71.2280701754386,1,1.0,1.0,0.0,0.0
+224.01830961028662,internal6,observed,DeepSeek,frontiermath_tiers_1_3_v2,pca2,5,71.2280701754386,1,1.0,1.0,0.0,0.0
+,internal6,complete,DeepSeek,frontiermath_tiers_1_3_v2,random,5,71.2280701754386,1,0.2,0.6,10.035087719298252,1.8245614035087754
+,internal6,complete,DeepSeek,frontiermath_tiers_1_3_v2,mean,5,71.2280701754386,1,0.0,1.0,6.666666666666671,0.0
+165.83144164058115,internal6,complete,DeepSeek,frontiermath_tiers_1_3_v2,pca1,5,71.2280701754386,1,1.0,1.0,0.0,0.0
+224.01830961028662,internal6,complete,DeepSeek,frontiermath_tiers_1_3_v2,pca2,5,71.2280701754386,1,1.0,1.0,0.0,0.0
+,internal6,observed,DeepSeek,gpqa_diamond,random,5,93.18181818181817,1,0.2,0.6,1.8560606060605978,0.6691919191919183
+,internal6,observed,DeepSeek,gpqa_diamond,mean,5,93.18181818181817,1,1.0,1.0,0.0,0.0
+17.736505870813076,internal6,observed,DeepSeek,gpqa_diamond,pca1,5,93.18181818181817,1,1.0,1.0,0.0,0.0
+18.22360277308063,internal6,observed,DeepSeek,gpqa_diamond,pca2,5,93.18181818181817,1,1.0,1.0,0.0,0.0
+,internal6,complete,DeepSeek,gpqa_diamond,random,5,93.18181818181817,1,0.2,0.6,1.8560606060605978,0.6691919191919183
+,internal6,complete,DeepSeek,gpqa_diamond,mean,5,93.18181818181817,1,1.0,1.0,0.0,0.0
+17.736505870813076,internal6,complete,DeepSeek,gpqa_diamond,pca1,5,93.18181818181817,1,1.0,1.0,0.0,0.0
+18.22360277308063,internal6,complete,DeepSeek,gpqa_diamond,pca2,5,93.18181818181817,1,1.0,1.0,0.0,0.0
+,internal6,observed,DeepSeek,mystery_game_puzzles,random,5,49.0,1,0.2,0.6,11.8,2.4
+,internal6,observed,DeepSeek,mystery_game_puzzles,mean,5,49.0,1,0.0,1.0,6.0,0.0
+414.18604276472337,internal6,observed,DeepSeek,mystery_game_puzzles,pca1,5,49.0,1,1.0,1.0,0.0,0.0
+580.513201328543,internal6,observed,DeepSeek,mystery_game_puzzles,pca2,5,49.0,1,0.0,1.0,6.0,0.0
+,internal6,complete,DeepSeek,mystery_game_puzzles,random,5,49.0,1,0.2,0.6,11.8,2.4
+,internal6,complete,DeepSeek,mystery_game_puzzles,mean,5,49.0,1,0.0,1.0,6.0,0.0
+414.18604276472337,internal6,complete,DeepSeek,mystery_game_puzzles,pca1,5,49.0,1,1.0,1.0,0.0,0.0
+580.513201328543,internal6,complete,DeepSeek,mystery_game_puzzles,pca2,5,49.0,1,0.0,1.0,6.0,0.0
+,internal6,observed,DeepSeek,otis_mock_aime_2024_2025,random,5,99.44444444444443,1,0.2,0.6,1.9444444444444315,0.3611111111111057
+,internal6,observed,DeepSeek,otis_mock_aime_2024_2025,mean,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+13.78145102050295,internal6,observed,DeepSeek,otis_mock_aime_2024_2025,pca1,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+23.56448851202172,internal6,observed,DeepSeek,otis_mock_aime_2024_2025,pca2,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+,internal6,complete,DeepSeek,otis_mock_aime_2024_2025,random,5,99.44444444444443,1,0.2,0.6,1.9444444444444315,0.3611111111111057
+,internal6,complete,DeepSeek,otis_mock_aime_2024_2025,mean,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+13.78145102050295,internal6,complete,DeepSeek,otis_mock_aime_2024_2025,pca1,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+23.56448851202172,internal6,complete,DeepSeek,otis_mock_aime_2024_2025,pca2,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+,internal6,observed,DeepSeek,simpleqa_verified,random,5,52.90581162324649,1,0.2,0.6,9.119124976680087,2.774128256513026
+,internal6,observed,DeepSeek,simpleqa_verified,mean,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+471.6766879786978,internal6,observed,DeepSeek,simpleqa_verified,pca1,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+782.4328467253101,internal6,observed,DeepSeek,simpleqa_verified,pca2,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+,internal6,complete,DeepSeek,simpleqa_verified,random,5,52.90581162324649,1,0.2,0.6,9.119124976680087,2.774128256513026
+,internal6,complete,DeepSeek,simpleqa_verified,mean,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+471.6766879786978,internal6,complete,DeepSeek,simpleqa_verified,pca1,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+782.4328467253101,internal6,complete,DeepSeek,simpleqa_verified,pca2,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+,internal6,observed,Google DeepMind,chess_puzzles,random,9,78.0,1,0.1111111111111111,0.3333333333333333,26.88888888888889,12.30952380952381
+,internal6,observed,Google DeepMind,chess_puzzles,mean,9,78.0,1,1.0,1.0,0.0,0.0
+581.2208876627794,internal6,observed,Google DeepMind,chess_puzzles,pca1,9,78.0,1,1.0,1.0,0.0,0.0
+1071.6345854365304,internal6,observed,Google DeepMind,chess_puzzles,pca2,9,78.0,1,1.0,1.0,0.0,0.0
+,internal6,complete,Google DeepMind,chess_puzzles,random,8,78.0,1,0.125,0.375,23.125,10.785714285714286
+,internal6,complete,Google DeepMind,chess_puzzles,mean,8,78.0,1,1.0,1.0,0.0,0.0
+547.6053095549888,internal6,complete,Google DeepMind,chess_puzzles,pca1,8,78.0,1,1.0,1.0,0.0,0.0
+1022.0669543124745,internal6,complete,Google DeepMind,chess_puzzles,pca2,8,78.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Google DeepMind,frontiermath_tiers_1_3_v2,random,9,90.52631578947367,1,0.1111111111111111,0.3333333333333333,26.627680311890828,10.61403508771929
+,internal6,observed,Google DeepMind,frontiermath_tiers_1_3_v2,mean,9,90.52631578947367,1,1.0,1.0,0.0,0.0
+1441.8672505460852,internal6,observed,Google DeepMind,frontiermath_tiers_1_3_v2,pca1,9,90.52631578947367,1,1.0,1.0,0.0,0.0
+828.0720360762064,internal6,observed,Google DeepMind,frontiermath_tiers_1_3_v2,pca2,9,90.52631578947367,1,1.0,1.0,0.0,0.0
+,internal6,complete,Google DeepMind,frontiermath_tiers_1_3_v2,random,8,90.52631578947367,1,0.125,0.375,21.88596491228069,9.010025062656634
+,internal6,complete,Google DeepMind,frontiermath_tiers_1_3_v2,mean,8,90.52631578947367,1,1.0,1.0,0.0,0.0
+1388.0555346234166,internal6,complete,Google DeepMind,frontiermath_tiers_1_3_v2,pca1,8,90.52631578947367,1,1.0,1.0,0.0,0.0
+804.6911371006044,internal6,complete,Google DeepMind,frontiermath_tiers_1_3_v2,pca2,8,90.52631578947367,1,1.0,1.0,0.0,0.0
+,internal6,observed,Google DeepMind,gpqa_diamond,random,9,96.52777777777779,1,0.1111111111111111,0.3333333333333333,3.500280583613924,0.7162397787397831
+,internal6,observed,Google DeepMind,gpqa_diamond,mean,9,96.52777777777779,1,1.0,1.0,0.0,0.0
+36.039974528243356,internal6,observed,Google DeepMind,gpqa_diamond,pca1,9,96.52777777777779,1,1.0,1.0,0.0,0.0
+51.522374322797226,internal6,observed,Google DeepMind,gpqa_diamond,pca2,9,96.52777777777779,1,1.0,1.0,0.0,0.0
+,internal6,complete,Google DeepMind,gpqa_diamond,random,8,96.52777777777779,1,0.125,0.375,2.288510101010109,0.5738185425685464
+,internal6,complete,Google DeepMind,gpqa_diamond,mean,8,96.52777777777779,1,1.0,1.0,0.0,0.0
+36.01802947484149,internal6,complete,Google DeepMind,gpqa_diamond,pca1,8,96.52777777777779,1,1.0,1.0,0.0,0.0
+51.52180635856746,internal6,complete,Google DeepMind,gpqa_diamond,pca2,8,96.52777777777779,1,1.0,1.0,0.0,0.0
+,internal6,observed,Google DeepMind,mystery_game_puzzles,random,9,73.0,1,0.1111111111111111,0.3333333333333333,32.77777777777778,15.94047619047619
+,internal6,observed,Google DeepMind,mystery_game_puzzles,mean,9,73.0,1,1.0,1.0,0.0,0.0
+398.04232383915047,internal6,observed,Google DeepMind,mystery_game_puzzles,pca1,9,73.0,1,1.0,1.0,0.0,0.0
+1255.6993905648674,internal6,observed,Google DeepMind,mystery_game_puzzles,pca2,9,73.0,1,1.0,1.0,0.0,0.0
+,internal6,complete,Google DeepMind,mystery_game_puzzles,random,8,73.0,1,0.125,0.375,30.125,13.732142857142858
+,internal6,complete,Google DeepMind,mystery_game_puzzles,mean,8,73.0,1,1.0,1.0,0.0,0.0
+337.04029087235097,internal6,complete,Google DeepMind,mystery_game_puzzles,pca1,8,73.0,1,1.0,1.0,0.0,0.0
+1213.1113268778217,internal6,complete,Google DeepMind,mystery_game_puzzles,pca2,8,73.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Google DeepMind,otis_mock_aime_2024_2025,random,9,100.0,2,0.2222222222222222,0.5833333333333334,5.7666666666666675,1.0550264550264568
+,internal6,observed,Google DeepMind,otis_mock_aime_2024_2025,mean,9,100.0,2,1.0,1.0,0.0,0.0
+367.3887978703514,internal6,observed,Google DeepMind,otis_mock_aime_2024_2025,pca1,9,100.0,2,1.0,1.0,0.0,0.0
+317.4653698854642,internal6,observed,Google DeepMind,otis_mock_aime_2024_2025,pca2,9,100.0,2,1.0,1.0,0.0,0.0
+,internal6,complete,Google DeepMind,otis_mock_aime_2024_2025,random,8,100.0,2,0.25,0.6428571428571429,2.87638888888889,0.8111111111111128
+,internal6,complete,Google DeepMind,otis_mock_aime_2024_2025,mean,8,100.0,2,1.0,1.0,0.0,0.0
+37.06547253150294,internal6,complete,Google DeepMind,otis_mock_aime_2024_2025,pca1,8,100.0,2,1.0,1.0,0.0,0.0
+24.67664102980767,internal6,complete,Google DeepMind,otis_mock_aime_2024_2025,pca2,8,100.0,2,1.0,1.0,0.0,0.0
+,internal6,observed,Google DeepMind,simpleqa_verified,random,8,77.7,1,0.125,0.375,7.037500000000005,2.7125000000000035
+,internal6,observed,Google DeepMind,simpleqa_verified,mean,8,77.7,1,1.0,1.0,0.0,0.0
+2610.257014927326,internal6,observed,Google DeepMind,simpleqa_verified,pca1,8,77.7,1,1.0,1.0,0.0,0.0
+2422.709012796867,internal6,observed,Google DeepMind,simpleqa_verified,pca2,8,77.7,1,1.0,1.0,0.0,0.0
+,internal6,complete,Google DeepMind,simpleqa_verified,random,8,77.7,1,0.125,0.375,7.037500000000005,2.7125000000000035
+,internal6,complete,Google DeepMind,simpleqa_verified,mean,8,77.7,1,1.0,1.0,0.0,0.0
+2610.257014927326,internal6,complete,Google DeepMind,simpleqa_verified,pca1,8,77.7,1,1.0,1.0,0.0,0.0
+2422.709012796867,internal6,complete,Google DeepMind,simpleqa_verified,pca2,8,77.7,1,1.0,1.0,0.0,0.0
+,internal6,observed,Moonshot,chess_puzzles,random,4,45.0,1,0.25,0.75,16.0,2.0
+,internal6,observed,Moonshot,chess_puzzles,mean,4,45.0,1,1.0,1.0,0.0,0.0
+416.10191745257816,internal6,observed,Moonshot,chess_puzzles,pca1,4,45.0,1,1.0,1.0,0.0,0.0
+460.889720807395,internal6,observed,Moonshot,chess_puzzles,pca2,4,45.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Moonshot,frontiermath_tiers_1_3_v2,random,4,78.24561403508771,1,0.25,0.75,12.831418334568811,1.515628860884604
+,internal6,observed,Moonshot,frontiermath_tiers_1_3_v2,mean,4,78.24561403508771,1,1.0,1.0,0.0,0.0
+199.04774150462194,internal6,observed,Moonshot,frontiermath_tiers_1_3_v2,pca1,4,78.24561403508771,1,1.0,1.0,0.0,0.0
+186.06822642604325,internal6,observed,Moonshot,frontiermath_tiers_1_3_v2,pca2,4,78.24561403508771,1,1.0,1.0,0.0,0.0
+,internal6,observed,Moonshot,gpqa_diamond,random,4,94.1919191919192,1,0.25,0.75,2.6988636363636402,0.26830808080807955
+,internal6,observed,Moonshot,gpqa_diamond,mean,4,94.1919191919192,1,1.0,1.0,0.0,0.0
+17.7696291026436,internal6,observed,Moonshot,gpqa_diamond,pca1,4,94.1919191919192,1,1.0,1.0,0.0,0.0
+17.199180217746143,internal6,observed,Moonshot,gpqa_diamond,pca2,4,94.1919191919192,1,1.0,1.0,0.0,0.0
+,internal6,observed,Moonshot,otis_mock_aime_2024_2025,random,4,100.0,1,0.25,0.75,2.777777777777775,0.6944444444444464
+,internal6,observed,Moonshot,otis_mock_aime_2024_2025,mean,4,100.0,1,1.0,1.0,0.0,0.0
+19.464910578084435,internal6,observed,Moonshot,otis_mock_aime_2024_2025,pca1,4,100.0,1,1.0,1.0,0.0,0.0
+17.682334733040555,internal6,observed,Moonshot,otis_mock_aime_2024_2025,pca2,4,100.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Moonshot,simpleqa_verified,random,4,62.2,1,0.25,0.75,16.150000000000002,2.9000000000000004
+,internal6,observed,Moonshot,simpleqa_verified,mean,4,62.2,1,1.0,1.0,0.0,0.0
+35.410539461903255,internal6,observed,Moonshot,simpleqa_verified,pca1,4,62.2,1,1.0,1.0,0.0,0.0
+141.0554349466729,internal6,observed,Moonshot,simpleqa_verified,pca2,4,62.2,1,1.0,1.0,0.0,0.0
+,internal6,observed,OpenAI,chess_puzzles,random,24,76.0,1,0.041666666666666664,0.125,36.333333333333336,18.0
+,internal6,observed,OpenAI,chess_puzzles,mean,24,76.0,1,0.0,1.0,14.0,0.0
+3064.458853513768,internal6,observed,OpenAI,chess_puzzles,pca1,24,76.0,1,1.0,1.0,0.0,0.0
+3090.7620681769963,internal6,observed,OpenAI,chess_puzzles,pca2,24,76.0,1,1.0,1.0,0.0,0.0
+,internal6,complete,OpenAI,chess_puzzles,random,19,76.0,1,0.05263157894736842,0.15789473684210525,35.05263157894737,17.57378740970072
+,internal6,complete,OpenAI,chess_puzzles,mean,19,76.0,1,1.0,1.0,0.0,0.0
+2519.382686895752,internal6,complete,OpenAI,chess_puzzles,pca1,19,76.0,1,1.0,1.0,0.0,0.0
+2540.8160798001245,internal6,complete,OpenAI,chess_puzzles,pca2,19,76.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,OpenAI,frontiermath_tiers_1_3_v2,random,23,93.68421052631581,2,0.08695652173913043,0.2490118577075099,31.745385202135793,8.436694503056074
+,internal6,observed,OpenAI,frontiermath_tiers_1_3_v2,mean,23,93.68421052631581,2,1.0,1.0,0.0,0.0
+3092.6922091304887,internal6,observed,OpenAI,frontiermath_tiers_1_3_v2,pca1,23,93.68421052631581,2,1.0,1.0,0.0,0.0
+2127.936250347431,internal6,observed,OpenAI,frontiermath_tiers_1_3_v2,pca2,23,93.68421052631581,2,1.0,1.0,0.0,0.0
+,internal6,complete,OpenAI,frontiermath_tiers_1_3_v2,random,19,93.68421052631581,2,0.10526315789473684,0.2982456140350877,32.75918744228996,9.552897724186641
+,internal6,complete,OpenAI,frontiermath_tiers_1_3_v2,mean,19,93.68421052631581,2,1.0,1.0,0.0,0.0
+2959.2016450862716,internal6,complete,OpenAI,frontiermath_tiers_1_3_v2,pca1,19,93.68421052631581,2,1.0,1.0,0.0,0.0
+2095.989658612662,internal6,complete,OpenAI,frontiermath_tiers_1_3_v2,pca2,19,93.68421052631581,2,1.0,1.0,0.0,0.0
+,internal6,observed,OpenAI,gpqa_diamond,random,25,95.77020202020202,1,0.04,0.12,10.985376046176045,2.6389155216763887
+,internal6,observed,OpenAI,gpqa_diamond,mean,25,95.77020202020202,1,1.0,1.0,0.0,0.0
+719.1279908506767,internal6,observed,OpenAI,gpqa_diamond,pca1,25,95.77020202020202,1,1.0,1.0,0.0,0.0
+679.0244786431065,internal6,observed,OpenAI,gpqa_diamond,pca2,25,95.77020202020202,1,1.0,1.0,0.0,0.0
+,internal6,complete,OpenAI,gpqa_diamond,random,19,95.77020202020202,1,0.05263157894736842,0.15789473684210525,9.806576289207866,2.675408574913216
+,internal6,complete,OpenAI,gpqa_diamond,mean,19,95.77020202020202,1,1.0,1.0,0.0,0.0
+474.03296700448897,internal6,complete,OpenAI,gpqa_diamond,pca1,19,95.77020202020202,1,1.0,1.0,0.0,0.0
+495.128513774361,internal6,complete,OpenAI,gpqa_diamond,pca2,19,95.77020202020202,1,1.0,1.0,0.0,0.0
+,internal6,observed,OpenAI,mystery_game_puzzles,random,21,84.0,1,0.047619047619047616,0.14285714285714285,52.57142857142857,28.66015037593985
+,internal6,observed,OpenAI,mystery_game_puzzles,mean,21,84.0,1,1.0,1.0,0.0,0.0
+2429.386399410567,internal6,observed,OpenAI,mystery_game_puzzles,pca1,21,84.0,1,1.0,1.0,0.0,0.0
+2104.908318261913,internal6,observed,OpenAI,mystery_game_puzzles,pca2,21,84.0,1,1.0,1.0,0.0,0.0
+,internal6,complete,OpenAI,mystery_game_puzzles,random,19,84.0,1,0.05263157894736842,0.15789473684210525,54.1578947368421,30.890608875129
+,internal6,complete,OpenAI,mystery_game_puzzles,mean,19,84.0,1,1.0,1.0,0.0,0.0
+2027.2406533619492,internal6,complete,OpenAI,mystery_game_puzzles,pca1,19,84.0,1,1.0,1.0,0.0,0.0
+1634.783132476973,internal6,complete,OpenAI,mystery_game_puzzles,pca2,19,84.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,OpenAI,otis_mock_aime_2024_2025,random,24,100.0,7,0.2916666666666667,0.6640316205533597,13.738333333333335,1.6758311374615733
+,internal6,observed,OpenAI,otis_mock_aime_2024_2025,mean,24,100.0,7,1.0,1.0,0.0,0.0
+1313.3936970220336,internal6,observed,OpenAI,otis_mock_aime_2024_2025,pca1,24,100.0,7,1.0,1.0,0.0,0.0
+791.5393051134372,internal6,observed,OpenAI,otis_mock_aime_2024_2025,pca2,24,100.0,7,1.0,1.0,0.0,0.0
+,internal6,complete,OpenAI,otis_mock_aime_2024_2025,random,19,100.0,5,0.2631578947368421,0.6243550051599587,9.765964912280703,1.4292741658066752
+,internal6,complete,OpenAI,otis_mock_aime_2024_2025,mean,19,100.0,5,1.0,1.0,0.0,0.0
+172.56644448460838,internal6,complete,OpenAI,otis_mock_aime_2024_2025,pca1,19,100.0,5,1.0,1.0,0.0,0.0
+173.63234920792775,internal6,complete,OpenAI,otis_mock_aime_2024_2025,pca2,19,100.0,5,1.0,1.0,0.0,0.0
+,internal6,observed,OpenAI,simpleqa_verified,random,24,75.6,1,0.041666666666666664,0.125,35.56249999999999,17.337845849802367
+,internal6,observed,OpenAI,simpleqa_verified,mean,24,75.6,1,1.0,1.0,0.0,0.0
+2744.6124830710187,internal6,observed,OpenAI,simpleqa_verified,pca1,24,75.6,1,1.0,1.0,0.0,0.0
+2213.2103138936723,internal6,observed,OpenAI,simpleqa_verified,pca2,24,75.6,1,1.0,1.0,0.0,0.0
+,internal6,complete,OpenAI,simpleqa_verified,random,19,75.6,1,0.05263157894736842,0.15789473684210525,34.9578947368421,15.782352941176468
+,internal6,complete,OpenAI,simpleqa_verified,mean,19,75.6,1,1.0,1.0,0.0,0.0
+1793.9274681959869,internal6,complete,OpenAI,simpleqa_verified,pca1,19,75.6,1,1.0,1.0,0.0,0.0
+1550.1058898885017,internal6,complete,OpenAI,simpleqa_verified,pca2,19,75.6,1,1.0,1.0,0.0,0.0
+,internal6,observed,Z.ai (Zhipu AI),chess_puzzles,random,5,37.0,1,0.2,0.6,12.8,6.1
+,internal6,observed,Z.ai (Zhipu AI),chess_puzzles,mean,5,37.0,1,0.0,1.0,16.0,0.0
+89.8207488455375,internal6,observed,Z.ai (Zhipu AI),chess_puzzles,pca1,5,37.0,1,1.0,1.0,0.0,0.0
+97.46075850052698,internal6,observed,Z.ai (Zhipu AI),chess_puzzles,pca2,5,37.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,Z.ai (Zhipu AI),frontiermath_tiers_1_3_v2,random,4,68.77192982456141,1,0.25,0.75,13.619608588257657,2.391538412819054
+,internal6,observed,Z.ai (Zhipu AI),frontiermath_tiers_1_3_v2,mean,4,68.77192982456141,1,0.0,1.0,31.92982456140352,0.0
+575.0925490142047,internal6,observed,Z.ai (Zhipu AI),frontiermath_tiers_1_3_v2,pca1,4,68.77192982456141,1,1.0,1.0,0.0,0.0
+598.6298256611435,internal6,observed,Z.ai (Zhipu AI),frontiermath_tiers_1_3_v2,pca2,4,68.77192982456141,1,1.0,1.0,0.0,0.0
+,internal6,observed,Z.ai (Zhipu AI),gpqa_diamond,random,5,91.8560606060606,1,0.2,0.6,2.626262626262613,0.45454545454544615
+,internal6,observed,Z.ai (Zhipu AI),gpqa_diamond,mean,5,91.8560606060606,1,0.0,0.0,0.9469696969696741,0.9469696969696741
+63.915933982044635,internal6,observed,Z.ai (Zhipu AI),gpqa_diamond,pca1,5,91.8560606060606,1,0.0,1.0,0.9469696969696741,0.0
+69.95011378179225,internal6,observed,Z.ai (Zhipu AI),gpqa_diamond,pca2,5,91.8560606060606,1,0.0,1.0,0.9469696969696741,0.0
+,internal6,observed,Z.ai (Zhipu AI),otis_mock_aime_2024_2025,random,5,93.88888888888887,1,0.2,0.6,4.277777777777763,0.4444444444444386
+,internal6,observed,Z.ai (Zhipu AI),otis_mock_aime_2024_2025,mean,5,93.88888888888887,1,0.0,0.0,2.7777777777777573,2.7777777777777573
+147.3520944267377,internal6,observed,Z.ai (Zhipu AI),otis_mock_aime_2024_2025,pca1,5,93.88888888888887,1,0.0,0.0,2.7777777777777573,0.5555555555555429
+165.1172285043385,internal6,observed,Z.ai (Zhipu AI),otis_mock_aime_2024_2025,pca2,5,93.88888888888887,1,0.0,1.0,2.7777777777777573,0.0
+,internal6,observed,Z.ai (Zhipu AI),simpleqa_verified,random,4,41.0,1,0.25,0.75,5.649999999999999,1.6999999999999993
+,internal6,observed,Z.ai (Zhipu AI),simpleqa_verified,mean,4,41.0,1,1.0,1.0,0.0,0.0
+48.771246634323816,internal6,observed,Z.ai (Zhipu AI),simpleqa_verified,pca1,4,41.0,1,1.0,1.0,0.0,0.0
+249.446238656675,internal6,observed,Z.ai (Zhipu AI),simpleqa_verified,pca2,4,41.0,1,1.0,1.0,0.0,0.0
+,internal6,observed,xAI,chess_puzzles,random,5,41.0,1,0.2,0.6,9.8,2.6
+,internal6,observed,xAI,chess_puzzles,mean,5,41.0,1,0.0,1.0,6.0,0.0
+227.25418476611858,internal6,observed,xAI,chess_puzzles,pca1,5,41.0,1,0.0,1.0,8.0,0.0
+250.2597388719969,internal6,observed,xAI,chess_puzzles,pca2,5,41.0,1,0.0,1.0,8.0,0.0
+,internal6,observed,xAI,frontiermath_tiers_1_3_v2,random,5,65.96491228070175,1,0.2,0.6,13.192982456140351,3.929824561403509
+,internal6,observed,xAI,frontiermath_tiers_1_3_v2,mean,5,65.96491228070175,1,0.0,1.0,8.771929824561404,0.0
+495.9145413931781,internal6,observed,xAI,frontiermath_tiers_1_3_v2,pca1,5,65.96491228070175,1,1.0,1.0,0.0,0.0
+537.4023859226081,internal6,observed,xAI,frontiermath_tiers_1_3_v2,pca2,5,65.96491228070175,1,1.0,1.0,0.0,0.0
+,internal6,observed,xAI,gpqa_diamond,random,5,94.00252525252523,1,0.2,0.6,2.3358585858585683,0.29671717171716383
+,internal6,observed,xAI,gpqa_diamond,mean,5,94.00252525252523,1,0.0,1.0,0.5681818181817988,0.0
+37.97972488799523,internal6,observed,xAI,gpqa_diamond,pca1,5,94.00252525252523,1,1.0,1.0,0.0,0.0
+38.330736541524026,internal6,observed,xAI,gpqa_diamond,pca2,5,94.00252525252523,1,1.0,1.0,0.0,0.0
+,internal6,observed,xAI,otis_mock_aime_2024_2025,random,5,99.16666666666669,1,0.2,0.6,3.0555555555555713,0.47222222222223137
+,internal6,observed,xAI,otis_mock_aime_2024_2025,mean,5,99.16666666666669,1,0.0,1.0,1.3888888888889284,0.0
+7.949143724674716,internal6,observed,xAI,otis_mock_aime_2024_2025,pca1,5,99.16666666666669,1,1.0,1.0,0.0,0.0
+12.896193464856939,internal6,observed,xAI,otis_mock_aime_2024_2025,pca2,5,99.16666666666669,1,1.0,1.0,0.0,0.0
+,internal6,observed,xAI,simpleqa_verified,random,5,56.00000000000001,1,0.2,0.6,12.600000000000005,2.780000000000004
+,internal6,observed,xAI,simpleqa_verified,mean,5,56.00000000000001,1,0.0,0.0,7.70000000000001,6.70000000000001
+140.7524914681013,internal6,observed,xAI,simpleqa_verified,pca1,5,56.00000000000001,1,0.0,1.0,6.70000000000001,0.0
+237.77491836715296,internal6,observed,xAI,simpleqa_verified,pca2,5,56.00000000000001,1,0.0,1.0,7.70000000000001,0.0
+,broad10,observed,Alibaba,chess_puzzles,random,6,46.0,1,0.16666666666666666,0.5,20.666666666666668,7.05
+,broad10,observed,Alibaba,chess_puzzles,mean,6,46.0,1,1.0,1.0,0.0,0.0
+181.167982309319,broad10,observed,Alibaba,chess_puzzles,pca1,6,46.0,1,0.0,1.0,9.0,0.0
+188.8006589209751,broad10,observed,Alibaba,chess_puzzles,pca2,6,46.0,1,0.0,1.0,9.0,0.0
+,broad10,observed,Alibaba,critpt_external,random,8,20.0,1,0.125,0.375,11.964285714285722,4.209183673469398
+,broad10,observed,Alibaba,critpt_external,mean,8,20.0,1,1.0,1.0,0.0,0.0
+65.56063500510668,broad10,observed,Alibaba,critpt_external,pca1,8,20.0,1,1.0,1.0,0.0,0.0
+60.108143565878734,broad10,observed,Alibaba,critpt_external,pca2,8,20.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Alibaba,dtbench_external,random,9,92.27,1,0.1111111111111111,0.3333333333333333,9.779999999999996,3.995952380952377
+,broad10,observed,Alibaba,dtbench_external,mean,9,92.27,1,0.0,1.0,0.269999999999996,0.0
+87.55103067297124,broad10,observed,Alibaba,dtbench_external,pca1,9,92.27,1,0.0,1.0,0.269999999999996,0.0
+144.03420429814247,broad10,observed,Alibaba,dtbench_external,pca2,9,92.27,1,0.0,1.0,0.269999999999996,0.0
+,broad10,observed,Alibaba,frontiermath_tiers_1_3_v2,random,9,74.73684210526315,1,0.1111111111111111,0.3333333333333333,33.21637426900584,13.337510442773597
+,broad10,observed,Alibaba,frontiermath_tiers_1_3_v2,mean,9,74.73684210526315,1,1.0,1.0,0.0,0.0
+556.0094125784029,broad10,observed,Alibaba,frontiermath_tiers_1_3_v2,pca1,9,74.73684210526315,1,0.0,1.0,9.122807017543849,0.0
+652.0308866612589,broad10,observed,Alibaba,frontiermath_tiers_1_3_v2,pca2,9,74.73684210526315,1,0.0,1.0,9.122807017543849,0.0
+,broad10,observed,Alibaba,gpqa_diamond,random,10,92.67676767676768,1,0.1,0.3,5.8207070707070745,1.9486531986531992
+,broad10,observed,Alibaba,gpqa_diamond,mean,10,92.67676767676768,1,1.0,1.0,0.0,0.0
+104.64087606890905,broad10,observed,Alibaba,gpqa_diamond,pca1,10,92.67676767676768,1,1.0,1.0,0.0,0.0
+101.19622457015056,broad10,observed,Alibaba,gpqa_diamond,pca2,10,92.67676767676768,1,1.0,1.0,0.0,0.0
+,broad10,observed,Alibaba,mystery_game_puzzles,random,9,38.0,1,0.1111111111111111,0.3333333333333333,18.555555555555557,8.988095238095237
+,broad10,observed,Alibaba,mystery_game_puzzles,mean,9,38.0,1,1.0,1.0,0.0,0.0
+463.9298768605775,broad10,observed,Alibaba,mystery_game_puzzles,pca1,9,38.0,1,1.0,1.0,0.0,0.0
+504.1579412631971,broad10,observed,Alibaba,mystery_game_puzzles,pca2,9,38.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Alibaba,otis_mock_aime_2024_2025,random,10,100.0,1,0.1,0.3,8.500000000000002,3.1851851851851896
+,broad10,observed,Alibaba,otis_mock_aime_2024_2025,mean,10,100.0,1,0.0,1.0,0.5555555555555713,0.0
+487.99241604235215,broad10,observed,Alibaba,otis_mock_aime_2024_2025,pca1,10,100.0,1,0.0,1.0,0.5555555555555713,0.0
+1028.383870975093,broad10,observed,Alibaba,otis_mock_aime_2024_2025,pca2,10,100.0,1,0.0,1.0,0.5555555555555713,0.0
+,broad10,observed,Alibaba,scicode_external,random,8,53.2407407407407,1,0.125,0.375,8.622685185185162,2.595899470899461
+,broad10,observed,Alibaba,scicode_external,mean,8,53.2407407407407,1,1.0,1.0,0.0,0.0
+198.42611724890023,broad10,observed,Alibaba,scicode_external,pca1,8,53.2407407407407,1,0.0,1.0,1.1574074074073977,0.0
+177.45609561372189,broad10,observed,Alibaba,scicode_external,pca2,8,53.2407407407407,1,1.0,1.0,0.0,0.0
+,broad10,observed,Alibaba,simpleqa_verified,random,7,55.76730190571715,1,0.14285714285714285,0.42857142857142855,17.24042723049744,5.562090435470574
+,broad10,observed,Alibaba,simpleqa_verified,mean,7,55.76730190571715,1,0.0,1.0,9.967301905717143,0.0
+995.3705508055664,broad10,observed,Alibaba,simpleqa_verified,pca1,7,55.76730190571715,1,0.0,1.0,9.967301905717143,0.0
+873.2814979031365,broad10,observed,Alibaba,simpleqa_verified,pca2,7,55.76730190571715,1,0.0,1.0,9.967301905717143,0.0
+,broad10,observed,Anthropic,arc_agi_2_external,random,14,93.75,1,0.07142857142857142,0.21428571428571427,26.99365079365079,5.820827228327228
+,broad10,observed,Anthropic,arc_agi_2_external,mean,14,93.75,1,1.0,1.0,0.0,0.0
+2963.527539522934,broad10,observed,Anthropic,arc_agi_2_external,pca1,14,93.75,1,1.0,1.0,0.0,0.0
+3214.089386617808,broad10,observed,Anthropic,arc_agi_2_external,pca2,14,93.75,1,1.0,1.0,0.0,0.0
+,broad10,complete,Anthropic,arc_agi_2_external,random,9,93.75,1,0.1111111111111111,0.3333333333333333,18.93567901234568,2.8467857142857147
+,broad10,complete,Anthropic,arc_agi_2_external,mean,9,93.75,1,1.0,1.0,0.0,0.0
+387.91937618587934,broad10,complete,Anthropic,arc_agi_2_external,pca1,9,93.75,1,1.0,1.0,0.0,0.0
+424.2562716065648,broad10,complete,Anthropic,arc_agi_2_external,pca2,9,93.75,1,1.0,1.0,0.0,0.0
+,broad10,observed,Anthropic,chess_puzzles,random,15,79.0,1,0.06666666666666667,0.2,38.2,19.806593406593407
+,broad10,observed,Anthropic,chess_puzzles,mean,15,79.0,1,1.0,1.0,0.0,0.0
+1635.4927106050843,broad10,observed,Anthropic,chess_puzzles,pca1,15,79.0,1,1.0,1.0,0.0,0.0
+2119.6352406662604,broad10,observed,Anthropic,chess_puzzles,pca2,15,79.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,Anthropic,chess_puzzles,random,9,79.0,1,0.1111111111111111,0.3333333333333333,28.666666666666668,12.928571428571429
+,broad10,complete,Anthropic,chess_puzzles,mean,9,79.0,1,1.0,1.0,0.0,0.0
+856.647360324036,broad10,complete,Anthropic,chess_puzzles,pca1,9,79.0,1,1.0,1.0,0.0,0.0
+1230.2819241705724,broad10,complete,Anthropic,chess_puzzles,pca2,9,79.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Anthropic,critpt_external,random,13,35.7142857142857,1,0.07692307692307693,0.23076923076923078,15.384615384725265,5.153846153951052
+,broad10,observed,Anthropic,critpt_external,mean,13,35.7142857142857,1,1.0,1.0,0.0,0.0
+1298.5649689346974,broad10,observed,Anthropic,critpt_external,pca1,13,35.7142857142857,1,1.0,1.0,0.0,0.0
+641.0320025683402,broad10,observed,Anthropic,critpt_external,pca2,13,35.7142857142857,1,0.0,0.0,4.0,4.0
+,broad10,complete,Anthropic,critpt_external,random,9,35.7142857142857,1,0.1111111111111111,0.3333333333333333,12.031746031904753,3.7040816327551047
+,broad10,complete,Anthropic,critpt_external,mean,9,35.7142857142857,1,1.0,1.0,0.0,0.0
+1207.922929808655,broad10,complete,Anthropic,critpt_external,pca1,9,35.7142857142857,1,1.0,1.0,0.0,0.0
+492.27638856931554,broad10,complete,Anthropic,critpt_external,pca2,9,35.7142857142857,1,0.0,1.0,4.0,0.0
+,broad10,observed,Anthropic,dtbench_external,random,15,99.2,1,0.06666666666666667,0.2,6.258666666666668,1.5706593406593423
+,broad10,observed,Anthropic,dtbench_external,mean,15,99.2,1,1.0,1.0,0.0,0.0
+68.7590915710973,broad10,observed,Anthropic,dtbench_external,pca1,15,99.2,1,1.0,1.0,0.0,0.0
+75.04433637571661,broad10,observed,Anthropic,dtbench_external,pca2,15,99.2,1,1.0,1.0,0.0,0.0
+,broad10,complete,Anthropic,dtbench_external,random,9,99.2,1,0.1111111111111111,0.3333333333333333,3.6999999999999997,0.7034523809523824
+,broad10,complete,Anthropic,dtbench_external,mean,9,99.2,1,1.0,1.0,0.0,0.0
+36.51958637979199,broad10,complete,Anthropic,dtbench_external,pca1,9,99.2,1,1.0,1.0,0.0,0.0
+37.29247965605768,broad10,complete,Anthropic,dtbench_external,pca2,9,99.2,1,1.0,1.0,0.0,0.0
+,broad10,observed,Anthropic,frontiermath_tiers_1_3_v2,random,13,95.0877192982456,1,0.07692307692307693,0.23076923076923078,21.781376518218615,6.217642007115678
+,broad10,observed,Anthropic,frontiermath_tiers_1_3_v2,mean,13,95.0877192982456,1,1.0,1.0,0.0,0.0
+404.29200337058177,broad10,observed,Anthropic,frontiermath_tiers_1_3_v2,pca1,13,95.0877192982456,1,1.0,1.0,0.0,0.0
+276.05396551648425,broad10,observed,Anthropic,frontiermath_tiers_1_3_v2,pca2,13,95.0877192982456,1,1.0,1.0,0.0,0.0
+,broad10,complete,Anthropic,frontiermath_tiers_1_3_v2,random,9,95.0877192982456,1,0.1111111111111111,0.3333333333333333,17.660818713450283,4.507101086048446
+,broad10,complete,Anthropic,frontiermath_tiers_1_3_v2,mean,9,95.0877192982456,1,1.0,1.0,0.0,0.0
+197.61383376687934,broad10,complete,Anthropic,frontiermath_tiers_1_3_v2,pca1,9,95.0877192982456,1,1.0,1.0,0.0,0.0
+148.41976960859594,broad10,complete,Anthropic,frontiermath_tiers_1_3_v2,pca2,9,95.0877192982456,1,1.0,1.0,0.0,0.0
+,broad10,observed,Anthropic,gpqa_diamond,random,14,96.02272727272728,1,0.07142857142857142,0.21428571428571427,6.574675324675326,2.14542402042402
+,broad10,observed,Anthropic,gpqa_diamond,mean,14,96.02272727272728,1,1.0,1.0,0.0,0.0
+41.72988402931072,broad10,observed,Anthropic,gpqa_diamond,pca1,14,96.02272727272728,1,1.0,1.0,0.0,0.0
+41.81834817975564,broad10,observed,Anthropic,gpqa_diamond,pca2,14,96.02272727272728,1,1.0,1.0,0.0,0.0
+,broad10,complete,Anthropic,gpqa_diamond,random,9,96.02272727272728,1,0.1111111111111111,0.3333333333333333,4.180695847362516,1.1168229918229926
+,broad10,complete,Anthropic,gpqa_diamond,mean,9,96.02272727272728,1,1.0,1.0,0.0,0.0
+18.001824163266086,broad10,complete,Anthropic,gpqa_diamond,pca1,9,96.02272727272728,1,1.0,1.0,0.0,0.0
+19.041027139040306,broad10,complete,Anthropic,gpqa_diamond,pca2,9,96.02272727272728,1,1.0,1.0,0.0,0.0
+,broad10,observed,Anthropic,mystery_game_puzzles,random,14,90.0,1,0.07142857142857142,0.21428571428571427,46.857142857142854,25.917582417582416
+,broad10,observed,Anthropic,mystery_game_puzzles,mean,14,90.0,1,1.0,1.0,0.0,0.0
+906.6049680316627,broad10,observed,Anthropic,mystery_game_puzzles,pca1,14,90.0,1,1.0,1.0,0.0,0.0
+933.9127360369575,broad10,observed,Anthropic,mystery_game_puzzles,pca2,14,90.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,Anthropic,mystery_game_puzzles,random,9,90.0,1,0.1111111111111111,0.3333333333333333,40.22222222222222,18.261904761904763
+,broad10,complete,Anthropic,mystery_game_puzzles,mean,9,90.0,1,1.0,1.0,0.0,0.0
+837.4443181734426,broad10,complete,Anthropic,mystery_game_puzzles,pca1,9,90.0,1,1.0,1.0,0.0,0.0
+797.0710247679023,broad10,complete,Anthropic,mystery_game_puzzles,pca2,9,90.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Anthropic,otis_mock_aime_2024_2025,random,15,100.0,4,0.26666666666666666,0.6373626373626373,6.723386243386245,0.6452642595499748
+,broad10,observed,Anthropic,otis_mock_aime_2024_2025,mean,15,100.0,4,0.0,1.0,0.27777777777777146,0.0
+168.18682884364776,broad10,observed,Anthropic,otis_mock_aime_2024_2025,pca1,15,100.0,4,0.0,1.0,0.27777777777777146,0.0
+149.41033102287867,broad10,observed,Anthropic,otis_mock_aime_2024_2025,pca2,15,100.0,4,0.0,1.0,0.27777777777777146,0.0
+,broad10,complete,Anthropic,otis_mock_aime_2024_2025,random,9,100.0,3,0.3333333333333333,0.7619047619047619,3.1765432098765447,0.17195767195767178
+,broad10,complete,Anthropic,otis_mock_aime_2024_2025,mean,9,100.0,3,0.0,1.0,0.27777777777777146,0.0
+60.58694879579782,broad10,complete,Anthropic,otis_mock_aime_2024_2025,pca1,9,100.0,3,0.0,1.0,0.27777777777777146,0.0
+50.11369014652199,broad10,complete,Anthropic,otis_mock_aime_2024_2025,pca2,9,100.0,3,0.0,1.0,0.27777777777777146,0.0
+,broad10,observed,Anthropic,scicode_external,random,13,67.7083333333333,1,0.07692307692307693,0.23076923076923078,11.707621082621047,4.852612665112631
+,broad10,observed,Anthropic,scicode_external,mean,13,67.7083333333333,1,1.0,1.0,0.0,0.0
+87.79569531119523,broad10,observed,Anthropic,scicode_external,pca1,13,67.7083333333333,1,1.0,1.0,0.0,0.0
+149.04123667325004,broad10,observed,Anthropic,scicode_external,pca2,13,67.7083333333333,1,1.0,1.0,0.0,0.0
+,broad10,complete,Anthropic,scicode_external,random,9,67.7083333333333,1,0.1111111111111111,0.3333333333333333,9.747942386831246,3.6224096119929063
+,broad10,complete,Anthropic,scicode_external,mean,9,67.7083333333333,1,1.0,1.0,0.0,0.0
+56.432581038372064,broad10,complete,Anthropic,scicode_external,pca1,9,67.7083333333333,1,1.0,1.0,0.0,0.0
+115.7458525146452,broad10,complete,Anthropic,scicode_external,pca2,9,67.7083333333333,1,1.0,1.0,0.0,0.0
+,broad10,observed,Anthropic,simpleqa_verified,random,15,94.0,1,0.06666666666666667,0.2,44.10666666666667,25.243296703296703
+,broad10,observed,Anthropic,simpleqa_verified,mean,15,94.0,1,1.0,1.0,0.0,0.0
+2057.4917279478022,broad10,observed,Anthropic,simpleqa_verified,pca1,15,94.0,1,1.0,1.0,0.0,0.0
+1898.9824865029923,broad10,observed,Anthropic,simpleqa_verified,pca2,15,94.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,Anthropic,simpleqa_verified,random,9,94.0,1,0.1111111111111111,0.3333333333333333,38.166666666666664,18.674999999999994
+,broad10,complete,Anthropic,simpleqa_verified,mean,9,94.0,1,1.0,1.0,0.0,0.0
+1651.516448030066,broad10,complete,Anthropic,simpleqa_verified,pca1,9,94.0,1,1.0,1.0,0.0,0.0
+1419.9076165079414,broad10,complete,Anthropic,simpleqa_verified,pca2,9,94.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,DeepSeek,arc_agi_2_external,random,4,78.05555555555556,1,0.25,0.75,9.652777777777782,1.284722222222225
+,broad10,observed,DeepSeek,arc_agi_2_external,mean,4,78.05555555555556,1,0.0,1.0,16.80555555555555,0.0
+553.3597519033484,broad10,observed,DeepSeek,arc_agi_2_external,pca1,4,78.05555555555556,1,1.0,1.0,0.0,0.0
+436.17812770985665,broad10,observed,DeepSeek,arc_agi_2_external,pca2,4,78.05555555555556,1,1.0,1.0,0.0,0.0
+,broad10,observed,DeepSeek,chess_puzzles,random,5,48.0,1,0.2,0.6,9.8,0.8
+,broad10,observed,DeepSeek,chess_puzzles,mean,5,48.0,1,0.0,1.0,2.0,0.0
+270.85828676882693,broad10,observed,DeepSeek,chess_puzzles,pca1,5,48.0,1,0.0,1.0,2.0,0.0
+262.29979866659386,broad10,observed,DeepSeek,chess_puzzles,pca2,5,48.0,1,0.0,1.0,2.0,0.0
+,broad10,observed,DeepSeek,critpt_external,random,5,24.0,1,0.2,0.6,6.85714285714284,2.54285714285714
+,broad10,observed,DeepSeek,critpt_external,mean,5,24.0,1,0.0,1.0,9.714285714285701,0.0
+134.15249763172145,broad10,observed,DeepSeek,critpt_external,pca1,5,24.0,1,1.0,1.0,0.0,0.0
+120.25784092463664,broad10,observed,DeepSeek,critpt_external,pca2,5,24.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,DeepSeek,dtbench_external,random,4,93.87,1,0.25,0.75,2.535,0.7349999999999994
+,broad10,observed,DeepSeek,dtbench_external,mean,4,93.87,1,0.0,1.0,4.0,0.0
+12.33104735544415,broad10,observed,DeepSeek,dtbench_external,pca1,4,93.87,1,1.0,1.0,0.0,0.0
+12.044884695810003,broad10,observed,DeepSeek,dtbench_external,pca2,4,93.87,1,1.0,1.0,0.0,0.0
+,broad10,observed,DeepSeek,frontiermath_tiers_1_3_v2,random,5,71.2280701754386,1,0.2,0.6,10.035087719298252,1.8245614035087754
+,broad10,observed,DeepSeek,frontiermath_tiers_1_3_v2,mean,5,71.2280701754386,1,0.0,1.0,6.666666666666671,0.0
+205.5566491131708,broad10,observed,DeepSeek,frontiermath_tiers_1_3_v2,pca1,5,71.2280701754386,1,1.0,1.0,0.0,0.0
+267.2818140032085,broad10,observed,DeepSeek,frontiermath_tiers_1_3_v2,pca2,5,71.2280701754386,1,1.0,1.0,0.0,0.0
+,broad10,observed,DeepSeek,gpqa_diamond,random,5,93.18181818181817,1,0.2,0.6,1.8560606060605978,0.6691919191919183
+,broad10,observed,DeepSeek,gpqa_diamond,mean,5,93.18181818181817,1,0.0,1.0,1.5151515151515156,0.0
+10.081494041128693,broad10,observed,DeepSeek,gpqa_diamond,pca1,5,93.18181818181817,1,1.0,1.0,0.0,0.0
+9.611609514140524,broad10,observed,DeepSeek,gpqa_diamond,pca2,5,93.18181818181817,1,1.0,1.0,0.0,0.0
+,broad10,observed,DeepSeek,mystery_game_puzzles,random,5,49.0,1,0.2,0.6,11.8,2.4
+,broad10,observed,DeepSeek,mystery_game_puzzles,mean,5,49.0,1,0.0,1.0,6.0,0.0
+385.68226223829504,broad10,observed,DeepSeek,mystery_game_puzzles,pca1,5,49.0,1,1.0,1.0,0.0,0.0
+677.9870608696876,broad10,observed,DeepSeek,mystery_game_puzzles,pca2,5,49.0,1,0.0,1.0,6.0,0.0
+,broad10,observed,DeepSeek,otis_mock_aime_2024_2025,random,5,99.44444444444443,1,0.2,0.6,1.9444444444444315,0.3611111111111057
+,broad10,observed,DeepSeek,otis_mock_aime_2024_2025,mean,5,99.44444444444443,1,0.0,1.0,0.8333333333333144,0.0
+11.745772344779166,broad10,observed,DeepSeek,otis_mock_aime_2024_2025,pca1,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+12.077290854080823,broad10,observed,DeepSeek,otis_mock_aime_2024_2025,pca2,5,99.44444444444443,1,1.0,1.0,0.0,0.0
+,broad10,observed,DeepSeek,scicode_external,random,5,55.9027777777778,1,0.2,0.6,4.1666666666666785,1.7013888888889084
+,broad10,observed,DeepSeek,scicode_external,mean,5,55.9027777777778,1,0.0,1.0,4.8611111111111,0.0
+20.089965707247412,broad10,observed,DeepSeek,scicode_external,pca1,5,55.9027777777778,1,1.0,1.0,0.0,0.0
+23.625094636698023,broad10,observed,DeepSeek,scicode_external,pca2,5,55.9027777777778,1,1.0,1.0,0.0,0.0
+,broad10,observed,DeepSeek,simpleqa_verified,random,5,52.90581162324649,1,0.2,0.6,9.119124976680087,2.774128256513026
+,broad10,observed,DeepSeek,simpleqa_verified,mean,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+477.70411325118863,broad10,observed,DeepSeek,simpleqa_verified,pca1,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+642.0045121170936,broad10,observed,DeepSeek,simpleqa_verified,pca2,5,52.90581162324649,1,0.0,1.0,10.405811623246493,0.0
+,broad10,observed,Google DeepMind,arc_agi_2_external,random,10,94.16666666666667,1,0.1,0.3,32.415555555555564,6.628416666666669
+,broad10,observed,Google DeepMind,arc_agi_2_external,mean,10,94.16666666666667,1,1.0,1.0,0.0,0.0
+510.9691428193747,broad10,observed,Google DeepMind,arc_agi_2_external,pca1,10,94.16666666666667,1,1.0,1.0,0.0,0.0
+399.5342925901663,broad10,observed,Google DeepMind,arc_agi_2_external,pca2,10,94.16666666666667,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,arc_agi_2_external,random,6,91.25,1,0.16666666666666666,0.5,12.150555555555556,2.3324999999999987
+,broad10,complete,Google DeepMind,arc_agi_2_external,mean,6,91.25,1,1.0,1.0,0.0,0.0
+160.36851559759285,broad10,complete,Google DeepMind,arc_agi_2_external,pca1,6,91.25,1,1.0,1.0,0.0,0.0
+285.40509408683994,broad10,complete,Google DeepMind,arc_agi_2_external,pca2,6,91.25,1,1.0,1.0,0.0,0.0
+,broad10,observed,Google DeepMind,chess_puzzles,random,9,78.0,1,0.1111111111111111,0.3333333333333333,26.88888888888889,12.30952380952381
+,broad10,observed,Google DeepMind,chess_puzzles,mean,9,78.0,1,1.0,1.0,0.0,0.0
+540.5398175886337,broad10,observed,Google DeepMind,chess_puzzles,pca1,9,78.0,1,1.0,1.0,0.0,0.0
+472.05631837724457,broad10,observed,Google DeepMind,chess_puzzles,pca2,9,78.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,chess_puzzles,random,6,66.0,1,0.16666666666666666,0.5,12.5,4.050000000000002
+,broad10,complete,Google DeepMind,chess_puzzles,mean,6,66.0,1,0.0,1.0,7.0,0.0
+336.49013538056596,broad10,complete,Google DeepMind,chess_puzzles,pca1,6,66.0,1,0.0,1.0,7.0,0.0
+302.9579606880653,broad10,complete,Google DeepMind,chess_puzzles,pca2,6,66.0,1,0.0,1.0,7.0,0.0
+,broad10,observed,Google DeepMind,critpt_external,random,9,36.0,1,0.1111111111111111,0.3333333333333333,20.539682539682545,10.224489795918377
+,broad10,observed,Google DeepMind,critpt_external,mean,9,36.0,1,1.0,1.0,0.0,0.0
+710.670556606568,broad10,observed,Google DeepMind,critpt_external,pca1,9,36.0,1,1.0,1.0,0.0,0.0
+352.81020970784687,broad10,observed,Google DeepMind,critpt_external,pca2,9,36.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,critpt_external,random,6,27.142857142857103,1,0.16666666666666666,0.5,10.285714285714255,4.714285714285692
+,broad10,complete,Google DeepMind,critpt_external,mean,6,27.142857142857103,1,1.0,1.0,0.0,0.0
+489.65603224609566,broad10,complete,Google DeepMind,critpt_external,pca1,6,27.142857142857103,1,1.0,1.0,0.0,0.0
+239.64885275325543,broad10,complete,Google DeepMind,critpt_external,pca2,6,27.142857142857103,1,1.0,1.0,0.0,0.0
+,broad10,observed,Google DeepMind,dtbench_external,random,9,97.6,1,0.1111111111111111,0.3333333333333333,5.12555555555555,0.8574999999999952
+,broad10,observed,Google DeepMind,dtbench_external,mean,9,97.6,1,1.0,1.0,0.0,0.0
+42.567820369341185,broad10,observed,Google DeepMind,dtbench_external,pca1,9,97.6,1,1.0,1.0,0.0,0.0
+23.47973071372182,broad10,observed,Google DeepMind,dtbench_external,pca2,9,97.6,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,dtbench_external,random,6,97.6,1,0.16666666666666666,0.5,1.3783333333333279,0.37299999999999545
+,broad10,complete,Google DeepMind,dtbench_external,mean,6,97.6,1,1.0,1.0,0.0,0.0
+16.6060343296716,broad10,complete,Google DeepMind,dtbench_external,pca1,6,97.6,1,1.0,1.0,0.0,0.0
+12.919683705437242,broad10,complete,Google DeepMind,dtbench_external,pca2,6,97.6,1,1.0,1.0,0.0,0.0
+,broad10,observed,Google DeepMind,frontiermath_tiers_1_3_v2,random,10,90.52631578947367,1,0.1,0.3,30.561403508771924,12.11403508771929
+,broad10,observed,Google DeepMind,frontiermath_tiers_1_3_v2,mean,10,90.52631578947367,1,1.0,1.0,0.0,0.0
+1274.8479283834158,broad10,observed,Google DeepMind,frontiermath_tiers_1_3_v2,pca1,10,90.52631578947367,1,1.0,1.0,0.0,0.0
+1045.4096310724117,broad10,observed,Google DeepMind,frontiermath_tiers_1_3_v2,pca2,10,90.52631578947367,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,frontiermath_tiers_1_3_v2,random,6,85.96491228070175,1,0.16666666666666666,0.5,18.070175438596493,8.105263157894736
+,broad10,complete,Google DeepMind,frontiermath_tiers_1_3_v2,mean,6,85.96491228070175,1,1.0,1.0,0.0,0.0
+1093.953042482737,broad10,complete,Google DeepMind,frontiermath_tiers_1_3_v2,pca1,6,85.96491228070175,1,1.0,1.0,0.0,0.0
+963.8888409937696,broad10,complete,Google DeepMind,frontiermath_tiers_1_3_v2,pca2,6,85.96491228070175,1,1.0,1.0,0.0,0.0
+,broad10,observed,Google DeepMind,gpqa_diamond,random,10,96.52777777777779,1,0.1,0.3,4.273989898989906,0.8875210437710487
+,broad10,observed,Google DeepMind,gpqa_diamond,mean,10,96.52777777777779,1,1.0,1.0,0.0,0.0
+44.214343974315014,broad10,observed,Google DeepMind,gpqa_diamond,pca1,10,96.52777777777779,1,1.0,1.0,0.0,0.0
+56.06015538408136,broad10,observed,Google DeepMind,gpqa_diamond,pca2,10,96.52777777777779,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,gpqa_diamond,random,6,96.40151515151516,1,0.16666666666666666,0.5,1.7361111111111167,0.6376262626262644
+,broad10,complete,Google DeepMind,gpqa_diamond,mean,6,96.40151515151516,1,1.0,1.0,0.0,0.0
+27.105945273691667,broad10,complete,Google DeepMind,gpqa_diamond,pca1,6,96.40151515151516,1,1.0,1.0,0.0,0.0
+34.6768889111038,broad10,complete,Google DeepMind,gpqa_diamond,pca2,6,96.40151515151516,1,1.0,1.0,0.0,0.0
+,broad10,observed,Google DeepMind,mystery_game_puzzles,random,9,73.0,1,0.1111111111111111,0.3333333333333333,32.77777777777778,15.94047619047619
+,broad10,observed,Google DeepMind,mystery_game_puzzles,mean,9,73.0,1,1.0,1.0,0.0,0.0
+451.2995814806265,broad10,observed,Google DeepMind,mystery_game_puzzles,pca1,9,73.0,1,1.0,1.0,0.0,0.0
+1622.1255652928232,broad10,observed,Google DeepMind,mystery_game_puzzles,pca2,9,73.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,mystery_game_puzzles,random,6,64.0,1,0.16666666666666666,0.5,23.333333333333332,10.65
+,broad10,complete,Google DeepMind,mystery_game_puzzles,mean,6,64.0,1,1.0,1.0,0.0,0.0
+321.2603508838028,broad10,complete,Google DeepMind,mystery_game_puzzles,pca1,6,64.0,1,1.0,1.0,0.0,0.0
+1438.9194451580543,broad10,complete,Google DeepMind,mystery_game_puzzles,pca2,6,64.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Google DeepMind,otis_mock_aime_2024_2025,random,10,100.0,2,0.2,0.5333333333333333,6.773333333333333,1.2902777777777794
+,broad10,observed,Google DeepMind,otis_mock_aime_2024_2025,mean,10,100.0,2,1.0,1.0,0.0,0.0
+187.75313006236277,broad10,observed,Google DeepMind,otis_mock_aime_2024_2025,pca1,10,100.0,2,1.0,1.0,0.0,0.0
+160.58764522299558,broad10,observed,Google DeepMind,otis_mock_aime_2024_2025,pca2,10,100.0,2,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,otis_mock_aime_2024_2025,random,6,100.0,1,0.16666666666666666,0.5,3.0944444444444463,0.9700000000000024
+,broad10,complete,Google DeepMind,otis_mock_aime_2024_2025,mean,6,100.0,1,1.0,1.0,0.0,0.0
+33.083464494364584,broad10,complete,Google DeepMind,otis_mock_aime_2024_2025,pca1,6,100.0,1,1.0,1.0,0.0,0.0
+30.558029887393722,broad10,complete,Google DeepMind,otis_mock_aime_2024_2025,pca2,6,100.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Google DeepMind,scicode_external,random,9,64.2361111111111,1,0.1111111111111111,0.3333333333333333,9.117798353909443,3.0974426807759854
+,broad10,observed,Google DeepMind,scicode_external,mean,9,64.2361111111111,1,1.0,1.0,0.0,0.0
+31.067417840800772,broad10,observed,Google DeepMind,scicode_external,pca1,9,64.2361111111111,1,1.0,1.0,0.0,0.0
+51.68565324948231,broad10,observed,Google DeepMind,scicode_external,pca2,9,64.2361111111111,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,scicode_external,random,6,61.8055555555556,1,0.16666666666666666,0.5,4.43672839506175,1.3194444444444506
+,broad10,complete,Google DeepMind,scicode_external,mean,6,61.8055555555556,1,1.0,1.0,0.0,0.0
+17.593036018004046,broad10,complete,Google DeepMind,scicode_external,pca1,6,61.8055555555556,1,1.0,1.0,0.0,0.0
+36.22179053518967,broad10,complete,Google DeepMind,scicode_external,pca2,6,61.8055555555556,1,1.0,1.0,0.0,0.0
+,broad10,observed,Google DeepMind,simpleqa_verified,random,8,77.7,1,0.125,0.375,7.037500000000005,2.7125000000000035
+,broad10,observed,Google DeepMind,simpleqa_verified,mean,8,77.7,1,1.0,1.0,0.0,0.0
+2283.027314786089,broad10,observed,Google DeepMind,simpleqa_verified,pca1,8,77.7,1,1.0,1.0,0.0,0.0
+2131.470621178292,broad10,observed,Google DeepMind,simpleqa_verified,pca2,8,77.7,1,1.0,1.0,0.0,0.0
+,broad10,complete,Google DeepMind,simpleqa_verified,random,6,76.0,1,0.16666666666666666,0.5,5.86666666666667,2.0350000000000024
+,broad10,complete,Google DeepMind,simpleqa_verified,mean,6,76.0,1,1.0,1.0,0.0,0.0
+1502.9868988578328,broad10,complete,Google DeepMind,simpleqa_verified,pca1,6,76.0,1,1.0,1.0,0.0,0.0
+1460.728293483237,broad10,complete,Google DeepMind,simpleqa_verified,pca2,6,76.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Moonshot,chess_puzzles,random,4,45.0,1,0.25,0.75,16.0,2.0
+,broad10,observed,Moonshot,chess_puzzles,mean,4,45.0,1,1.0,1.0,0.0,0.0
+482.2396016249613,broad10,observed,Moonshot,chess_puzzles,pca1,4,45.0,1,1.0,1.0,0.0,0.0
+454.35482921300746,broad10,observed,Moonshot,chess_puzzles,pca2,4,45.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Moonshot,critpt_external,random,4,24.571428571428598,1,0.25,0.75,8.078571428571447,0.2928571428571489
+,broad10,observed,Moonshot,critpt_external,mean,4,24.571428571428598,1,1.0,1.0,0.0,0.0
+106.39023673868286,broad10,observed,Moonshot,critpt_external,pca1,4,24.571428571428598,1,1.0,1.0,0.0,0.0
+74.61016613743489,broad10,observed,Moonshot,critpt_external,pca2,4,24.571428571428598,1,1.0,1.0,0.0,0.0
+,broad10,observed,Moonshot,frontiermath_tiers_1_3_v2,random,4,78.24561403508771,1,0.25,0.75,12.831418334568811,1.515628860884604
+,broad10,observed,Moonshot,frontiermath_tiers_1_3_v2,mean,4,78.24561403508771,1,1.0,1.0,0.0,0.0
+59.77028779938546,broad10,observed,Moonshot,frontiermath_tiers_1_3_v2,pca1,4,78.24561403508771,1,1.0,1.0,0.0,0.0
+42.24442377857373,broad10,observed,Moonshot,frontiermath_tiers_1_3_v2,pca2,4,78.24561403508771,1,1.0,1.0,0.0,0.0
+,broad10,observed,Moonshot,gpqa_diamond,random,4,94.1919191919192,1,0.25,0.75,2.6988636363636402,0.26830808080807955
+,broad10,observed,Moonshot,gpqa_diamond,mean,4,94.1919191919192,1,1.0,1.0,0.0,0.0
+9.120565706434155,broad10,observed,Moonshot,gpqa_diamond,pca1,4,94.1919191919192,1,1.0,1.0,0.0,0.0
+8.373950934499536,broad10,observed,Moonshot,gpqa_diamond,pca2,4,94.1919191919192,1,1.0,1.0,0.0,0.0
+,broad10,observed,Moonshot,otis_mock_aime_2024_2025,random,4,100.0,1,0.25,0.75,2.777777777777775,0.6944444444444464
+,broad10,observed,Moonshot,otis_mock_aime_2024_2025,mean,4,100.0,1,1.0,1.0,0.0,0.0
+11.49457621538312,broad10,observed,Moonshot,otis_mock_aime_2024_2025,pca1,4,100.0,1,1.0,1.0,0.0,0.0
+8.11645163171195,broad10,observed,Moonshot,otis_mock_aime_2024_2025,pca2,4,100.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Moonshot,scicode_external,random,4,60.76388888888889,1,0.25,0.75,5.3819444444444695,0.31828703703704875
+,broad10,observed,Moonshot,scicode_external,mean,4,60.76388888888889,1,1.0,1.0,0.0,0.0
+67.77150122093315,broad10,observed,Moonshot,scicode_external,pca1,4,60.76388888888889,1,1.0,1.0,0.0,0.0
+57.017394584108615,broad10,observed,Moonshot,scicode_external,pca2,4,60.76388888888889,1,1.0,1.0,0.0,0.0
+,broad10,observed,Moonshot,simpleqa_verified,random,4,62.2,1,0.25,0.75,16.150000000000002,2.9000000000000004
+,broad10,observed,Moonshot,simpleqa_verified,mean,4,62.2,1,1.0,1.0,0.0,0.0
+47.784041233790035,broad10,observed,Moonshot,simpleqa_verified,pca1,4,62.2,1,1.0,1.0,0.0,0.0
+306.1539410249769,broad10,observed,Moonshot,simpleqa_verified,pca2,4,62.2,1,1.0,1.0,0.0,0.0
+,broad10,observed,OpenAI,arc_agi_2_external,random,23,95.0,1,0.043478260869565216,0.13043478260869565,53.88584541062803,19.818880105401842
+,broad10,observed,OpenAI,arc_agi_2_external,mean,23,95.0,1,1.0,1.0,0.0,0.0
+3249.7892350847264,broad10,observed,OpenAI,arc_agi_2_external,pca1,23,95.0,1,1.0,1.0,0.0,0.0
+3110.6864887015354,broad10,observed,OpenAI,arc_agi_2_external,pca2,23,95.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,OpenAI,arc_agi_2_external,random,15,95.0,1,0.06666666666666667,0.2,43.34496296296297,10.71939194139194
+,broad10,complete,OpenAI,arc_agi_2_external,mean,15,95.0,1,1.0,1.0,0.0,0.0
+2042.9659516031188,broad10,complete,OpenAI,arc_agi_2_external,pca1,15,95.0,1,1.0,1.0,0.0,0.0
+2230.4546513010305,broad10,complete,OpenAI,arc_agi_2_external,pca2,15,95.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,OpenAI,chess_puzzles,random,23,76.0,1,0.043478260869565216,0.13043478260869565,37.17391304347826,18.63579898362507
+,broad10,observed,OpenAI,chess_puzzles,mean,23,76.0,1,0.0,1.0,14.0,0.0
+3474.1716163005767,broad10,observed,OpenAI,chess_puzzles,pca1,23,76.0,1,1.0,1.0,0.0,0.0
+3504.6797479611582,broad10,observed,OpenAI,chess_puzzles,pca2,23,76.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,OpenAI,chess_puzzles,random,15,76.0,1,0.06666666666666667,0.2,32.733333333333334,14.465934065934066
+,broad10,complete,OpenAI,chess_puzzles,mean,15,76.0,1,1.0,1.0,0.0,0.0
+1841.6001661504908,broad10,complete,OpenAI,chess_puzzles,pca1,15,76.0,1,1.0,1.0,0.0,0.0
+1931.2589285014626,broad10,complete,OpenAI,chess_puzzles,pca2,15,76.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,OpenAI,critpt_external,random,21,32.2857142857143,1,0.047619047619047616,0.14285714285714285,15.883187560670567,4.722814178232019
+,broad10,observed,OpenAI,critpt_external,mean,21,32.2857142857143,1,0.0,0.0,1.714285714285701,0.5714285714285978
+788.2933675573183,broad10,observed,OpenAI,critpt_external,pca1,21,32.2857142857143,1,0.0,1.0,0.5714285714285978,0.0
+361.7022529159439,broad10,observed,OpenAI,critpt_external,pca2,21,32.2857142857143,1,0.0,0.0,0.5714285714285978,0.5714285714285978
+,broad10,complete,OpenAI,critpt_external,random,15,32.2857142857143,1,0.06666666666666667,0.2,13.66693877541498,3.444799282262403
+,broad10,complete,OpenAI,critpt_external,mean,15,32.2857142857143,1,0.0,1.0,0.5714285714285978,0.0
+743.9871043652229,broad10,complete,OpenAI,critpt_external,pca1,15,32.2857142857143,1,0.0,1.0,0.5714285714285978,0.0
+268.51682024295906,broad10,complete,OpenAI,critpt_external,pca2,15,32.2857142857143,1,0.0,0.0,0.5714285714285978,0.5714285714285978
+,broad10,observed,OpenAI,dtbench_external,random,23,97.33000000000001,2,0.08695652173913043,0.2490118577075099,12.890000000000013,3.333145115753821
+,broad10,observed,OpenAI,dtbench_external,mean,23,97.33000000000001,2,1.0,1.0,0.0,0.0
+827.5207613734697,broad10,observed,OpenAI,dtbench_external,pca1,23,97.33000000000001,2,1.0,1.0,0.0,0.0
+914.0119872718781,broad10,observed,OpenAI,dtbench_external,pca2,23,97.33000000000001,2,1.0,1.0,0.0,0.0
+,broad10,complete,OpenAI,dtbench_external,random,15,97.33000000000001,2,0.13333333333333333,0.37142857142857144,9.384000000000013,1.9847252747252833
+,broad10,complete,OpenAI,dtbench_external,mean,15,97.33000000000001,2,1.0,1.0,0.0,0.0
+324.42842206618127,broad10,complete,OpenAI,dtbench_external,pca1,15,97.33000000000001,2,1.0,1.0,0.0,0.0
+313.7999442486757,broad10,complete,OpenAI,dtbench_external,pca2,15,97.33000000000001,2,1.0,1.0,0.0,0.0
+,broad10,observed,OpenAI,frontiermath_tiers_1_3_v2,random,22,93.68421052631581,2,0.09090909090909091,0.2597402597402597,32.677990430622025,8.694907723855106
+,broad10,observed,OpenAI,frontiermath_tiers_1_3_v2,mean,22,93.68421052631581,2,1.0,1.0,0.0,0.0
+2977.3729757762126,broad10,observed,OpenAI,frontiermath_tiers_1_3_v2,pca1,22,93.68421052631581,2,1.0,1.0,0.0,0.0
+2715.621080085963,broad10,observed,OpenAI,frontiermath_tiers_1_3_v2,pca2,22,93.68421052631581,2,1.0,1.0,0.0,0.0
+,broad10,complete,OpenAI,frontiermath_tiers_1_3_v2,random,15,93.68421052631581,2,0.13333333333333333,0.37142857142857144,26.97076023391815,6.248698669751314
+,broad10,complete,OpenAI,frontiermath_tiers_1_3_v2,mean,15,93.68421052631581,2,1.0,1.0,0.0,0.0
+2487.035923032244,broad10,complete,OpenAI,frontiermath_tiers_1_3_v2,pca1,15,93.68421052631581,2,1.0,1.0,0.0,0.0
+2241.141388977936,broad10,complete,OpenAI,frontiermath_tiers_1_3_v2,pca2,15,93.68421052631581,2,1.0,1.0,0.0,0.0
+,broad10,observed,OpenAI,gpqa_diamond,random,24,95.77020202020202,1,0.041666666666666664,0.125,11.394341630591628,2.8610947133674367
+,broad10,observed,OpenAI,gpqa_diamond,mean,24,95.77020202020202,1,1.0,1.0,0.0,0.0
+764.1806392813165,broad10,observed,OpenAI,gpqa_diamond,pca1,24,95.77020202020202,1,1.0,1.0,0.0,0.0
+712.485873405014,broad10,observed,OpenAI,gpqa_diamond,pca2,24,95.77020202020202,1,1.0,1.0,0.0,0.0
+,broad10,complete,OpenAI,gpqa_diamond,random,15,95.77020202020202,1,0.06666666666666667,0.2,8.367690235690235,1.9054125874125856
+,broad10,complete,OpenAI,gpqa_diamond,mean,15,95.77020202020202,1,1.0,1.0,0.0,0.0
+219.93335240643503,broad10,complete,OpenAI,gpqa_diamond,pca1,15,95.77020202020202,1,1.0,1.0,0.0,0.0
+213.87114210146507,broad10,complete,OpenAI,gpqa_diamond,pca2,15,95.77020202020202,1,1.0,1.0,0.0,0.0
+,broad10,observed,OpenAI,mystery_game_puzzles,random,21,84.0,1,0.047619047619047616,0.14285714285714285,52.57142857142857,28.66015037593985
+,broad10,observed,OpenAI,mystery_game_puzzles,mean,21,84.0,1,1.0,1.0,0.0,0.0
+2848.7599779322004,broad10,observed,OpenAI,mystery_game_puzzles,pca1,21,84.0,1,1.0,1.0,0.0,0.0
+2217.910877578338,broad10,observed,OpenAI,mystery_game_puzzles,pca2,21,84.0,1,1.0,1.0,0.0,0.0
+,broad10,complete,OpenAI,mystery_game_puzzles,random,15,84.0,1,0.06666666666666667,0.2,50.6,25.48131868131868
+,broad10,complete,OpenAI,mystery_game_puzzles,mean,15,84.0,1,1.0,1.0,0.0,0.0
+2016.017328333562,broad10,complete,OpenAI,mystery_game_puzzles,pca1,15,84.0,1,1.0,1.0,0.0,0.0
+1393.8350078791582,broad10,complete,OpenAI,mystery_game_puzzles,pca2,15,84.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,OpenAI,otis_mock_aime_2024_2025,random,24,100.0,7,0.2916666666666667,0.6640316205533597,13.738333333333335,1.6758311374615733
+,broad10,observed,OpenAI,otis_mock_aime_2024_2025,mean,24,100.0,7,1.0,1.0,0.0,0.0
+827.7745243323843,broad10,observed,OpenAI,otis_mock_aime_2024_2025,pca1,24,100.0,7,1.0,1.0,0.0,0.0
+489.32412654854215,broad10,observed,OpenAI,otis_mock_aime_2024_2025,pca2,24,100.0,7,1.0,1.0,0.0,0.0
+,broad10,complete,OpenAI,otis_mock_aime_2024_2025,random,15,100.0,5,0.3333333333333333,0.7362637362637363,8.592444444444448,0.6861880341880359
+,broad10,complete,OpenAI,otis_mock_aime_2024_2025,mean,15,100.0,5,1.0,1.0,0.0,0.0
+130.92992064880562,broad10,complete,OpenAI,otis_mock_aime_2024_2025,pca1,15,100.0,5,1.0,1.0,0.0,0.0
+204.13913416021052,broad10,complete,OpenAI,otis_mock_aime_2024_2025,pca2,15,100.0,5,1.0,1.0,0.0,0.0
+,broad10,observed,OpenAI,scicode_external,random,18,57.7546296296296,1,0.05555555555555555,0.16666666666666666,8.166152263374464,1.9373808551198017
+,broad10,observed,OpenAI,scicode_external,mean,18,57.7546296296296,1,0.0,1.0,1.2731481481480955,0.0
+421.47461081458357,broad10,observed,OpenAI,scicode_external,pca1,18,57.7546296296296,1,0.0,0.0,1.2731481481480955,1.2731481481480955
+408.80462097579766,broad10,observed,OpenAI,scicode_external,pca2,18,57.7546296296296,1,0.0,0.0,1.2731481481480955,1.2731481481480955
+,broad10,complete,OpenAI,scicode_external,random,15,57.7546296296296,1,0.06666666666666667,0.2,6.5354938271604714,1.5041208791208565
+,broad10,complete,OpenAI,scicode_external,mean,15,57.7546296296296,1,0.0,1.0,1.2731481481480955,0.0
+340.45402487129354,broad10,complete,OpenAI,scicode_external,pca1,15,57.7546296296296,1,0.0,1.0,1.2731481481480955,0.0
+332.83355750837404,broad10,complete,OpenAI,scicode_external,pca2,15,57.7546296296296,1,0.0,1.0,1.2731481481480955,0.0
+,broad10,observed,OpenAI,simpleqa_verified,random,23,75.6,1,0.043478260869565216,0.13043478260869565,35.83478260869565,17.089610389610385
+,broad10,observed,OpenAI,simpleqa_verified,mean,23,75.6,1,1.0,1.0,0.0,0.0
+2526.0449802748612,broad10,observed,OpenAI,simpleqa_verified,pca1,23,75.6,1,1.0,1.0,0.0,0.0
+1805.1230326001473,broad10,observed,OpenAI,simpleqa_verified,pca2,23,75.6,1,1.0,1.0,0.0,0.0
+,broad10,complete,OpenAI,simpleqa_verified,random,15,75.6,1,0.06666666666666667,0.2,31.973333333333322,12.519560439560435
+,broad10,complete,OpenAI,simpleqa_verified,mean,15,75.6,1,1.0,1.0,0.0,0.0
+1138.409929866488,broad10,complete,OpenAI,simpleqa_verified,pca1,15,75.6,1,1.0,1.0,0.0,0.0
+1075.3080790914348,broad10,complete,OpenAI,simpleqa_verified,pca2,15,75.6,1,1.0,1.0,0.0,0.0
+,broad10,observed,Z.ai (Zhipu AI),chess_puzzles,random,4,37.0,1,0.25,0.75,12.0,3.75
+,broad10,observed,Z.ai (Zhipu AI),chess_puzzles,mean,4,37.0,1,1.0,1.0,0.0,0.0
+194.60279919950585,broad10,observed,Z.ai (Zhipu AI),chess_puzzles,pca1,4,37.0,1,1.0,1.0,0.0,0.0
+133.7646786750469,broad10,observed,Z.ai (Zhipu AI),chess_puzzles,pca2,4,37.0,1,1.0,1.0,0.0,0.0
+,broad10,observed,Z.ai (Zhipu AI),critpt_external,random,4,20.8571428571429,1,0.25,0.75,5.857142857142907,0.42857142857145014
+,broad10,observed,Z.ai (Zhipu AI),critpt_external,mean,4,20.8571428571429,1,0.0,1.0,1.7142857142858006,0.0
+342.4825981958332,broad10,observed,Z.ai (Zhipu AI),critpt_external,pca1,4,20.8571428571429,1,0.0,1.0,1.7142857142858006,0.0
+273.59039312730164,broad10,observed,Z.ai (Zhipu AI),critpt_external,pca2,4,20.8571428571429,1,0.0,1.0,1.7142857142858006,0.0
+,broad10,observed,Z.ai (Zhipu AI),frontiermath_tiers_1_3_v2,random,4,68.77192982456141,1,0.25,0.75,13.619608588257657,2.391538412819054
+,broad10,observed,Z.ai (Zhipu AI),frontiermath_tiers_1_3_v2,mean,4,68.77192982456141,1,1.0,1.0,0.0,0.0
+119.60378055921585,broad10,observed,Z.ai (Zhipu AI),frontiermath_tiers_1_3_v2,pca1,4,68.77192982456141,1,1.0,1.0,0.0,0.0
+79.1201007375041,broad10,observed,Z.ai (Zhipu AI),frontiermath_tiers_1_3_v2,pca2,4,68.77192982456141,1,1.0,1.0,0.0,0.0
+,broad10,observed,Z.ai (Zhipu AI),gpqa_diamond,random,4,91.8560606060606,1,0.25,0.75,1.152146464646453,0.23674242424241854
+,broad10,observed,Z.ai (Zhipu AI),gpqa_diamond,mean,4,91.8560606060606,1,0.0,1.0,0.9469696969696741,0.0
+34.497578954783364,broad10,observed,Z.ai (Zhipu AI),gpqa_diamond,pca1,4,91.8560606060606,1,0.0,1.0,0.9469696969696741,0.0
+38.032929895632655,broad10,observed,Z.ai (Zhipu AI),gpqa_diamond,pca2,4,91.8560606060606,1,0.0,1.0,0.9469696969696741,0.0
+,broad10,observed,Z.ai (Zhipu AI),otis_mock_aime_2024_2025,random,4,93.88888888888887,1,0.25,0.75,2.7083333333333215,0.13888888888888573
+,broad10,observed,Z.ai (Zhipu AI),otis_mock_aime_2024_2025,mean,4,93.88888888888887,1,0.0,1.0,2.7777777777777573,0.0
+124.919087742194,broad10,observed,Z.ai (Zhipu AI),otis_mock_aime_2024_2025,pca1,4,93.88888888888887,1,0.0,1.0,2.7777777777777573,0.0
+156.43733557269104,broad10,observed,Z.ai (Zhipu AI),otis_mock_aime_2024_2025,pca2,4,93.88888888888887,1,0.0,1.0,2.7777777777777573,0.0
+,broad10,observed,Z.ai (Zhipu AI),scicode_external,random,4,59.0277777777778,1,0.25,0.75,7.378472222222225,1.8518518518518494
+,broad10,observed,Z.ai (Zhipu AI),scicode_external,mean,4,59.0277777777778,1,1.0,1.0,0.0,0.0
+69.66585430966481,broad10,observed,Z.ai (Zhipu AI),scicode_external,pca1,4,59.0277777777778,1,1.0,1.0,0.0,0.0
+62.241331469447985,broad10,observed,Z.ai (Zhipu AI),scicode_external,pca2,4,59.0277777777778,1,1.0,1.0,0.0,0.0
+,broad10,observed,xAI,arc_agi_2_external,random,4,67.08333333333333,1,0.25,0.75,5.5202777777777765,0.485833333333332
+,broad10,observed,xAI,arc_agi_2_external,mean,4,67.08333333333333,1,0.0,1.0,1.943333333333328,0.0
+1388.143419126458,broad10,observed,xAI,arc_agi_2_external,pca1,4,67.08333333333333,1,1.0,1.0,0.0,0.0
+1313.768309891164,broad10,observed,xAI,arc_agi_2_external,pca2,4,67.08333333333333,1,1.0,1.0,0.0,0.0
+,broad10,observed,xAI,chess_puzzles,random,5,41.0,1,0.2,0.6,9.8,2.6
+,broad10,observed,xAI,chess_puzzles,mean,5,41.0,1,0.0,0.0,12.000000000000004,6.0
+370.2184481930041,broad10,observed,xAI,chess_puzzles,pca1,5,41.0,1,0.0,1.0,8.0,0.0
+368.35841809719517,broad10,observed,xAI,chess_puzzles,pca2,5,41.0,1,0.0,1.0,8.0,0.0
+,broad10,observed,xAI,critpt_external,random,4,19.7142857142857,1,0.25,0.75,4.428571428571425,0.4285714285714253
+,broad10,observed,xAI,critpt_external,mean,4,19.7142857142857,1,0.0,1.0,4.285714285714301,0.0
+16.655796167580203,broad10,observed,xAI,critpt_external,pca1,4,19.7142857142857,1,1.0,1.0,0.0,0.0
+19.842048541661455,broad10,observed,xAI,critpt_external,pca2,4,19.7142857142857,1,1.0,1.0,0.0,0.0
+,broad10,observed,xAI,dtbench_external,random,5,97.33000000000001,1,0.2,0.6,3.19800000000001,0.37300000000000466
+,broad10,observed,xAI,dtbench_external,mean,5,97.33000000000001,1,0.0,1.0,7.200000000000017,0.0
+44.11942398031742,broad10,observed,xAI,dtbench_external,pca1,5,97.33000000000001,1,1.0,1.0,0.0,0.0
+51.298919351150715,broad10,observed,xAI,dtbench_external,pca2,5,97.33000000000001,1,1.0,1.0,0.0,0.0
+,broad10,observed,xAI,frontiermath_tiers_1_3_v2,random,5,65.96491228070175,1,0.2,0.6,13.192982456140351,3.929824561403509
+,broad10,observed,xAI,frontiermath_tiers_1_3_v2,mean,5,65.96491228070175,1,0.0,1.0,21.05263157894737,0.0
+889.362496562065,broad10,observed,xAI,frontiermath_tiers_1_3_v2,pca1,5,65.96491228070175,1,1.0,1.0,0.0,0.0
+1022.9409859267782,broad10,observed,xAI,frontiermath_tiers_1_3_v2,pca2,5,65.96491228070175,1,1.0,1.0,0.0,0.0
+,broad10,observed,xAI,gpqa_diamond,random,5,94.00252525252523,1,0.2,0.6,2.3358585858585683,0.29671717171716383
+,broad10,observed,xAI,gpqa_diamond,mean,5,94.00252525252523,1,0.0,1.0,4.671717171717148,0.0
+14.462671275864885,broad10,observed,xAI,gpqa_diamond,pca1,5,94.00252525252523,1,1.0,1.0,0.0,0.0
+13.714731775466879,broad10,observed,xAI,gpqa_diamond,pca2,5,94.00252525252523,1,1.0,1.0,0.0,0.0
+,broad10,observed,xAI,otis_mock_aime_2024_2025,random,5,99.16666666666669,1,0.2,0.6,3.0555555555555713,0.47222222222223137
+,broad10,observed,xAI,otis_mock_aime_2024_2025,mean,5,99.16666666666669,1,0.0,1.0,6.944444444444443,0.0
+7.054738529979105,broad10,observed,xAI,otis_mock_aime_2024_2025,pca1,5,99.16666666666669,1,1.0,1.0,0.0,0.0
+11.718010991569964,broad10,observed,xAI,otis_mock_aime_2024_2025,pca2,5,99.16666666666669,1,1.0,1.0,0.0,0.0
+,broad10,observed,xAI,scicode_external,random,4,57.7546296296296,1,0.25,0.75,3.3854166666666465,0.3182870370370239
+,broad10,observed,xAI,scicode_external,mean,4,57.7546296296296,1,0.0,1.0,1.2731481481480955,0.0
+16.128905559010178,broad10,observed,xAI,scicode_external,pca1,4,57.7546296296296,1,0.0,1.0,1.2731481481480955,0.0
+17.566725384461474,broad10,observed,xAI,scicode_external,pca2,4,57.7546296296296,1,0.0,1.0,1.2731481481480955,0.0
+,broad10,observed,xAI,simpleqa_verified,random,5,56.00000000000001,1,0.2,0.6,12.600000000000005,2.780000000000004
+,broad10,observed,xAI,simpleqa_verified,mean,5,56.00000000000001,1,0.0,0.0,25.800000000000008,6.70000000000001
+187.82160297131728,broad10,observed,xAI,simpleqa_verified,pca1,5,56.00000000000001,1,0.0,1.0,6.70000000000001,0.0
+267.67963467324813,broad10,observed,xAI,simpleqa_verified,pca2,5,56.00000000000001,1,0.0,1.0,7.70000000000001,0.0

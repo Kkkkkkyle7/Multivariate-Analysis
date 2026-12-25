@@ -33,7 +33,8 @@
 │   ├── 07_ecv_bootstrap.py            # 按模型组重抽样估计共同方差占比
 │   ├── 08_paired_sensitivity.py       # 实验室删组、机构配对与任务贡献
 │   ├── 09_rotation_check.py           # 精化斜交旋转并检查梯度
-│   └── 10_paper_estimates.py          # 生成主估计、边界分组和两种加权比较
+│   ├── 10_paper_estimates.py          # 生成主估计、边界分组和两种加权比较
+│   └── 11_selection.py                # 机构内候选筛选与选型损失
 ├── checks/
 │   ├── dual_verification_report.json  # 289/289 项双实现交叉验证结构化报告（最大误差 4.14e-11）
 │   └── dual_verification_table.csv    # 289 项双实现逐项核对明细表
@@ -42,9 +43,11 @@
 └── paper/
     ├── main.tex                       # XeLaTeX 论文主文件
     ├── authors.tex                    # 论文题目、作者、学号与贡献比例
-    ├── draw.py                        # 生成论文中的 17 张矢量图
+    ├── draw.py                        # 生成论文中的 18 张矢量图
     ├── draw_appendix.py               # 附录的覆盖率、模型选择、结构和诊断图
     ├── draw_sensitivity.py            # 抽样区间、实验室删组与按机构配对图
+    ├── draw_overview.py               # 结构、预测与选型的主要结果
+    ├── verify_selection.py            # 独立核对候选集、命中率和损失
     ├── palette.py                     # 全文插图色板
     ├── verify_examples.py             # 核验正文案例与主要结果
     ├── figures/                       # 论文插图

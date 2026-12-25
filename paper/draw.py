@@ -350,3 +350,5 @@ save(f,8)
 # Render the appendix from the same frozen results as the tables.
 from draw_appendix import main as draw_appendix
 draw_appendix()
+from draw_overview import overview
+overview()

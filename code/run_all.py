@@ -151,6 +151,7 @@ def main() -> None:
         ("09_rotation_check.py", []),
         ("09_rotation_check.py", ["--starts", "6"]),
         ("10_paper_estimates.py", []),
+        ("11_selection.py", []),
     ]:
         run_step(f"7/8 Sensitivity analysis: {script}", [args.primary_python, str(CODE_DIR / script), *extra], ROOT, env)
     run_step("7/8 Module 6: LaTeX Macros & Booktabs Tables", [args.primary_python, str(CODE_DIR / "06_build_tables_macros.py")], ROOT, env)
