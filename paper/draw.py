@@ -351,4 +351,6 @@ save(f,8)
 from draw_appendix import main as draw_appendix
 draw_appendix()
 from draw_overview import overview
+from draw_heterogeneity import draw as draw_heterogeneity
 overview()
+draw_heterogeneity()
