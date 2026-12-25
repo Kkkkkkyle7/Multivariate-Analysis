@@ -7,7 +7,7 @@
 \par\vspace{13pt}
 \appplot{10}{coverage}{\textbf{评测覆盖率与整体能力的关系。}（a）按 ECI 升序将模型等分为五组，颜色越深表示有成绩的模型占比越高。末两项为十项面板之外的补充评测。（b）按开放状态分别计算覆盖率，排除状态未知的 4 个模型。（c）各项有成绩组与无成绩组的平均 ECI 之差，单位为指数点。}
 \par\vspace{13pt}
-\tbl{t03}{四项成绩的正态性、因子适用性和单因子拟合}{tab03_core4_scale.tex}{KMO 比较简单相关与偏相关的强弱。Bartlett 球形检验考察相关矩阵是否为单位阵 \citep{kaiser1974index,bartlett1950tests}。Mardia 两列与 HZ 分别报告多元偏度、峰度和 Henze--Zirkler 检验的 $p$ 值 \citep{mardia1970multivariate}。}
+\tbl{t03}{四项成绩的正态性、因子适用性和单因子拟合}{tab03_core4_scale.tex}{KMO 比较相关与偏相关的平方和 \citep{kaiser1974jiffy}。Bartlett 球形检验的原假设为相关矩阵等于单位阵 \citep{bartlett1950tests}。Mardia 两列与 HZ 分别为多元偏度、峰度和 Henze--Zirkler 检验的 $p$ 值，检验方法见 \citet{korkmaz2014mvn}。}
 \clearpage
 \section{排序敏感性与探索性因子分析}
 排名对权重变动的敏感性与因子模型的拟合优度衡量不同性质。十项评测中，仅第一主成分超过随机阈值，但允许任务之间存在局部关联后，三因子模型在 83 个模型上的 BIC 最低。改用 37 个完整样本时，两因子模型的 BIC 最低。
@@ -31,7 +31,7 @@
 模型层面的比较可能同时受组内离散程度和机构构成影响。十项面板的开源状态检验在纳入国别后，$p$ 值由 0.029 变为 0.687，样本量由 81 变为 80。中美分组的置换检验以机构均值为单位时，三个面板的 $p$ 值均超过 0.15。
 \appplot{13}{tree}{\textbf{聚类层次与划分的稳定性。}（a）每列为一个模型，按 Ward 树叶序排列。颜色为 EM 补全后的标准化 Logit 成绩，色标两端截于 $\pm 2$。虚线标出两簇切分位置。（b）200 次自助抽样中重估划分与原划分的平均调整兰德指数，越接近 1 表示划分越稳定。}
 \par\vspace{13pt}
-\tbl{t10}{组间均值、协方差和离散度检验}{tab10_manova.tex}{两组用 Hotelling $T^2$，多组或双因素用 Pillai 迹 $V$，Box's $M$ 检验协方差齐性 \citep{johnson2007applied,box1949general}。PERM 为 PERMANOVA，DISP 检验组内离散程度，均置换 5,000 次。竖线后为控制变量。单变量事后检验控制错误发现率 \citep{benjamini1995fdr}。}
+\tbl{t10}{组间均值、协方差和离散度检验}{tab10_manova.tex}{两组用 Hotelling $T^2$，多组或双因素用 Pillai 迹 $V$，Box's $M$ 检验协方差齐性 \citep[第 6 章]{johnson2007applied}。PERM 为 PERMANOVA，DISP 检验组内离散程度，均置换 5,000 次。竖线后为控制变量。单变量事后检验控制错误发现率 \citep{benjamini1995fdr}。}
 \clearpage
 \begingroup\renewcommand{\tableheight}{1.00}
 \section{分组判别与留出预测}
